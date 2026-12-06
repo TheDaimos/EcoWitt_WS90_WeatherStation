@@ -66,9 +66,15 @@ def source_checkout(path,source):
     git(path,"-c","fetch.fsckObjects=true","fetch","--depth=1","--no-tags","https://github.com/"+SRC+".git",source)
     git(path,"checkout","--detach","FETCH_HEAD")
     check(git(path,"rev-parse","HEAD").decode().strip()==source,"wrong source SHA")
+def manifest_order(meta):
+    return ["domain","name"]+sorted(k for k in meta if k not in ("domain","name"))
+def write_manifest(path,meta):
+    ordered={k:meta[k] for k in manifest_order(meta)}
+    path.write_text(json.dumps(ordered,indent=2)+"\n",encoding="utf-8")
 def verify_candidate(tree,source,ver):
     check(version(ver) and full(source),"bad identity")
     meta=read(tree/BASE/"manifest.json"); rm=read(tree/BASE/"www/runtime-manifest.json")
+    check(list(meta)==manifest_order(meta),"manifest key order: domain, name, then alphabetically")
     check(meta["domain"]=="weather_station_premium" and meta["version"]==ver and rm["frontend_version"]==ver,"versions")
     check(meta["documentation"]=="https://github.com/"+DST+"#readme" and meta["issue_tracker"]=="https://github.com/"+DST+"/issues","public URLs")
     check(read(tree/"hacs.json")["name"]==meta["name"],"HACS identity")
@@ -106,7 +112,7 @@ def transform(tree,req,stage):
             b=z.read(p);check({"bytes":len(b),"sha256":sha(b)}==item,"stage hash "+p)
             q=tree/p;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)
     meta=read(tree/BASE/"manifest.json")
-    meta["documentation"]="https://github.com/"+DST+"#readme";meta["issue_tracker"]="https://github.com/"+DST+"/issues";write(tree/BASE/"manifest.json",meta)
+    meta["documentation"]="https://github.com/"+DST+"#readme";meta["issue_tracker"]="https://github.com/"+DST+"/issues";write_manifest(tree/BASE/"manifest.json",meta)
     p=tree/BASE/"build_info.py";s=p.read_text();check('RELEASE_CHANNEL = "dev"' in s,"unexpected build channel");p.write_text(s.replace('RELEASE_CHANNEL = "dev"','RELEASE_CHANNEL = "final"').replace("DRA's existing version-marker discovery reads this integration version.","Canonical integration release identity."))
     p=tree/BASE/"const.py";s=p.read_text();check("?v={FRONTEND_VERSION}" in s,"unexpected cache contract");p.write_text(s.replace("?v={FRONTEND_VERSION}","?v={FRONTEND_VERSION}-final"))
     for p in (tree/BASE/"www").rglob("*.js"):
