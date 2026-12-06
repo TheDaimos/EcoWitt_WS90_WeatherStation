@@ -1,6 +1,6 @@
 # FINALISIERUNG FORTSETZEN · Weather Station Premium
 
-Stand: 2026-12-06. Arbeitsbranch release-preparation/first-final im Zielrepository TheDaimos/EcoWitt_WS90_WeatherStation. Fortsetzungsbefehl des Betreibers: **Finalisierung fortsetzen**. Bei jedem Aufruf zuerst diesen Plan, Branch-HEADs und aktuelle CI-Evidenz lesen; den nächsten tatsächlich ausführbaren Block abarbeiten und den Checkpoint aktualisieren. Nicht auf Chatverlauf allein verlassen. Keine Hintergrundarbeit versprechen. Externe GitHub Actions dürfen selbständig laufen; Status nur nach Abfrage bestätigen.
+Stand: 2026-12-06 · Finalisierung vom Betreiber gestartet, V3.0.16 als Ausgangsstand bestätigt. Arbeitsbranch release-preparation/first-final im Zielrepository TheDaimos/EcoWitt_WS90_WeatherStation. Fortsetzungsbefehl des Betreibers: **Finalisierung fortsetzen**. Bei jedem Aufruf zuerst diesen Plan, Branch-HEADs und aktuelle CI-Evidenz lesen; den nächsten tatsächlich ausführbaren Block abarbeiten und den Checkpoint aktualisieren. Nicht auf Chatverlauf allein verlassen. Keine Hintergrundarbeit versprechen. Externe GitHub Actions dürfen selbständig laufen; Status nur nach Abfrage bestätigen.
 
 ## Unveränderliche Vorgaben
 
@@ -25,8 +25,16 @@ Stand: 2026-12-06. Arbeitsbranch release-preparation/first-final im Zielreposito
 
 ## Nächster Schritt
 
-Block 3: DEV-CI-Fehler gezielt untersuchen und beheben, ohne das abgenommene Design anzutasten. Vor jeder Freigabe tatsächlichen CI-Stand neu abfragen. Danach Block 2 abschließend auf HACS prüfen und Block 4 vorbereiten. Der vorbereitete README-Entwurf wird vom Release-Generator auf diesem Arbeitsbranch genutzt; noch keine Release-Ausführung.
+Block 3: [Diagnose-CI 47680595770](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/47680595770) abfragen und Ereignisspur auswerten. Nur bei nachgewiesenem Fehler die minimale Korrektur vornehmen; keine Änderung am abgenommenen Design. Der Ausgangsstand V3.0.16 bleibt unter release-baseline/v3.0.16-approved und SHA c6d6ce72226c976405d7bd0aa52f5e1f8070a675 erhalten. Vor jeder Freigabe tatsächlichen CI-Stand neu abfragen. Danach Block 2 abschließend auf HACS prüfen und Block 4 vorbereiten. Der vorbereitete README-Entwurf wird vom Release-Generator auf diesem Arbeitsbranch genutzt; noch keine Release-Ausführung.
 
 ## Fortsetzungsprotokoll
 
 Nach jedem Block hier Datum, bearbeitete Dateien, Commit-SHA, Testnachweise, offene Fehler und nächsten Schritt ergänzen. Unbestätigte Resultate bleiben offen. Der Branch ist öffentlich einsehbar, aber kein veröffentlichter FINAL-Release. Main und bestehende Tags bleiben bis zur jeweiligen Autorisierung unverändert.
+
+### 2026-12-06 · Finalisierung gestartet
+
+- Betreiber hat die aktuelle Version als Ausgangsstand bestätigt und die Finalisierung gestartet. Dies ersetzt nicht die SHA-gebundenen Freigaben, Rechtebestätigung oder unabhängigen Archivnachweise im bestehenden Runbook.
+- Exakten DEV-Stand unter [release-baseline/v3.0.16-approved](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/tree/release-baseline/v3.0.16-approved) gesichert (c6d6ce72226c976405d7bd0aa52f5e1f8070a675). Dies ist eine Git-Referenz, kein unabhängiges Offsite-Archiv.
+- Separater QA-Branch final-qa/v3.0.16-clipboard, Commit f1764b4939cbc551873bea44c2d2cd110e27de33: ausschließlich Diagnoseinstrumentierung im Test und separater Workflow; Runtime, Grafiken und Version unverändert. Run 47680595770 gestartet, noch kein Ergebnis. Erfassung tatsächlicher Touch-/Pointer-/Click-Events, Hit-Testing und Clipboard-Zustand beim Fehler. Ursprüngliches Testkriterium bleibt bestehen.
+- Entwurf RELEASE-NOTES-FIRST-FINAL.md gespeichert; endgültige Version/Quell-SHA und Testresultate vor Freigabe aktualisieren. HACS-Dokumentation gegen https://www.hacs.xyz/docs/publish/start/ und https://www.hacs.xyz/docs/publish/include/ geprüft; hide_default_branch ist unterstützt, lokale brand/icon.png erfüllt das genannte Branding-Verzeichnis-Kriterium. Keine Standardkatalog-Einreichung unter derzeitiger Nicht-OSI-Lizenz. Custom-Repository-Installation noch nicht tatsächlich geprüft.
+- FINAL-main unverändert, kein Tag oder Release erstellt. Fortsetzung: Diagnose-CI abfragen, ggf. gezielten Fix mit erneuter vollständiger DEV-QA erarbeiten, danach Kandidat und Archivvorbereitung.
