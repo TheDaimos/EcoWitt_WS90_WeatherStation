@@ -46,5 +46,11 @@
     "sha256": "1a25be80cf137ed8735b611ced6f828d7d2d8965ca4c94331c997ddca1cf0c25"
   },
   "independent_premerge_confirmed": false,
-  "promotion_authorized": false
+  "promotion_authorized": true,
+  "premerge_policy": {
+    "mode": "github_artifact_only",
+    "operator_waiver": true,
+    "control_commit": "83bd51c32a679e6dcc9e8e747e7f4e9d4b2d689d",
+    "promotion_run": 47685722353
+  }
 }
