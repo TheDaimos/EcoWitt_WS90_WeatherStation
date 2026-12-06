@@ -1,0 +1,101 @@
+name: WSP FINAL publish verified release
+on:
+  push:
+    branches: ['ops/wsp-final-release/v3.0.17-5ebaaa242daa']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wsp-final-write
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/ops/wsp-final-release/v3.0.17-5ebaaa242daa'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5ebaaa242daa7d92de45c55fdb11ec0f08618090
+          fetch-depth: 0
+      - name: Retrieve verified archives and release readiness evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47688117945 --name WSP-FINAL-golden --dir "$RUNNER_TEMP/golden"
+          gh run download 47684516454 --name WSP-FINAL-candidate-evidence --dir "$RUNNER_TEMP/premerge"
+          gh run download 47694297149 --name WSP-FINAL-publication-readiness --dir "$RUNNER_TEMP/readiness"
+      - name: Verify and publish exact approved FINAL commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B - <<'PY'
+          import sys, os, json, pathlib, subprocess
+          sys.path.insert(0,'.github/release-tools')
+          from candidate import digest, check, read, write, git, ROOT
+          sha='5ebaaa242daa7d92de45c55fdb11ec0f08618090'; repo='TheDaimos/EcoWitt_WS90_WeatherStation'; tag='v3.0.17'
+          tmp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          e=tmp/'golden'; pre=tmp/'premerge'; out=tmp/'publication'; out.mkdir()
+          def gh(*args): return subprocess.check_output(['gh',*map(str,args)])
+          def api(path): return json.loads(gh('api','repos/'+repo+'/'+path))
+          def remote(ref):
+              lines=git(ROOT,'ls-remote','origin',ref).decode().splitlines()
+              check(len(lines)<=1,'ambiguous ref')
+              return lines[0].split()[0] if lines else None
+          for id,head,path in [(47688117945,'ddff1a5365379e5fa83cb273699f4f3339b54f20','wsp-final-post-exact.yml'),(47684516454,'f5ef5600ced903c30462f83867b46ce23e62c2b7','wsp-final-prepare.yml'),(47694297149,'48e2eb9c64bea2d358c3cdac4d4c0c916afcf2ad','wsp-final-publication-evidence.yml')]:
+              r=api('actions/runs/'+str(id))
+              check(r['head_sha']==head and r['path'].split('@')[0]=='.github/workflows/'+path and r['status']=='completed' and r['conclusion']=='success' and r['head_repository']['full_name']==repo,'run identity')
+          check(git(ROOT,'rev-parse','HEAD').decode().strip()==sha and remote('refs/heads/main')==sha,'main identity')
+          g=read(e/'GOLDEN.json'); p=read(e/'POST-TESTS.json'); r=read(pre/'PREPARE.json'); ready=read(tmp/'readiness'/'PUBLICATION-READINESS.json')
+          check(ready['status']=='PASS' and ready['candidate_sha']==sha and ready['prepare_run']==47684516454 and ready['post_run']==47688117945 and ready['published'] is False,'readiness identity')
+          check(g['sha']==sha and g['status']=='PASS' and g['version']=='3.0.17' and p['sha']==sha and all(p['checks'].get(k) is True for k in ('ha_pytest','chromium','webkit')),'post gates')
+          check(r['candidate_sha']=='5fbe53d9cd2c1afc69823876a336224344444486' and r['source_sha']==g['source_sha'] and git(ROOT,'rev-parse','HEAD^').decode().strip()==r['candidate_sha'],'source ancestry')
+          check(digest(ROOT/'LICENSE')['sha256']=='b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2','license')
+          assets=[]
+          for folder,a in [(e,g['golden']),(pre,r['premerge'])]:
+              for typ in ('zip','bundle'):
+                  f=folder/a[typ]; check(f.parent==folder and digest(f)==a[typ+'_digest'],'archive digest'); assets.append(f)
+          ins=g['install']; f=e/ins['name']; check(f.parent==e and digest(f)=={k:ins[k] for k in ('bytes','sha256')},'install digest'); assets.append(f)
+          assets += [e/'GOLDEN.json',e/'POST-TESTS.json',e/'ha-junit.xml',e/'browser-results.json']
+          check({f.name:digest(f) for f in assets}==ready['assets'],'readiness asset mismatch')
+          assets.append(tmp/'readiness'/'PUBLICATION-READINESS.json')
+          sums=out/'SHA256SUMS.txt'; sums.write_text(''.join(digest(f)['sha256']+'  '+f.name+'\n' for f in assets)); assets.append(sums)
+          expected={f.name:'sha256:'+digest(f)['sha256'] for f in assets}; check(len(expected)==len(assets),'duplicate asset names')
+          notes=ROOT/'RELEASE-NOTES.md'; check(notes.is_file() and notes.stat().st_size>0,'release notes absent')
+          frozen='refs/heads/frozen/'+tag
+          for ref in (frozen,'refs/tags/'+tag):
+              old=remote(ref); check(old is None or old==sha,'existing ref mismatch')
+              if old is None: git(ROOT,'push','origin',sha+':'+ref)
+              check(remote(ref)==sha,'ref verification')
+          check(remote('refs/heads/main')==sha,'main changed')
+          def releases():
+              pages=json.loads(gh('api','--paginate','--slurp','repos/'+repo+'/releases?per_page=100'))
+              return [x for page in pages for x in page if x['tag_name']==tag]
+          found=releases(); check(len(found)<=1,'duplicate release')
+          if not found:
+              gh('release','create',tag,'--repo',repo,'--verify-tag','--draft','--target',sha,'--title','Weather Station Premium 3.0.17 FINAL','--notes-file',notes)
+              found=releases()
+          check(len(found)==1,'release absent')
+          rel=found[0]; check(rel['target_commitish']==sha and not rel['prerelease'],'release identity')
+          present={x['name']:x.get('digest') for x in rel['assets']}
+          check(all(expected.get(k)==v for k,v in present.items()),'existing asset mismatch')
+          if rel['draft']:
+              for f in assets:
+                  if f.name not in present: gh('release','upload',tag,f,'--repo',repo)
+              rel=api('releases/'+str(rel['id']))
+              check({x['name']:x.get('digest') for x in rel['assets']}==expected,'uploaded asset digest mismatch')
+              check(all(remote(ref)==sha for ref in ('refs/heads/main',frozen,'refs/tags/'+tag)),'refs changed')
+              gh('release','edit',tag,'--repo',repo,'--draft=false','--latest')
+          rel=api('releases/'+str(rel['id']))
+          check(not rel['draft'] and not rel['prerelease'] and rel['target_commitish']==sha and {x['name']:x.get('digest') for x in rel['assets']}==expected,'public release verification')
+          check(all(remote(ref)==sha for ref in ('refs/heads/main',frozen,'refs/tags/'+tag)),'final refs')
+          write(out/'PUBLICATION.json',{'status':'PASS','sha':sha,'tag':tag,'url':rel['html_url'],'release_id':rel['id'],'assets':expected,'draft':False})
+          print((out/'PUBLICATION.json').read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-FINAL-publication
+          path: ${{ runner.temp }}/publication/
+          if-no-files-found: error
