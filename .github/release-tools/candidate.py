@@ -118,29 +118,11 @@ def transform(tree,req,stage):
     rm["release_channel"]="final";rm["source_commit"]=src
     rm["files"]={p:digest(tree/RUNTIME/p) for p in sorted(rm["files"])}
     write(tree/BASE/"www/runtime-manifest.json",rm)
-    write(tree/"hacs.json",{"name":"Weather Station Premium","homeassistant":req["minimum_ha"]})
+    write(tree/"hacs.json",{"name":"Weather Station Premium","homeassistant":req["minimum_ha"],"hide_default_branch":True})
     (tree/"VERSION").write_text(ver+" FINAL\n")
     write(tree/"release-source.json",{"source_repository":SRC,"source_sha":src,"version":ver,"minimum_ha":req["minimum_ha"],"release_channel":"final","license_sha256":req.get("license_sha256")})
-    (tree/"README.md").write_text(f'''<p align="center">
-  <img src="docs/assets/branding/emblem-1024.png" width="280" alt="Weather Station Premium">
-</p>
-
-# Weather Station Premium · {ver} FINAL
-
-Premium, manufacturer-independent local Home Assistant weather station integration for Ecowitt WS90 and individual sensors.
-
-Features: native sensor configuration, Atmospheric Intelligence Engine, weather effects, historical analytics, astronomy and a premium interface.
-
-## Installation
-
-Home Assistant {req["minimum_ha"]} or newer (release baseline). Add this repository to HACS as an Integration custom repository and install the released version. Alternatively extract the official integration ZIP into the Home Assistant configuration directory so that `custom_components/weather_station_premium` exists. Back up the current integration and HA configuration before replacement. Restart Home Assistant and add Weather Station Premium in Settings → Devices & services. Configure the sensor sources. Native setup does not require the legacy YAML package. For manual Lovelace resource registration use `/weather_station_premium/runtime/weather-station-premium.js?v={ver}-final` as a JavaScript module and reload the browser.
-
-## Support
-
-[Issues](https://github.com/{DST}/issues) · [Project Hub](https://thedaimos.github.io/project-hub/)
-
-[Source provenance](release-source.json) · [Release history](CHANGELOG.md)
-''',encoding="utf-8")
+    template=(tree/".github/release-tools/README-FINAL.template.md").read_text(encoding="utf-8")
+    (tree/"README.md").write_text(template.replace("@VERSION@",ver).replace("@MINIMUM_HA@",req["minimum_ha"]),encoding="utf-8")
     cl=tree/"CHANGELOG.md";old=cl.read_text() if cl.exists() else "# Release history\n"
     check(f"## {ver} FINAL\n" not in old,"version already exists")
     cl.write_text(old.rstrip()+f"\n\n## {ver} FINAL\n\n- Native Weather Station Premium integration and approved runtime artwork.\n- Source commit: {src}.\n",encoding="utf-8")
