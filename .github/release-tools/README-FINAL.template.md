@@ -67,6 +67,6 @@ Vor einem Update ein HA-Backup erstellen. Die Integration über HACS aktualisier
 
 [Projektseite & Live-Demos](https://thedaimos.github.io/project-hub/) · [Fehler melden](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/issues)
 
-[Release Notes](RELEASE-NOTES.md) · [Versionshistorie](CHANGELOG.md) · [Quellstand](release-source.json) · [Lizenz](LICENSE)
+[Release Notes](RELEASE-NOTES.md) · [Versionshistorie](CHANGELOG.md) · [Quellstand](release-source.json) · [Vollständiger Quellcode](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/tree/@SOURCE_SHA@) · [Lizenz](LICENSE) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
 
 Kostenlose private Nutzung nach der mitgelieferten Gemeinschaftslizenz. Berufliche und kommerzielle Nutzung unterliegt den dort festgelegten Genehmigungsbedingungen. Die Einbindung als HACS-Custom-Repository ist von einer Aufnahme in den HACS-Standardkatalog zu unterscheiden.

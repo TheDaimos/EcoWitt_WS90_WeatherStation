@@ -23,13 +23,13 @@ def allowed(p):
     rel=p[len(BASE):]
     if any(x.startswith(".") or x.lower() in {"__pycache__","tests","test","originals","private","artwork","node_modules"} for x in rel.split("/")): return False
     if any(x in rel.lower() for x in ("deploy-relay","personal","secret","credential","_pkg.")): return False
-    return PurePosixPath(p).suffix.lower() in EXT
+    return rel=="LICENSE" or PurePosixPath(p).suffix.lower() in EXT
 def png(raw):
     check(raw[:8]==b"\x89PNG\r\n\x1a\n" and raw[12:16]==b"IHDR","invalid PNG")
     return list(struct.unpack(">II",raw[16:24]))
 def verify():
     root=Path.cwd()
-    check(os.environ.get("GITHUB_REPOSITORY")==DEST and os.environ.get("GITHUB_REF")=="refs/heads/main","wrong repository/ref")
+    check(os.environ.get("GITHUB_REPOSITORY")==DEST and os.environ.get("GITHUB_REF") in ("refs/heads/main","refs/heads/release-preparation/first-final"),"wrong repository/ref")
     dest=os.environ["GITHUB_SHA"]
     check(git(root,"rev-parse","HEAD").decode().strip()==dest,"destination SHA mismatch")
     req=json.loads((Path(sys.argv[2]) if len(sys.argv)>2 else root/".github/release-control/dry-run.json").read_text())
@@ -41,6 +41,7 @@ def verify():
     out.mkdir(parents=True,exist_ok=False)
     for p in ["deploy-relay.json","frontend/ecowitt_ws90_pkg.yaml","artwork/master.png",BRAND+"originals/logo.png",BASE+"../private.txt",BASE+"tests/test.py",BASE+"secrets.yaml"]:
         check(not allowed(p),"policy accepted forbidden path "+p)
+    check(allowed(BASE+"LICENSE") and not allowed(BASE+"unreviewed"),"extensionless license allowlist regression")
     entries={}
     with tempfile.TemporaryDirectory() as tmp:
         git(tmp,"init","-q")

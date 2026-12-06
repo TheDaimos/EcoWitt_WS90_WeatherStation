@@ -72,6 +72,9 @@ def verify_candidate(tree,source,ver):
     check(meta["domain"]=="weather_station_premium" and meta["version"]==ver and rm["frontend_version"]==ver,"versions")
     check(meta["documentation"]=="https://github.com/"+DST+"#readme" and meta["issue_tracker"]=="https://github.com/"+DST+"/issues","public URLs")
     check(read(tree/"hacs.json")["name"]==meta["name"],"HACS identity")
+    for name in ("LICENSE","LICENSE.md","AUTHORS.md","COPYRIGHT.md","BRANDING.md","THIRD_PARTY_NOTICES.md"):
+        check((tree/name).is_file() and (tree/BASE/name).is_file() and (tree/name).read_bytes()==(tree/BASE/name).read_bytes(),"legal file mismatch "+name)
+    check(read(tree/"hacs.json")["hide_default_branch"] is True,"HACS release-only contract")
     check((tree/"VERSION").read_text().strip()==ver+" FINAL","release marker")
     check('RELEASE_CHANNEL = "final"' in (tree/BASE/"build_info.py").read_text(),"backend channel")
     check("VERSION+' FINAL'" in (tree/RUNTIME/"weather-station-premium.js").read_text(),"frontend channel")
@@ -122,7 +125,7 @@ def transform(tree,req,stage):
     (tree/"VERSION").write_text(ver+" FINAL\n")
     write(tree/"release-source.json",{"source_repository":SRC,"source_sha":src,"version":ver,"minimum_ha":req["minimum_ha"],"release_channel":"final","license_sha256":req.get("license_sha256")})
     template=(tree/".github/release-tools/README-FINAL.template.md").read_text(encoding="utf-8")
-    (tree/"README.md").write_text(template.replace("@VERSION@",ver).replace("@MINIMUM_HA@",req["minimum_ha"]),encoding="utf-8")
+    (tree/"README.md").write_text(template.replace("@VERSION@",ver).replace("@MINIMUM_HA@",req["minimum_ha"]).replace("@SOURCE_SHA@",src),encoding="utf-8")
     cl=tree/"CHANGELOG.md";old=cl.read_text() if cl.exists() else "# Release history\n"
     check(f"## {ver} FINAL\n" not in old,"version already exists")
     cl.write_text(old.rstrip()+f"\n\n## {ver} FINAL\n\n- Native Weather Station Premium integration and approved runtime artwork.\n- Source commit: {src}.\n",encoding="utf-8")
@@ -133,8 +136,9 @@ def transform(tree,req,stage):
             check(digest(tree/p)==item,"binary changed "+p)
     return checks
 def prepare(work):
-    check(os.environ.get("GITHUB_REPOSITORY")==DST and os.environ.get("GITHUB_REF")=="refs/heads/main","wrong target")
     req=read(ROOT/".github/release-control/prepare.json")
+    ref=os.environ.get("GITHUB_REF")
+    check(os.environ.get("GITHUB_REPOSITORY")==DST and (ref=="refs/heads/main" or (ref=="refs/heads/release-preparation/first-final" and req["mode"]=="rehearsal")),"wrong target or rehearsal-only branch")
     check(req["mode"] in ("rehearsal","prepare") and version(req["version"]) and full(req["source_sha"]),"invalid prepare request")
     check(req["minimum_ha"]=="2026.9.0","minimum HA not validated by current harness")
     base=os.environ["GITHUB_SHA"];check(git(ROOT,"rev-parse","HEAD").decode().strip()==base,"wrong base")
@@ -147,10 +151,13 @@ def prepare(work):
     old=archive(repo,base,report,"PRE_MERGE",req["version"])
     license=repo/"LICENSE";license_ok=license.is_file() and req.get("license_sha256")==sha(license.read_bytes())
     if req["mode"]=="prepare":
+        check(ref=="refs/heads/main","actual prepare is main-only")
         check(req.get("approved_source_sha")==req["source_sha"] and req.get("operator_acceptance") is True and req.get("redistribution_review") is True and req.get("release_notes_approved") is True and isinstance(req.get("release_notes"),str) and req["release_notes"].strip() and license_ok,"explicit source, rights, notes and license approval required")
     checks=transform(repo,req,work/"transfer")
     if req["mode"]=="prepare":
         (repo/"RELEASE-NOTES.md").write_text(req["release_notes"].strip()+"\n",encoding="utf-8")
+    else:
+        (repo/"RELEASE-NOTES.md").write_text("# REHEARSAL ONLY – not a released version\n\n"+(repo/"docs/RELEASE-NOTES-FIRST-FINAL.md").read_text(encoding="utf-8"),encoding="utf-8")
     git(repo,"add","-A");git(repo,"-c","user.name=WSP release automation","-c","user.email=release@users.noreply.github.com","commit","-m","Prepare WSP "+req["version"]+" FINAL from "+req["source_sha"])
     candidate=git(repo,"rev-parse","HEAD").decode().strip()
     check(git(repo,"rev-parse","HEAD^").decode().strip()==base,"candidate parent")
