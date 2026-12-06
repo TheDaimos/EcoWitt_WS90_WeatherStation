@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/branding/emblem-1024.png" width="280" alt="Weather Station Premium – offizielles EcoWitt WS90 Emblem">
+</p>
+
 # Weather Station Premium
 
 Premium weather station integration for Home Assistant.
