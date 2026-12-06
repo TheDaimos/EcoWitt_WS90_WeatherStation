@@ -1,0 +1,36 @@
+name: WSP first FINAL source archive
+on:
+  push:
+    branches: [release-preparation/first-final]
+    paths:
+      - '.github/release-tools/archive-approved-source.py'
+      - '.github/workflows/wsp-final-source-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/first-final'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Fetch exact DEV source and history
+        run: |
+          git init "$RUNNER_TEMP/wsp-source"
+          git -C "$RUNNER_TEMP/wsp-source" -c fetch.fsckObjects=true fetch --no-tags https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub.git cf52186bf2ba8b680f61ad6e73d737830a734e45
+          git -C "$RUNNER_TEMP/wsp-source" checkout --detach FETCH_HEAD
+      - name: Build and verify full source ZIP, Git bundle and checksums
+        run: python -B .github/release-tools/archive-approved-source.py "$RUNNER_TEMP/wsp-source" "$RUNNER_TEMP/wsp-source-evidence" cf52186bf2ba8b680f61ad6e73d737830a734e45
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-V3.0.17-DEV-FULL-SOURCE-ARCHIVE
+          path: ${{ runner.temp }}/wsp-source-evidence/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
