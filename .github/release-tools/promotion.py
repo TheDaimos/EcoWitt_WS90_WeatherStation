@@ -21,8 +21,7 @@ def obtain(run,name,out):
 def match(path,expected):
     check(path.is_file() and digest(path)==expected,"artifact mismatch "+path.name)
 def guard(kind):
-    branch="ops/wsp-final-"+kind
-    check(os.environ["GITHUB_REPOSITORY"]==DST and os.environ["GITHUB_REF"]=="refs/heads/"+branch,"wrong controller repository/ref")
+    check(os.environ["GITHUB_REPOSITORY"]==DST,"wrong controller repository")
     path=".github/release-control/"+kind+".json"
     req=read(ROOT/path)
     anchor=req["base_sha"] if kind=="promote" else req["candidate_sha"]
@@ -30,6 +29,8 @@ def guard(kind):
     # The control commit is exactly one child of the reviewed main commit.
     check(git(ROOT,"rev-parse","HEAD^").decode().strip()==anchor,"control branch is not based on approved anchor")
     check(git(ROOT,"diff","--name-only",anchor,"HEAD").decode().splitlines()==[path],"control branch changes more than request")
+    branch="ops/wsp-final-"+kind+"/v"+req["version"]+"-"+req["candidate_sha"][:12]
+    check(os.environ["GITHUB_REF"]=="refs/heads/"+branch,"wrong control branch")
     check(req["authorize"] is True and req["action"]==kind,"explicit approval missing")
     return req
 def validate_prepare(r, req, evidence):
@@ -52,6 +53,7 @@ def validate_prepare(r, req, evidence):
 def promote(out):
     q=guard("promote")
     check(remote("refs/heads/main")==q["base_sha"],"main changed; reprepare required")
+    check(remote("refs/tags/v"+q["version"]) is None,"version tag already exists")
     run_ok(q["prepare_run"],"wsp-final-prepare.yml",q["base_sha"],"main")
     e=out/"prepare";obtain(q["prepare_run"],"WSP-FINAL-candidate-evidence",e)
     r=read(e/"PREPARE.json");validate_prepare(r,q,e)
@@ -72,7 +74,7 @@ def promote(out):
 def publish(out):
     q=guard("publish");sha=q["candidate_sha"];tag="v"+q["version"]
     check(remote("refs/heads/main")==sha,"main is not approved candidate")
-    run_ok(q["promotion_run"],"wsp-final-promote.yml",q["promotion_control_sha"],"ops/wsp-final-promote")
+    run_ok(q["promotion_run"],"wsp-final-promote.yml",q["promotion_control_sha"],"ops/wsp-final-promote/v"+q["version"]+"-"+sha[:12])
     e=out/"golden";obtain(q["promotion_run"],"WSP-FINAL-golden",e)
     g=read(e/"GOLDEN.json")
     for k,v in (("sha",sha),("source_sha",q["source_sha"]),("version",q["version"]),("status","PASS")):check(g[k]==v,"golden identity "+k)

@@ -1,7 +1,7 @@
 name: WSP FINAL controlled publication
 on:
   push:
-    branches: [ops/wsp-final-publish]
+    branches: ['ops/wsp-final-publish/**']
     paths: ['.github/release-control/publish.json']
   workflow_dispatch:
 permissions:
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/ops/wsp-final-publish'
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && startsWith(github.ref, 'refs/heads/ops/wsp-final-publish/')
     runs-on: ubuntu-latest
     permissions:
       contents: write

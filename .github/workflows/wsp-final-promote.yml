@@ -1,7 +1,7 @@
 name: WSP FINAL controlled promotion
 on:
   push:
-    branches: [ops/wsp-final-promote]
+    branches: ['ops/wsp-final-promote/**']
     paths: ['.github/release-control/promote.json']
   workflow_dispatch:
 permissions:
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   promote:
-    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/ops/wsp-final-promote'
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && startsWith(github.ref, 'refs/heads/ops/wsp-final-promote/')
     runs-on: ubuntu-latest
     permissions:
       contents: write

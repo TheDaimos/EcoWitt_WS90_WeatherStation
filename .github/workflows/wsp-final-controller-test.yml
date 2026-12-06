@@ -1,0 +1,25 @@
+name: WSP FINAL release controller contract
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/release-tools/promotion.py'
+      - '.github/release-tools/test-promotion.py'
+      - '.github/workflows/wsp-final-promote.yml'
+      - '.github/workflows/wsp-final-publish.yml'
+      - '.github/workflows/wsp-final-controller-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guard-tests:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -B .github/release-tools/test-promotion.py
