@@ -32,7 +32,7 @@ def verify():
     check(os.environ.get("GITHUB_REPOSITORY")==DEST and os.environ.get("GITHUB_REF")=="refs/heads/main","wrong repository/ref")
     dest=os.environ["GITHUB_SHA"]
     check(git(root,"rev-parse","HEAD").decode().strip()==dest,"destination SHA mismatch")
-    req=json.loads((root/".github/release-control/dry-run.json").read_text())
+    req=json.loads((Path(sys.argv[2]) if len(sys.argv)>2 else root/".github/release-control/dry-run.json").read_text())
     check(req["mode"]=="dry-run" and req["source_repository"]==SOURCE and req["destination_repository"]==DEST,"request not authorized for dry-run")
     sha=req["source_sha"]
     check(re.fullmatch(r"[0-9a-f]{40}",sha),"full source SHA required")
@@ -56,6 +56,7 @@ def verify():
                 continue
             check(mode in ("100644","100755") and kind=="blob","non-regular file "+p)
             raw=git(tmp,"cat-file","blob",oid)
+            check(not raw.startswith(b"version https://git-lfs.github.com/spec/v1\n"),"unresolved LFS pointer "+p)
             check(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==oid,"Git blob mismatch "+p)
             entries[p]=raw
         manifest=json.loads(entries[BASE+"www/runtime-manifest.json"])

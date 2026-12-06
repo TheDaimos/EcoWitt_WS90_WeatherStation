@@ -1,0 +1,10 @@
+{
+  "mode": "rehearsal",
+  "source_sha": "7b24756548d144e8ee22dd8150dec1f8f3541e86",
+  "version": "3.0.10",
+  "minimum_ha": "2026.9.0",
+  "operator_acceptance": false,
+  "redistribution_review": false,
+  "release_notes_approved": false,
+  "license_sha256": null
+}

@@ -1,0 +1,46 @@
+name: WSP FINAL candidate preparation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/release-control/prepare.json'
+      - '.github/release-tools/candidate.py'
+      - '.github/release-tools/browser-smoke.py'
+      - '.github/workflows/wsp-final-prepare.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wsp-final-prepare
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare candidate and independent archive material
+        run: python -B .github/release-tools/candidate.py prepare "$RUNNER_TEMP/wsp-candidate"
+      - name: Execute candidate QA and isolated promotion rehearsal
+        run: python -B .github/release-tools/candidate.py exercise "$RUNNER_TEMP/wsp-candidate"
+      - name: Check destination remains untouched
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-FINAL-candidate-evidence
+          path: ${{ runner.temp }}/wsp-candidate/evidence/
+          if-no-files-found: warn
+          retention-days: 30
