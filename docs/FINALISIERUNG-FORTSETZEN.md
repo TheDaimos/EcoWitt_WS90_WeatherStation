@@ -97,3 +97,8 @@ Nach jedem Block hier Datum, bearbeitete Dateien, Commit-SHA, Testnachweise, off
 
 - Run 47684516454, Job 146192932722 completed/success, alle Schritte grün. Lizenzfreigabe true, tatsächlicher Kandidat 5fbe53d9cd2c1afc69823876a336224344444486, Quell-SHA cf52186bf2ba8b680f61ad6e73d737830a734e45, Base f5ef5600ced903c30462f83867b46ce23e62c2b7. Kandidaten-QA inklusive Node, 8 HA-Core, Chromium/WebKit und lokale Promotion/Tag erfolgreich. Kein Remote-Release.
 - Artefakt 16002596433 (736576675 Bytes, bis 05.01.2027), PRE_MERGE 495 Dateien, Kandidat 766 Dateien, Install-Paket 55791158 Bytes. Konkrete Hashes und Sicherungsanleitung in V3.0.17-PREPARE-EVIDENCE.json und FIRST-FINAL-PROMOTION.md. Externe PRE_MERGE-Sicherung und Promotion-Autorisierung offen. Keine weiteren CI-Wiederholungen nötig. Main unverändert.
+
+### 2026-12-06 · Promotion-Autorisierung erhalten, Sicherungsnachweis widersprüchlich
+
+- Betreiber hat die Übertragung des exakten Kandidaten 5fbe53d9cd2c1afc69823876a336224344444486 auf main ausdrücklich autorisiert. Die gleichzeitige Angabe der Sicherungsreferenz „Kein backup“ widerspricht der Bestätigung einer unabhängigen PRE_MERGE-Sicherung. Diese Sicherung wird deshalb nicht attestiert. Keine Wiederholung der Kandidaten-QA und keine erneute Promotion-Autorisierung für den unveränderten Kandidaten nötig.
+- Main f5ef5600ced903c30462f83867b46ce23e62c2b7 unverändert. Prepare-Evidenz 16002596433 vorhanden, nicht abgelaufen. Kein Promote-Control-Request angelegt, keine Übertragung. Nächster Schritt: tatsächliche unabhängige Sicherung und Referenz bestätigen oder eine ausdrückliche Änderung der bestehenden Archivrichtlinie separat besprechen; keine fingierte Bestätigung und kein stillschweigendes Umgehen des Runbooks.
