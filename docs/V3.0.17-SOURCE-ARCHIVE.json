@@ -1,0 +1,21 @@
+{
+  "source_sha": "cf52186bf2ba8b680f61ad6e73d737830a734e45",
+  "run": 47683520508,
+  "artifact": 16001782084,
+  "expires_utc": "2027-01-05T18:10:47Z",
+  "files": 1448,
+  "license_sha256": "b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2",
+  "artifact_bytes": 1584450018,
+  "artifact_sha256": "f44ced430d05fa5ee3cd893a14f944b68756d9c2646948b68af4712981f7a203",
+  "zip": {
+    "name": "WSP-V3.0.17-DEV-SOURCE-cf52186bf2ba.zip",
+    "bytes": 818785787,
+    "sha256": "e7d87e2c49af7f7d85bce1a7b57181c2b4902fd2830d61e48d8cdd37a6097b10"
+  },
+  "bundle": {
+    "name": "WSP-V3.0.17-DEV-HISTORY-cf52186bf2ba.bundle",
+    "bytes": 765325981,
+    "sha256": "7fd193bc8fb3730013cbc6896bb09667f20637c1053eac6b9ec3899b35fd7137"
+  },
+  "independent_backup_confirmed": false
+}
