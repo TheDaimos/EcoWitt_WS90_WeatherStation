@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: TheDaimos/EcoWitt_WS90_WeatherStation_Pub
-          ref: 86f1b2b8dc6dde185f5924b6eaffdd871058e14f
+          ref: 3fc67ffce603d3a33e88560c54b668d9e02e8b6b
           path: _website_source
           persist-credentials: false
           sparse-checkout: docs
@@ -38,7 +38,7 @@ jobs:
           diff -qr "$src/demo/assets" docs/demo/assets
           cmp "$src/assets/branding/emblem-1024.png" docs/assets/branding/emblem-1024.png
           cat > docs/WEBSITE-SOURCE.md <<'EOF'
-          Project Page V0.4.0 public preview. Website source 86f1b2b8dc6dde185f5924b6eaffdd871058e14f; simulated browser runtime V3.0.10 DEV from 9940f675d8565d028aca25e19887a847391e9baa. Public presentation only, not a software release or install package. No backend, DRA configuration, private sensor data or release-control files transferred. The original modular demo is used with a local-only browser CSP. Original screenshots will be added separately.
+          Project Page V0.4.0 public preview. Website source 3fc67ffce603d3a33e88560c54b668d9e02e8b6b; simulated browser runtime V3.0.10 DEV from 9940f675d8565d028aca25e19887a847391e9baa. Public presentation only, not a software release or install package. No backend, DRA configuration, private sensor data or release-control files transferred. The original modular demo is used with a local-only browser CSP and a preconfigured simulated station, so visitors can start directly with the weather instruments. Original screenshots will be added separately.
           EOF
       - name: Install browser
         run: |
