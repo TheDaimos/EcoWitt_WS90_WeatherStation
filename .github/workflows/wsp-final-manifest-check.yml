@@ -44,7 +44,15 @@ jobs:
           PY
       - name: Hassfest
         uses: home-assistant/actions/hassfest@master
-      - name: HACS integration validation
+      - name: Verify unchanged owner-approved community license
+        run: |
+          echo 'b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2  LICENSE' | sha256sum --check
+          cmp LICENSE LICENSE.md
+          cmp LICENSE custom_components/weather_station_premium/LICENSE
+      - name: HACS Custom Repository technical validation (OSI license check not applicable)
         uses: hacs/action@main
         with:
           category: integration
+          # Officially documented exception for this non-OSI Custom Repository.
+          # Not an eligibility test for the HACS default catalog.
+          ignore: license
