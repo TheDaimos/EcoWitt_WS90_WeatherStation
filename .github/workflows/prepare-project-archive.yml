@@ -1,0 +1,63 @@
+name: Verify versioned public demo archive
+on:
+  push:
+    branches:
+      - ops/project-page-preview-v0.5.0
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: TheDaimos/EcoWitt_WS90_WeatherStation_Pub
+          ref: bd4c809c75e6a09a095e2e87e16cc6117a6d22ac
+          path: _website_source
+          persist-credentials: false
+          sparse-checkout: docs
+      - name: Transfer versioned demo without replacing archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=_website_source/docs
+          dest=docs/demos/v3.0.11
+          test ! -e "$dest"
+          mkdir -p "$dest"
+          cp "$src/index.html" "$src/style.css" "$src/script.js" "$src/DEMO-ARCHIVE.md" docs/
+          cp -a "$src/demos/v3.0.11/." "$dest/"
+          test "$(find "$dest" -type f | wc -l)" -eq 224
+          diff -qr "$src/demos/v3.0.11" "$dest"
+          diff -qr "$src/demo" docs/demo --exclude=DEMO-SOURCE.md
+          test -z "$(git status --porcelain -- docs/demo)"
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/wsp-preview" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/wsp-preview/node_modules/.bin/playwright" install chromium
+      - name: Browser acceptance of both versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/preview-site"
+          ln -s "$PWD/docs" "$RUNNER_TEMP/preview-site/EcoWitt_WS90_WeatherStation"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview-site" > "$RUNNER_TEMP/preview-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/EcoWitt_WS90_WeatherStation/ >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/wsp-preview/node_modules" node .github/website-archive-smoke.cjs
+      - name: Stage verified website snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/index.html docs/style.css docs/script.js docs/DEMO-ARCHIVE.md docs/demos/v3.0.11
+          test -z "$(git diff --cached --name-only -- docs/demo)"
+          git commit -m "Verified V0.5.0 website and both public demo versions"
+          git push origin HEAD:refs/heads/ops/project-page-preview-v0.5.0
+          git rev-parse HEAD
