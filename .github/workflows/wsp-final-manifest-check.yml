@@ -1,0 +1,50 @@
+name: V3.0.17 FINAL manifest correction verification
+on:
+  push:
+    branches: [release-preparation/final-manifest-fix-v3.0.17]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/final-manifest-fix-v3.0.17'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5ebaaa242daa7d92de45c55fdb11ec0f08618090
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm exact manifest-only product correction and regression protection
+        run: |
+          python -B - <<'PY'
+          import json, pathlib, subprocess, sys, tempfile
+          sys.path.insert(0,".github/release-tools")
+          import candidate
+          root=pathlib.Path.cwd()
+          path="custom_components/weather_station_premium/manifest.json"
+          before=json.loads(subprocess.check_output(["git","show","5fbe53d9cd2c1afc69823876a336224344444486:"+path]))
+          after=json.loads((root/path).read_text())
+          assert before==after
+          assert list(after)==["domain","name"]+sorted(k for k in after if k not in ("domain","name"))
+          changed=subprocess.check_output(["git","diff","--name-only","5fbe53d9cd2c1afc69823876a336224344444486","HEAD"],text=True).splitlines()
+          assert set(changed)=={path,".github/release-tools/candidate.py"},changed
+          with tempfile.TemporaryDirectory() as d:
+              p=pathlib.Path(d)/"manifest.json"
+              candidate.write_manifest(p,before)
+              assert p.read_bytes()==(root/path).read_bytes()
+          candidate.verify_candidate(root,"cf52186bf2ba8b680f61ad6e73d737830a734e45","3.0.17")
+          print("PASS identical manifest values, required field order, runtime hashes and exact candidate regression verification")
+          PY
+      - name: Hassfest
+        uses: home-assistant/actions/hassfest@master
+      - name: HACS integration validation
+        uses: hacs/action@main
+        with:
+          category: integration
