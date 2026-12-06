@@ -1,0 +1,6 @@
+{
+  "mode": "dry-run",
+  "source_repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+  "destination_repository": "TheDaimos/EcoWitt_WS90_WeatherStation",
+  "source_sha": "f8bc59fdc8caa090a221a138676cfe6468f19bd4"
+}
