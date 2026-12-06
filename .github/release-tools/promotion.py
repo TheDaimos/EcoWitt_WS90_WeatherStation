@@ -20,6 +20,28 @@ def obtain(run,name,out):
     gh("run","download",run,"--repo",DST,"--name",name,"--dir",out)
 def match(path,expected):
     check(path.is_file() and digest(path)==expected,"artifact mismatch "+path.name)
+# One-time, operator-authorized PRE_MERGE exception. Never represents an external backup.
+# Scope is deliberately pinned to this already reviewed candidate and original main.
+WAIVER_SCOPE={"base_sha":"f5ef5600ced903c30462f83867b46ce23e62c2b7","candidate_sha":"5fbe53d9cd2c1afc69823876a336224344444486","source_sha":"cf52186bf2ba8b680f61ad6e73d737830a734e45","version":"3.0.17","prepare_run":47684516454}
+WAIVER_POLICY={"mode":"github_artifact_only","operator_waiver":True,"independent_backup_confirmed":False,"artifact_id":16002596433,"artifact_sha256":"4ce4b6148ee079872de936bbb8f144ac58739edccde3b9ad2320bb27307b36d1","zip_sha256":"db38a73261415c3dddcc685df8751d9c90a5003469adfef4d1562f1ff59b866b","bundle_sha256":"dcf1b5ceac9bc1fe71d33debe02999302d95d141546e75452cc904a2958e164d","reference":"https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/actions/runs/47684516454/artifacts/16002596433","statement":"Ich verzichte ausdrücklich auf die zusätzliche externe PRE-MERGE-Sicherung und möchte die Archivierungsrichtlinie entsprechend anpassen. Das vorhandene GitHub-Sicherungsarchiv genügt mir. Finalisierung fortsetzen."}
+
+def waiver_ok(req):
+    return (all(req.get(k)==v for k,v in WAIVER_SCOPE.items())
+            and req.get("premerge_policy")==WAIVER_POLICY
+            and req.get("independent_premerge") is None
+            and req.get("action")=="promote" and req.get("authorize") is True)
+
+def check_waiver_contract():
+    valid={**WAIVER_SCOPE,"premerge_policy":dict(WAIVER_POLICY),"action":"promote","authorize":True}
+    check(waiver_ok(valid),"authorized waiver self-test failed")
+    for key in WAIVER_SCOPE:
+        check(not waiver_ok({**valid,key:"wrong"}),"waiver accepted wrong "+key)
+    for key in WAIVER_POLICY:
+        check(not waiver_ok({**valid,"premerge_policy":{**WAIVER_POLICY,key:"wrong"}}),"waiver accepted wrong "+key)
+    check(not waiver_ok({**valid,"authorize":False}),"waiver accepted no approval")
+    check(not waiver_ok({**valid,"independent_premerge":{"reference":"invented"}}),"waiver accepted external claim")
+    print("PASS one-time PRE_MERGE waiver contract and negative scope tests")
+
 def guard(kind):
     check(os.environ["GITHUB_REPOSITORY"]==DST,"wrong controller repository")
     path=".github/release-control/"+kind+".json"
@@ -28,7 +50,12 @@ def guard(kind):
     check(full(anchor) and full(req["candidate_sha"]) and full(req["source_sha"]) and version(req["version"]),"bad request")
     # The control commit is exactly one child of the reviewed main commit.
     check(git(ROOT,"rev-parse","HEAD^").decode().strip()==anchor,"control branch is not based on approved anchor")
-    check(git(ROOT,"diff","--name-only",anchor,"HEAD").decode().splitlines()==[path],"control branch changes more than request")
+    changed=git(ROOT,"diff","--name-only",anchor,"HEAD").decode().splitlines()
+    if kind=="promote" and waiver_ok(req):
+        check_waiver_contract()
+        check(set(changed)=={path,".github/release-tools/promotion.py"} and len(changed)==2,"waiver branch changes more than request and scoped controller")
+    else:
+        check(changed==[path],"control branch changes more than request")
     branch="ops/wsp-final-"+kind+"/v"+req["version"]+"-"+req["candidate_sha"][:12]
     check(os.environ["GITHUB_REF"]=="refs/heads/"+branch,"wrong control branch")
     check(req["authorize"] is True and req["action"]==kind,"explicit approval missing")
@@ -48,8 +75,16 @@ def validate_prepare(r, req, evidence):
         check(a["commit"]==r["base_sha" if part=="premerge" else "candidate_sha"],"archive identity")
         for typ in ("zip","bundle"):
             p=evidence/a[typ];check(p.parent==evidence,"archive path");match(p,a[typ+"_digest"])
-    a=r["premerge"]; att=req["independent_premerge"]
-    check(att["zip_sha256"]==a["zip_digest"]["sha256"] and att["bundle_sha256"]==a["bundle_digest"]["sha256"] and isinstance(att["reference"],str) and bool(att["reference"].strip()),"independent PRE-MERGE attestation missing")
+    a=r["premerge"]
+    if waiver_ok(req):
+        att=req["premerge_policy"]
+        check(att["zip_sha256"]==a["zip_digest"]["sha256"] and att["bundle_sha256"]==a["bundle_digest"]["sha256"],"waiver archive hashes mismatch")
+        artifact=api("actions/artifacts/"+str(att["artifact_id"]))
+        check(artifact["id"]==att["artifact_id"] and artifact["name"]=="WSP-FINAL-candidate-evidence" and artifact["expired"] is False and artifact["digest"]=="sha256:"+att["artifact_sha256"] and artifact["workflow_run"]["id"]==req["prepare_run"] and artifact["workflow_run"]["head_sha"]==req["base_sha"],"waiver artifact identity mismatch")
+        print("PASS verified GitHub PRE_MERGE ZIP/bundle; external backup explicitly waived, not attested")
+    else:
+        att=req["independent_premerge"]
+        check(att["zip_sha256"]==a["zip_digest"]["sha256"] and att["bundle_sha256"]==a["bundle_digest"]["sha256"] and isinstance(att["reference"],str) and bool(att["reference"].strip()),"independent PRE-MERGE attestation missing")
 def promote(out):
     q=guard("promote")
     check(remote("refs/heads/main")==q["base_sha"],"main changed; reprepare required")
@@ -69,7 +104,7 @@ def promote(out):
     check(remote("refs/heads/main")==q["base_sha"],"main changed during verification")
     git(ROOT,"push","origin",q["candidate_sha"]+":refs/heads/main")
     check(remote("refs/heads/main")==q["candidate_sha"],"main promotion not verified")
-    write(out/"PROMOTION.json",{"candidate_sha":q["candidate_sha"],"base_sha":q["base_sha"],"prepare_run":q["prepare_run"],"source_sha":q["source_sha"],"version":q["version"],"premerge":r["premerge"],"independent_premerge":q["independent_premerge"]})
+    write(out/"PROMOTION.json",{"candidate_sha":q["candidate_sha"],"base_sha":q["base_sha"],"prepare_run":q["prepare_run"],"source_sha":q["source_sha"],"version":q["version"],"premerge":r["premerge"],"independent_premerge":q.get("independent_premerge"),"premerge_policy":q.get("premerge_policy")})
     with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write("candidate_sha="+q["candidate_sha"]+"\n")
 def publish(out):
     q=guard("publish");sha=q["candidate_sha"];tag="v"+q["version"]

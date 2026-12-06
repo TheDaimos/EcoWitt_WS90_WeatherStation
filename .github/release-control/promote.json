@@ -1,0 +1,20 @@
+{
+  "action": "promote",
+  "authorize": true,
+  "base_sha": "f5ef5600ced903c30462f83867b46ce23e62c2b7",
+  "candidate_sha": "5fbe53d9cd2c1afc69823876a336224344444486",
+  "source_sha": "cf52186bf2ba8b680f61ad6e73d737830a734e45",
+  "version": "3.0.17",
+  "prepare_run": 47684516454,
+  "premerge_policy": {
+    "mode": "github_artifact_only",
+    "operator_waiver": true,
+    "independent_backup_confirmed": false,
+    "artifact_id": 16002596433,
+    "artifact_sha256": "4ce4b6148ee079872de936bbb8f144ac58739edccde3b9ad2320bb27307b36d1",
+    "zip_sha256": "db38a73261415c3dddcc685df8751d9c90a5003469adfef4d1562f1ff59b866b",
+    "bundle_sha256": "dcf1b5ceac9bc1fe71d33debe02999302d95d141546e75452cc904a2958e164d",
+    "reference": "https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/actions/runs/47684516454/artifacts/16002596433",
+    "statement": "Ich verzichte ausdrücklich auf die zusätzliche externe PRE-MERGE-Sicherung und möchte die Archivierungsrichtlinie entsprechend anpassen. Das vorhandene GitHub-Sicherungsarchiv genügt mir. Finalisierung fortsetzen."
+  }
+}
