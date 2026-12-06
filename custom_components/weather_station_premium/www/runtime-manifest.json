@@ -1,0 +1,931 @@
+{
+  "files": {
+    "AIE-assets.json": {
+      "bytes": 14437,
+      "sha256": "5143133f2d2d63ef7bb9a7e403065f832843c30233ebac7cc8198e0578c21d7e"
+    },
+    "AIE-settings.json": {
+      "bytes": 4208,
+      "sha256": "6517cdd6c49f69b20562cc9307daaa844dd78552ac7054764a6d2c4d325e4830"
+    },
+    "about.js": {
+      "bytes": 37413,
+      "sha256": "04f8bcc85c74cd1d2e25598d2361a0644d24afb474bf864d3bc20044db3bfcdd"
+    },
+    "aie.js": {
+      "bytes": 56173,
+      "sha256": "e13f102913271f97775ab10654805a299d324ee76334ef7b8b66ef4ce5fceb4a"
+    },
+    "assets/aie-01-barometer-analog-hpa.webp": {
+      "bytes": 85832,
+      "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0"
+    },
+    "assets/aie-01-bodennebel-sonnenaufgang.webp": {
+      "bytes": 80702,
+      "sha256": "ff3a0d9de844ea7e66f50a2d62293a6481185d9c2573cb3ecb01b6d64ada514d"
+    },
+    "assets/aie-01-sonne-helligkeitsregler.webp": {
+      "bytes": 92080,
+      "sha256": "d504f2796b5445f7d9e66f2d04fc53b6abf0ecd2e2cb221c259931d256ec589b"
+    },
+    "assets/aie-01-tropfen-nebel.webp": {
+      "bytes": 63088,
+      "sha256": "6df3dc3dbb792243917477eb6428df6783cb654e5fc54037ea656ee6d96fe314"
+    },
+    "assets/aie-01-waerme.webp": {
+      "bytes": 79144,
+      "sha256": "1704d22d717a8408d3b409bbe87abeb67941a4673c9ffde7a2c190fddc70d260"
+    },
+    "assets/aie-01-winterlandschaft.webp": {
+      "bytes": 101326,
+      "sha256": "ce11c73649848b91347356c5f6f81a90cf9d134b90520f702be8987a5513e3b4"
+    },
+    "assets/aie-02-glatteis.webp": {
+      "bytes": 95500,
+      "sha256": "bc44cb56ce6a56e72ff3d48a3cc9953de69c289786d189cfc8416bf47e706f64"
+    },
+    "assets/aie-02-gluehbirne.webp": {
+      "bytes": 93454,
+      "sha256": "3ca3d581683931632432eca0687927b2efd45d0df1ee6c8772513742bcd6760e"
+    },
+    "assets/aie-02-kaelte.webp": {
+      "bytes": 102596,
+      "sha256": "8acb664ef800de5427d90679e2b5be85ce0d7e93c0205988294cc002d9a5a168"
+    },
+    "assets/aie-02-schneefall-intensitaet.webp": {
+      "bytes": 89604,
+      "sha256": "ad2a6fa6a1397ab7b985258f19553583bfe4934227c3b6c64ada522a42c7d067"
+    },
+    "assets/aie-02-sonnenstrahlen-durch-wolken.webp": {
+      "bytes": 77906,
+      "sha256": "b184bbd4743a3fe34e014957eb2b692d4e132f1bb885116fa9290a0c8845cc48"
+    },
+    "assets/aie-02-tropfen-prozent.webp": {
+      "bytes": 69724,
+      "sha256": "9d97de397d70b1f2d1ac064f2f16eb4760629b87fa8eebf017b57c7cc980dcca"
+    },
+    "assets/aie-02-wetterfronten.webp": {
+      "bytes": 64900,
+      "sha256": "9da7a8262103f29cf5f6ad27b586de2282592db107f40d00b60690304c0dda11"
+    },
+    "assets/aie-03-hygrometer.webp": {
+      "bytes": 68298,
+      "sha256": "1024c04ed7f35e4fb5e7c3dd0f4bb98e094717c0754500fb4915f3530cd614fc"
+    },
+    "assets/aie-03-nebel-strassenverkehr.webp": {
+      "bytes": 77130,
+      "sha256": "0459f2229dbae962b0d2e2e41b6327d714b97e6b4c9dfb65aef57574161b8109"
+    },
+    "assets/aie-03-quecksilberbarometer-wettertrend.webp": {
+      "bytes": 76166,
+      "sha256": "f54c774fd174cc3ef54ea2ed7e8d4595fca4619986b87c5ef3def65dd4d48368"
+    },
+    "assets/aie-03-schnee-glaettewarnung.webp": {
+      "bytes": 101946,
+      "sha256": "09076c8534bdaf392d23c1173641abf6a85f19e527a8b2676048ae5388c71b6c"
+    },
+    "assets/aie-03-sonneneinstrahlung-solarpanel.webp": {
+      "bytes": 82936,
+      "sha256": "4444cb92a8cbea6b71996c1dd808270b4e7b4e55d50b01744aaf4ae77d2684fe"
+    },
+    "assets/aie-03-temperaturtrend.webp": {
+      "bytes": 83352,
+      "sha256": "cb976f2f8e1b031670dded34aefbb34a16621283f6c9f3d651b7a999a6614371"
+    },
+    "assets/aie-04-helligkeitsskala.webp": {
+      "bytes": 94212,
+      "sha256": "8bbbd81e17acc3690c68c7dd09fb01d94191e309121899130c78e26f16f7fbc1"
+    },
+    "assets/aie-04-hpa-trenddiagramm.webp": {
+      "bytes": 69370,
+      "sha256": "169e5a8c5e2d68ace1730960bb4ed5e05935fe7330ef711d56f6768e1567aeba"
+    },
+    "assets/aie-04-lux-anzeige.webp": {
+      "bytes": 79004,
+      "sha256": "fe47e6ef0c76d85ab1c959fd7e151a0f9d0d9027247303ae996621a2bc0f048b"
+    },
+    "assets/aie-04-schneehoehe.webp": {
+      "bytes": 88440,
+      "sha256": "de1756831072866d126110630d0b18a5009bc003ab2bfc2aefc1c41e09b161cf"
+    },
+    "assets/aie-04-tau-kondensation.webp": {
+      "bytes": 83290,
+      "sha256": "2eadff719db17a1d0fa8337f6ec91a98d1d074ed8d90af83862f1e3b64382a56"
+    },
+    "assets/aie-04-temperatur-extreme.webp": {
+      "bytes": 90368,
+      "sha256": "65de749f955b8b4a2169b3ce2ef4ea5b3817fdb9cd2f6cc617b72f257cb62c12"
+    },
+    "assets/aie-04-wolke-tropfen.webp": {
+      "bytes": 67156,
+      "sha256": "7a87fbf57453bd75f13012fd684b3bbf6aa881c98af915a512ad5b10c329548f"
+    },
+    "assets/aie-05-feuchte-luftstroemung.webp": {
+      "bytes": 68280,
+      "sha256": "2f70d62f14c2ce6d4689239384c59cd0fa8596d5f9b35ecfa62572c0dcecc11e"
+    },
+    "assets/aie-05-gefrorener-see.webp": {
+      "bytes": 100034,
+      "sha256": "b71ec80b3a42b8b279f472617f28e5ca2c3bd0b33783f5c8037415a72c46d416"
+    },
+    "assets/aie-05-schneefallwahrscheinlichkeit.webp": {
+      "bytes": 87740,
+      "sha256": "4b9b71677443fa9be25bd407efa28946eedfce7cbf7fda58d0e5d49019d8b737"
+    },
+    "assets/aie-05-tag-nacht.webp": {
+      "bytes": 96576,
+      "sha256": "08ef83976b94ce0088c3dc79834c9940c26f4b1d5376696f3a37e2b857a14deb"
+    },
+    "assets/aie-05-uv-schutz.webp": {
+      "bytes": 74808,
+      "sha256": "b59169970b78f669e85c2ce44c975748fda2c35adfe310a58cf983f656dc24d6"
+    },
+    "assets/aie-06-nebel-windsack.webp": {
+      "bytes": 69662,
+      "sha256": "21dd9000a6b81e6b53a13ee6701eb8e8f02a8d1aa5084f02b679c600a3234ba4"
+    },
+    "assets/aie-06-schnee-frost.webp": {
+      "bytes": 93814,
+      "sha256": "92cd80517d689d1fca102861e8772b34ac4324619870382bb39ca1a15e2fd66e"
+    },
+    "assets/aie-06-segmentanzeige-hpa-wetter.webp": {
+      "bytes": 76666,
+      "sha256": "4d9b60bc634c874d1b4c5e19ddd264b7e71e25aabd0fe12085e45a4b1c40f688"
+    },
+    "assets/aie-06-sonnenintensitaet-balken.webp": {
+      "bytes": 71224,
+      "sha256": "59dbd34aa3a10186fae0d186e27eefa53c1511c0b96ffaa594d75ce6f2dc3f46"
+    },
+    "assets/aie-06-tauperle.webp": {
+      "bytes": 65618,
+      "sha256": "3dacb1a33f73c27e59388a49b50eb170f21fa117e59a4a14458faf0323b6bf35"
+    },
+    "assets/aie-06-temperaturanzeige.webp": {
+      "bytes": 85382,
+      "sha256": "1b49beba12f7f2d3ccda23ec230c78e95e3e1493a5ad6691cd27a177b9c1f641"
+    },
+    "assets/aie-07-vorherige-auswahl-04-solarstrahlung-watt-pro-quadratmeter.webp": {
+      "bytes": 82700,
+      "sha256": "47bafb4e6a0a9f7081508170bb4f8d909d4f9069e01927a3be6e645c410d0cf4"
+    },
+    "assets/aie-v308-01-platin-silber-berglandschaft-2048.webp": {
+      "bytes": 250162,
+      "sha256": "ce24cbd19b9daf05550e4da1f385ea5aa40c969ed888dd0afd345d30d9fef020"
+    },
+    "assets/aie-v308-02-platin-silber-regennasse-blaetter-2048.webp": {
+      "bytes": 234946,
+      "sha256": "4dfb64c8ca7d6c688267345ebe1ce138350ef161aac473275d22d7ae00d92df7"
+    },
+    "assets/aie-v308-03-platin-silber-aufspritzendes-regenwasser-2048.webp": {
+      "bytes": 268112,
+      "sha256": "d3f44f6bdbff3b21969bc66120f7fb3b1beb90b8b0eed8a0e11ea596b3708565"
+    },
+    "assets/aie-v308-04-platin-silber-hausdach-2048.webp": {
+      "bytes": 268806,
+      "sha256": "5c93e664bf3c60ec7f801465b04f821380cd4be504105cc55720a3969d382c60"
+    },
+    "assets/aie-v308-05-bronze-gold-berglandschaft-2048.webp": {
+      "bytes": 248504,
+      "sha256": "5211eaf0e8b9efd86e685e22cc44a378c71db3aa980d36eb85d78536c8f34b1d"
+    },
+    "assets/aie-v308-06-bronze-gold-regennasse-blaetter-2048.webp": {
+      "bytes": 235820,
+      "sha256": "5ed615c50ac89f8e3f89cb5badb1d3f17b5f828e78ab1511460020a32a1f885d"
+    },
+    "assets/aie-v308-07-bronze-gold-aufspritzendes-regenwasser-2048.webp": {
+      "bytes": 273608,
+      "sha256": "66311984856320a9b0f09c1b95ef1fdef7bfbcdb29c7960c42775c870a620bfe"
+    },
+    "assets/aie-v308-08-bronze-gold-hausdach-2048.webp": {
+      "bytes": 274214,
+      "sha256": "27a5fe20d2d2464d82cf962f4af2770247d15c67426732761d8c03dd889bd25d"
+    },
+    "assets/aie-v308-eisglasiertes-geast-im-bronzekreis-1.webp": {
+      "bytes": 310686,
+      "sha256": "739ae382a11f11065c79db354b6bf353fdd59d60c7252219962556a02d514882"
+    },
+    "assets/aie-v308-eisregen-im-bronzenen-rahmen-3.webp": {
+      "bytes": 316992,
+      "sha256": "df56b36f19f92a75cf8b0c9ac9342c6f9a1d5d3f0baf7bb76959caf83f7c5052"
+    },
+    "assets/aie-v308-eisregen-im-silbernen-rahmen-2.webp": {
+      "bytes": 370368,
+      "sha256": "4c21a47b88e496c8219699358fcb2ac822b47eb200aefc3c2e184eb94897d389"
+    },
+    "assets/aie-v308-glanzendes-gewitter-wettermedaillon-1.webp": {
+      "bytes": 356176,
+      "sha256": "2543e3f840f9c00c55c4738983c86abdf528242d115d056a838a5dee9bbd1a35"
+    },
+    "assets/aie-v308-goldener-sturmregen-im-kreis-5.webp": {
+      "bytes": 338472,
+      "sha256": "59ee1ca997c93424583669dfb035f5578a9be93db21f36ced5004bea1d560a44"
+    },
+    "assets/aie-v308-goldener-sturmregen-mit-wasserreflexionen-6.webp": {
+      "bytes": 367648,
+      "sha256": "c3f5e993e3d0cd187f26f825e578ab1d83f8df39d083012581733aed27debd02"
+    },
+    "assets/aie-v308-polierter-silberrahmen-mit-gewitterwolken-3.webp": {
+      "bytes": 313060,
+      "sha256": "d4b0cd503a77f0041f01b747a395a690278cf684f1ac3544f56492ca018c7885"
+    },
+    "assets/aie-v308-silberner-rahmen-mit-gewitterlandschaft-4.webp": {
+      "bytes": 342312,
+      "sha256": "150986bc791ecf192c74239b19091b5a66c397adda16fdab40cdfd2f8b782c96"
+    },
+    "assets/aie-v308-sturmischer-regen-uber-spiegelndem-wasser-2.webp": {
+      "bytes": 341800,
+      "sha256": "d33e947068ad4edb5a6042b299443157157b8c2dee450dc0447afbcbf3b0412a"
+    },
+    "assets/aie-v309-black_ice_no_snow_01.webp": {
+      "bytes": 332696,
+      "sha256": "d8d38112a15ea2f86a174a0814e97937def5fb41a81ea4f61a29d1eaa77a0277"
+    },
+    "assets/aie-v309-black_ice_no_snow_02.webp": {
+      "bytes": 329272,
+      "sha256": "cbe95b62a7b184d6f1a20a58fadabd0a2bf4ff8c8f76ca1be79b9f18ae98c6cb"
+    },
+    "assets/aie-v309-black_ice_no_snow_03.webp": {
+      "bytes": 377580,
+      "sha256": "c5a7d945e9d29b9e4607eec42acf1ed5bec480d751ecfc250414b4bd2e8ae26f"
+    },
+    "assets/aie-v309-black_ice_no_snow_04.webp": {
+      "bytes": 397358,
+      "sha256": "4740b873f0632169ee631b88d03242a98aed4c487f9e7ce46512b672d6ba9f0e"
+    },
+    "assets/aie-v309-black_ice_no_snow_05.webp": {
+      "bytes": 348314,
+      "sha256": "1ea2ab132fa21cd36fca1d6720d0e50146965122afaedddd7b94f3543ad78d84"
+    },
+    "assets/aie-v309-black_ice_no_snow_06.webp": {
+      "bytes": 337686,
+      "sha256": "544addaaa5785b59b66f5a3861a1754192a52b3368c70a16726557ea1bd631a7"
+    },
+    "assets/aie-v309-black_ice_no_snow_07.webp": {
+      "bytes": 482194,
+      "sha256": "6a2055c68e968ff04ef2e971b2f19d660b1b315168f386bf8ebf25e4d8c23dd5"
+    },
+    "assets/aie-v309-black_ice_no_snow_08.webp": {
+      "bytes": 510054,
+      "sha256": "75fbbe86125e069a266b6112e1b127503536472d24efc004eede218abc247f44"
+    },
+    "assets/aie-v309-black_ice_no_snow_09.webp": {
+      "bytes": 406998,
+      "sha256": "f94bca3f0951724efb5c8165840ab2225fd7ef28bc59cc524598493129464ee3"
+    },
+    "assets/aie-v309-black_ice_no_snow_10.webp": {
+      "bytes": 317006,
+      "sha256": "f1203dfd483af73899db339a310605a085e86e784885d17fc2baa8579fb31a5d"
+    },
+    "assets/aie-v309-black_ice_no_snow_11.webp": {
+      "bytes": 409706,
+      "sha256": "0490520fec178ac3de8b8aab7f9d43aaae0ad3b13d5abe039032888c41716961"
+    },
+    "assets/aie-v309-black_ice_no_snow_12.webp": {
+      "bytes": 362278,
+      "sha256": "e4b46b250b033ea2dbaf7e1295be476bb1b0c4a7cf5c0c60177a86c01c27e75a"
+    },
+    "assets/aie-v309-clear_day_01.webp": {
+      "bytes": 362610,
+      "sha256": "e9f60345443c983f006b8149e7537564023994f79566ddd0caebb8cfe81811a3"
+    },
+    "assets/aie-v309-clear_day_02.webp": {
+      "bytes": 355352,
+      "sha256": "46c46d2a671d75e5bc9fe869c5ffed840191e89f39e7bbe871dbd44761e66911"
+    },
+    "assets/aie-v309-clear_day_03.webp": {
+      "bytes": 400902,
+      "sha256": "0d8d4abe45b1901f2569ede112d03dc0d1cae473c1bfba8f8c9864772b99ab46"
+    },
+    "assets/aie-v309-clear_day_04.webp": {
+      "bytes": 364990,
+      "sha256": "fd1d9599af544ef372e5bafe892a30ffb60a6f0dc8d1b5cc39efed73288e45c6"
+    },
+    "assets/aie-v309-clear_day_05.webp": {
+      "bytes": 383182,
+      "sha256": "778e5f7e2a2d799243100f8dba39e5dc669e82ba87a7fe71f0d56eed4e3aef8d"
+    },
+    "assets/aie-v309-clear_day_06.webp": {
+      "bytes": 340994,
+      "sha256": "abb219c85e35cafa9a7b8c6bce5ab208661dc7427634da13d7d919bdbdf06b67"
+    },
+    "assets/aie-v309-clear_day_07.webp": {
+      "bytes": 371746,
+      "sha256": "fc1880bfdfe6b56aaa00b63eb5232d5c6244dac7735bc53964153e6d9ffbafe8"
+    },
+    "assets/aie-v309-clear_day_08.webp": {
+      "bytes": 342938,
+      "sha256": "2b5915c02de22585da61d38b8e04d0486fe07c202d6eecc04f79fcd668f26736"
+    },
+    "assets/aie-v309-flash_ice_01.webp": {
+      "bytes": 455548,
+      "sha256": "3c4796784fa3e5aa78df11cfe0851e861f14d2440c0279a1cca04e673c375bf7"
+    },
+    "assets/aie-v309-flash_ice_02.webp": {
+      "bytes": 413134,
+      "sha256": "fcbddfce26e8d997d4d6d3aaff0b0ccb57a396f0efdded48cfd42b814bc4265d"
+    },
+    "assets/aie-v309-flash_ice_03.webp": {
+      "bytes": 431868,
+      "sha256": "8fc6343ddd6ced951b72c83cdf739315109727ab1d268e6fbea7ae25ce4639de"
+    },
+    "assets/aie-v309-flash_ice_04.webp": {
+      "bytes": 566570,
+      "sha256": "850b46a794c8bd4909adb8a9115e886ece7437b138e6a2180d988a52e0c7b0ba"
+    },
+    "assets/aie-v309-flash_ice_05.webp": {
+      "bytes": 608756,
+      "sha256": "5aebae17c072cd25feb6a10eacc0421dde30ffb5157480341ca70b01d6541e4a"
+    },
+    "assets/aie-v309-flash_ice_06.webp": {
+      "bytes": 386604,
+      "sha256": "1b05dd72d493197c5e1c760bd132830620fdd2cd44560d5a7c1e6154efaeba9e"
+    },
+    "assets/aie-v309-flash_ice_07.webp": {
+      "bytes": 655028,
+      "sha256": "84c268dde9b44fc807b03107b0fa74c490ab3da328c1f287c31998d067a0938d"
+    },
+    "assets/aie-v309-flash_ice_08.webp": {
+      "bytes": 371780,
+      "sha256": "6c9c1398dd481bef838982dc71c9392d677a7749499249680fca6c39bad2c911"
+    },
+    "assets/aie-v309-flash_ice_09.webp": {
+      "bytes": 427256,
+      "sha256": "5b58b395e923a68e0f19e9ba1f9247f94013253b0bb72d0d1202b03f077b8714"
+    },
+    "assets/aie-v309-flash_ice_10.webp": {
+      "bytes": 419172,
+      "sha256": "a959b69eb71ee253960ab8586cc0472baa3728b5a4ecf3e0c9fea944277516d4"
+    },
+    "assets/aie-v309-flash_ice_11.webp": {
+      "bytes": 595714,
+      "sha256": "cda7a605efc06836c52a4a6f1dfdcc516e87f721f86d52e5e6196004c142579f"
+    },
+    "assets/aie-v309-flash_ice_12.webp": {
+      "bytes": 386026,
+      "sha256": "5205cb4c31fdbc3c1d57e5633ed820a63a5e8c7bf1f5350117e6e31fc1b5aadd"
+    },
+    "assets/aie-v309-flash_ice_13.webp": {
+      "bytes": 438764,
+      "sha256": "542346be156ff9239c73693ce7a159c2e16319854b3b055871ec695437b3eaba"
+    },
+    "assets/aie-v309-flash_ice_14.webp": {
+      "bytes": 587090,
+      "sha256": "ac2af7cf1c927ab43f3952bfb53414b75cae791bd0f0d30f71148d85b4bd4f1d"
+    },
+    "assets/aie-v309-flash_ice_15.webp": {
+      "bytes": 388674,
+      "sha256": "5c89520b07f04d246b5fa1468ed52144a8e10f33aba4f4692ebd77b00f283eaa"
+    },
+    "assets/aie-v309-freezing_rain_01.webp": {
+      "bytes": 397458,
+      "sha256": "8e3291d53365bb1bf164bb2edae8135626153c2c7924032c362a77411570fd01"
+    },
+    "assets/aie-v309-freezing_rain_02.webp": {
+      "bytes": 419610,
+      "sha256": "ef9c7ede512889b631a3bc173876e413220e07cb443e76d6c3f22e4f191ab48d"
+    },
+    "assets/aie-v309-freezing_rain_03.webp": {
+      "bytes": 423224,
+      "sha256": "56d473a5ff8238c5ed273dc4109b770f2180d341308426c4b7a9e2234e9d613d"
+    },
+    "assets/aie-v309-freezing_rain_04.webp": {
+      "bytes": 384480,
+      "sha256": "1ebe42da861b87668f642bcfba3b0915b2fec91662640978530f82f6bbddbaa2"
+    },
+    "assets/aie-v309-freezing_rain_05.webp": {
+      "bytes": 469030,
+      "sha256": "05895eafa840eb28a47b1a0c834b9ab038eefa3bbf53fb4302a475b5f45be9ef"
+    },
+    "assets/aie-v309-freezing_rain_06.webp": {
+      "bytes": 397620,
+      "sha256": "0f3d60b1a259aa0d451bf4314a2d19ec7b64e335934969d331c290455a756f8f"
+    },
+    "assets/aie-v309-freezing_rain_07.webp": {
+      "bytes": 313360,
+      "sha256": "7a1d6275ed1b315bd6a4a9da5b57391245a0942066177e05ea272e0554814819"
+    },
+    "assets/aie-v309-freezing_rain_08.webp": {
+      "bytes": 454470,
+      "sha256": "d90bb78acafe1e5c71cdedd2017c2c8c6402f2043dc20306597564b911214cb6"
+    },
+    "assets/aie-v309-freezing_rain_09.webp": {
+      "bytes": 386064,
+      "sha256": "c88d8ba8cd51d24f6f0f6d387d84ac7675c8579dcf2d649b0eb964dc9de318e7"
+    },
+    "assets/aie-v309-freezing_rain_10.webp": {
+      "bytes": 306624,
+      "sha256": "e76ef93ed5b0c897cf6b91ad6aae1a17e49f8fb1b0388cacd961ca61dfd344ad"
+    },
+    "assets/aie-v309-freezing_rain_11.webp": {
+      "bytes": 291612,
+      "sha256": "931354b0f007f63d13f22bff807bd51b57278fc596f9ba7cf201f05c89a3d03a"
+    },
+    "assets/aie-v309-freezing_rain_12.webp": {
+      "bytes": 445648,
+      "sha256": "2c6f4f74af5d00a64cbdd761c90c42668ac9dbad1adc29c92a670d05951f60b6"
+    },
+    "assets/aie-v309-freezing_rain_13.webp": {
+      "bytes": 320382,
+      "sha256": "f1618f479648e077d8c1987518f8b82b16fd54297a727c4603d143147fd8c61a"
+    },
+    "assets/aie-v309-freezing_rain_14.webp": {
+      "bytes": 382038,
+      "sha256": "aa3c41510d3ff5cfec898a3429c85404276a85d6dcc35cf64c39f99034171187"
+    },
+    "assets/aie-v309-frost_01.webp": {
+      "bytes": 387756,
+      "sha256": "f4304fa6be6aef6f55aa0fa8ef052655e71a525bcbd674b10c30fa26e5e78aa8"
+    },
+    "assets/aie-v309-frost_02.webp": {
+      "bytes": 658702,
+      "sha256": "dcde81b6d0cffdd7eb035505f403e8dac78c11be5784e3a687e134c8086f1e1d"
+    },
+    "assets/aie-v309-frost_03.webp": {
+      "bytes": 382156,
+      "sha256": "2a5c46688dda8329e03af2dbcb812dc5f4304efbc4598803b8b21fabf6acd172"
+    },
+    "assets/aie-v309-frost_04.webp": {
+      "bytes": 463518,
+      "sha256": "3db423d4007bd63e0c0c664feb836a17b370a412e5bbb184db99241909fb2f50"
+    },
+    "assets/aie-v309-frost_05.webp": {
+      "bytes": 446270,
+      "sha256": "d59fcc0db3e5cf097d30127cef5d05d359a18938eb5db6eeb2616d46d1bcabf6"
+    },
+    "assets/aie-v309-frost_06.webp": {
+      "bytes": 389338,
+      "sha256": "681278055f7e453d3a2bfabc61fe6a84c5af5589e22bb7b5193452d627cab196"
+    },
+    "assets/aie-v309-frost_07.webp": {
+      "bytes": 636052,
+      "sha256": "b764b27e7075cce05f4c8b6a7ff8a95ec04cb09e16853e87add7e5343cb49687"
+    },
+    "assets/aie-v309-frost_08.webp": {
+      "bytes": 614952,
+      "sha256": "34b092d91e7b4df76cc3078da14dff90134b86053799d8be878a26f3a6e649d4"
+    },
+    "assets/aie-v309-frost_09.webp": {
+      "bytes": 404376,
+      "sha256": "2b3480313ea759c45dcae1542f58110250595ab47ac389c9557475e9fca9395d"
+    },
+    "assets/aie-v309-frost_10.webp": {
+      "bytes": 392048,
+      "sha256": "edcb345766e33502f333ac654331a9d59570f8af6d8fde10959689d257d4e987"
+    },
+    "assets/aie-v309-frost_11.webp": {
+      "bytes": 618536,
+      "sha256": "931d7195ea6bcb9ee55039ecffe92591b9a56e08d571182528ed0b940c1163a4"
+    },
+    "assets/aie-v309-frost_12.webp": {
+      "bytes": 396512,
+      "sha256": "3fa1bec6a79894a2a971e817b3e4f79d63e0160af8f52431b3dfb897d193e608"
+    },
+    "assets/aie-v309-frost_13.webp": {
+      "bytes": 694150,
+      "sha256": "dfcc78a8fa71c89524bea23138b0148dc09d0fecacb0a60c6b7576d364a34349"
+    },
+    "assets/aie-v309-frost_14.webp": {
+      "bytes": 432666,
+      "sha256": "53d924c0c9983603cef99c5353aa09d94b9bc3a6ede7de414bdcc7b12d794e03"
+    },
+    "assets/aie-v309-frost_15.webp": {
+      "bytes": 415310,
+      "sha256": "f96af6f364f87e0a9c9be1be7e82450c198181d5ade1b1104d831c3fb2fe4b8d"
+    },
+    "assets/aie-v309-frost_16.webp": {
+      "bytes": 422652,
+      "sha256": "6c31d7c697c6980741b4568e6bbdf5c2abd29fcd7cd4ededa4d6d6b17631a2fd"
+    },
+    "assets/aie-v309-frost_17.webp": {
+      "bytes": 540828,
+      "sha256": "ad1671e9aa6ad295627de39053a22ea6778a2d85467afc2f362230f7be094ef0"
+    },
+    "assets/aie-v309-frost_18.webp": {
+      "bytes": 544230,
+      "sha256": "c605085dec779d3fab9da4a3f166b1abbfcbf661721d27225e2fbef6f3a9f955"
+    },
+    "assets/aie-v309-mist_01.webp": {
+      "bytes": 222360,
+      "sha256": "cadb0b8c0e22a0b626d9aba86bb782045b3eb6608f3a27323a398e666decc2de"
+    },
+    "assets/aie-v309-mist_02.webp": {
+      "bytes": 332884,
+      "sha256": "5338a2f3746ffdc8cb9639a1734e480263bf45bd178702af5466bb1a79bee970"
+    },
+    "assets/aie-v309-mist_03.webp": {
+      "bytes": 212566,
+      "sha256": "9c0dcc7bfbb4b131deeef00acba3f368362f334379a275da64d0671a23b76de2"
+    },
+    "assets/aie-v309-mist_04.webp": {
+      "bytes": 206814,
+      "sha256": "b12019eedb33f3bd30fa11a4ec9a375bd3727c8ecd6caf19c441148ee20a131c"
+    },
+    "assets/aie-v309-mist_05.webp": {
+      "bytes": 220854,
+      "sha256": "4b3576f25a973c750aa82f615ca5b844045d05d8f5be19f9d45cb6085e961364"
+    },
+    "assets/aie-v309-mist_06.webp": {
+      "bytes": 235576,
+      "sha256": "f63bfb9de52928b03cc059b850f3d6bc1c4d8f02e09eee38e147320af86991d2"
+    },
+    "assets/aie-v309-mist_07.webp": {
+      "bytes": 285102,
+      "sha256": "d5bf7335fb8d15c447d48897bf588fda1010109e093193ca980b9022d6e63aef"
+    },
+    "assets/aie-v309-mist_11.webp": {
+      "bytes": 249466,
+      "sha256": "9c0b0adf31fd4081cda27b7891d0810680a730e3d06a48df83e75697aa9d415f"
+    },
+    "assets/aie-v309-mist_12.webp": {
+      "bytes": 237450,
+      "sha256": "ca95185a38307de852a6ba2c070368812963840ed3a982267eb113c9b8b7634b"
+    },
+    "assets/aie-v309-mist_13.webp": {
+      "bytes": 207928,
+      "sha256": "b61a18e9a01dc24f12d169402e1dfec884d4fac79d9dc190308f69dece3385bb"
+    },
+    "assets/aie-v309-mist_14.webp": {
+      "bytes": 263538,
+      "sha256": "b0bb9556388e15cdd67c7fe55c53c75248576a5269dcc8ed5c7b42aa411da4b1"
+    },
+    "assets/aie-v309-moderate_rain_01.webp": {
+      "bytes": 393166,
+      "sha256": "eafa87bd3408d82a1fbe4799be5ff109f56ca4850dbe7c7c2c3a034fb19a05e8"
+    },
+    "assets/aie-v309-moderate_rain_02.webp": {
+      "bytes": 323476,
+      "sha256": "42f308a6af5d2ee3065e35f7e5426c47e4cf16b92ab58457a59a5dc2b4034a7c"
+    },
+    "assets/aie-v309-moderate_rain_03.webp": {
+      "bytes": 365956,
+      "sha256": "7e3d819a00edf62d5bf69c2caae3f70ef66bc84f71e7d8ac0a818ddac0f6cc75"
+    },
+    "assets/aie-v309-moderate_rain_04.webp": {
+      "bytes": 375284,
+      "sha256": "f36b3b5c3f225d0543bf4432c1e54672dc86b872ea447a5fb369994417baeaff"
+    },
+    "assets/aie-v309-moderate_rain_05.webp": {
+      "bytes": 365568,
+      "sha256": "d5b920b4ed3c5aae06470e19832d13720ce5af6832774bfc4ada94727b2e7733"
+    },
+    "assets/aie-v309-moderate_rain_06.webp": {
+      "bytes": 374338,
+      "sha256": "96a3d56da90118c72dacb26dd35d62ae523f462a4b66fe3ffa6ba1e0f6b8b461"
+    },
+    "assets/aie-v309-moderate_rain_07.webp": {
+      "bytes": 337570,
+      "sha256": "598ebe60d84b0c95a0fcb2fe0edee6691826c51f777884e60dfaaf416eb97731"
+    },
+    "assets/aie-v309-moderate_rain_08.webp": {
+      "bytes": 337544,
+      "sha256": "fd82dc653c9fd1a2e15d1c166956b004126b17944d3c2abd1451717650a9be58"
+    },
+    "assets/aie-v309-moderate_rain_09.webp": {
+      "bytes": 371440,
+      "sha256": "78bde6757dbb5002f36f0e408284142364b999cec70acb61a92876963cde8d70"
+    },
+    "assets/aie-v309-moderate_rain_10.webp": {
+      "bytes": 335234,
+      "sha256": "ef4ff459318dae032a8f459edcd67048be1aecffff7dc2dd38415675257094ab"
+    },
+    "assets/aie-v309-moderate_rain_11.webp": {
+      "bytes": 288678,
+      "sha256": "3e39ccc8dcf539e33f5b2c60ce0b6eedd27e6b887c3197cbe3f262e6ad43f8c1"
+    },
+    "assets/aie-v309-moderate_rain_12.webp": {
+      "bytes": 315402,
+      "sha256": "911d22bfc04158d3c12f8efb50d47b7ab3c334f0b47a329011e68bcea8e02989"
+    },
+    "assets/aie-v309-moderate_rain_13.webp": {
+      "bytes": 353408,
+      "sha256": "dcbb602d984a8f7fb823ba904ccf1ed8aa4c5daf51de7f301e351b3938b48ef6"
+    },
+    "assets/aie-v309-overcast_01.webp": {
+      "bytes": 271236,
+      "sha256": "cd7d35679bdbee4d9f2fd83bf5559aac7884a4777a44f2f6f8c1229b8c77ae12"
+    },
+    "assets/aie-v309-overcast_02.webp": {
+      "bytes": 248038,
+      "sha256": "619913a9f8fee8c8014517443bfa44a8be3fb9c861d0d2853631f30cc38c3aa6"
+    },
+    "assets/aie-v309-overcast_03.webp": {
+      "bytes": 188234,
+      "sha256": "ce51f8583bfdd3e8d7c7d7d5f30ce9926eceb6f94a8d3b388800e317a6563053"
+    },
+    "assets/aie-v309-overcast_04.webp": {
+      "bytes": 178662,
+      "sha256": "380f817734b4f1487345c2ca969cffe7e38cd17c2d5fbaf126a3856cc527e98c"
+    },
+    "assets/aie-v309-overcast_05.webp": {
+      "bytes": 188100,
+      "sha256": "e48e93dd0a10701d4eae700aa5ac97cb48aacc8f73c2d3e428ab56fdd820b720"
+    },
+    "assets/aie-v309-overcast_06.webp": {
+      "bytes": 215730,
+      "sha256": "06a87495785147e6173f58999aebe492aa146eafd3d3579635b5d6de7641e29a"
+    },
+    "assets/aie-v309-overcast_07.webp": {
+      "bytes": 197030,
+      "sha256": "c8c00200a0df99476aba76d5020d7be56c5316b82ca279c1fcae27fca8996b3e"
+    },
+    "assets/aie-v309-overcast_08.webp": {
+      "bytes": 225686,
+      "sha256": "ebc28bbe81a107e4b5b69da94d19510cf7ce4980903dae5f1c6016accf0ed651"
+    },
+    "assets/aie-v309-sleet_01.webp": {
+      "bytes": 327400,
+      "sha256": "3f76388b52338f4c0203a8961e500927c9a4ee66575982f405dddcadf8a88810"
+    },
+    "assets/aie-v309-sleet_02.webp": {
+      "bytes": 338732,
+      "sha256": "b07acb35b97c13b6bfd117964a5826f3585e3493ceb3a21f2cce15d76533fe52"
+    },
+    "assets/aie-v309-storm_01.webp": {
+      "bytes": 505642,
+      "sha256": "43d05a5e1c447080ba9587d72de22d367baaab300e974aa89ba43e3afc129bc1"
+    },
+    "assets/aie-v309-storm_02.webp": {
+      "bytes": 509560,
+      "sha256": "b8fab3cc19529218fea8f9d07b05d145733190fb6f2a70ac5b6a1331014cd833"
+    },
+    "assets/aie-v309-storm_03.webp": {
+      "bytes": 488954,
+      "sha256": "2a845e8408cbabacee73b75c6c0bcd135b07f119d79af02b37e5291ca95d40b4"
+    },
+    "assets/aie-v309-storm_04.webp": {
+      "bytes": 545594,
+      "sha256": "812e86f05767d7a3a4e495ce8d4eaddd85e4b89d50125772e5f2482699591491"
+    },
+    "assets/aie-v309-stormy_01.webp": {
+      "bytes": 402658,
+      "sha256": "59d9c8d23ad0e0f9a8097ad6bdf2827c0e6ec8dd6449cd298080e3e4137ac973"
+    },
+    "assets/aie-v309-stormy_02.webp": {
+      "bytes": 407824,
+      "sha256": "ff6653abf35ccbf45dc9ac425887aa9f1694d451f429f4ef30956ac02725b2fa"
+    },
+    "assets/aie-v309-stormy_03.webp": {
+      "bytes": 489942,
+      "sha256": "b1e5c8468a8244053f2e2985beb7f69aa3f6b405d89d13962d5da5f7579908bc"
+    },
+    "assets/aie-v309-stormy_04.webp": {
+      "bytes": 475284,
+      "sha256": "9a98753bdb50a1634300f4d43454f3eccb7519e5c05dcd1aa1bff1e7186227e1"
+    },
+    "assets/aie-v309-wind_calm_01.webp": {
+      "bytes": 281068,
+      "sha256": "312ce9b24c9d808a540767e585925ec9d373a96119b78cd86cefa7701aa94336"
+    },
+    "assets/aie-v309-wind_calm_02.webp": {
+      "bytes": 296674,
+      "sha256": "9afb588b7486162b09b5f94168bdd3c826ed8e58880fab9b9fcaf9b9b715e375"
+    },
+    "assets/aie-v309-wind_calm_03.webp": {
+      "bytes": 446170,
+      "sha256": "2fec7ca5c99924f2d311fb45ff6af4ef54549c6fb48e4e49cd8c940337838455"
+    },
+    "assets/aie-v309-wind_calm_04.webp": {
+      "bytes": 414278,
+      "sha256": "4fb8eaf8e1763d823e365ada0e47ba1d20246aca299b78cf6c58a3e6d69db52c"
+    },
+    "assets/ck-logo.webp": {
+      "bytes": 44912,
+      "sha256": "06494891eab4ee0a56971dd7f505da083a2c4b004d87a8c780afae3ae69c3e51"
+    },
+    "assets/close-premium.webp": {
+      "bytes": 162246,
+      "sha256": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6"
+    },
+    "assets/gewitterradar-chevron-left-silver-hires.svg": {
+      "bytes": 4910,
+      "sha256": "2b66743479a6ca2f712341f0f0a945b4c94bca2fc27682884bb6a8955182728f"
+    },
+    "assets/gewitterradar-chevron-right-silver-hires.svg": {
+      "bytes": 4913,
+      "sha256": "0d6760f3a7f7e20d013d5bd13f11ce39df911580cc999f3e17155190f54c2b1e"
+    },
+    "assets/humidity.webp": {
+      "bytes": 57884,
+      "sha256": "e4e16bb92098ad81c28a122b60e7620c9492409509c01085446332125aa14700"
+    },
+    "assets/illuminance.webp": {
+      "bytes": 70058,
+      "sha256": "5efb05c5c027f2ee3ed49f0f94cb8655f91e7abd1dff191954d76e8f16d40345"
+    },
+    "assets/info.webp": {
+      "bytes": 42436,
+      "sha256": "22527a7260449ad83cb38e0b6b34035cb86e65d1bcd9fe259fd8c76c4020095a"
+    },
+    "assets/lunar-chevron.webp": {
+      "bytes": 172430,
+      "sha256": "29d2d0b054d2d579dbcbceb9e1ef1316207c3d6cc49480850228191f98109d3b"
+    },
+    "assets/menu-copy-scroll.webp": {
+      "bytes": 63802,
+      "sha256": "d269784528e9da0aa2fdfee8252300e709c7415a76a57291071085342cf192c4"
+    },
+    "assets/moon-0.webp": {
+      "bytes": 14540,
+      "sha256": "8799435a2aaccec41ecb4db5a5ef16c4b6edcd2c05be1aa8058649ca55224362"
+    },
+    "assets/moon-1.webp": {
+      "bytes": 20486,
+      "sha256": "426fe6183d14d131ba6bc358d834fdc80dd8a6bbb5d7061a21833cfef149bc17"
+    },
+    "assets/moon-2.webp": {
+      "bytes": 27128,
+      "sha256": "7288f45d6d5230ef321607829b86b6a6d35db63b96c01e7a292bc30aa3d5f4c2"
+    },
+    "assets/moon-3.webp": {
+      "bytes": 34258,
+      "sha256": "b4cb0c6915bd9b696efe1db35b821c4037b9dbab983ab4ab41c4fd644b14d5bd"
+    },
+    "assets/moon-4.webp": {
+      "bytes": 45232,
+      "sha256": "8970fe0b7ea26aa4d8c522044067ac320216b45fbc72509c4c2d3abf666942d2"
+    },
+    "assets/moon-5.webp": {
+      "bytes": 34688,
+      "sha256": "02e7d4ce90c5d1129339201722781e8682cbc1c1ffc2c8216bffced468585406"
+    },
+    "assets/moon-6.webp": {
+      "bytes": 27254,
+      "sha256": "46f7740353d010686f0c2a4f84c5f27413ff9120b92d73f6f00d5334c1360697"
+    },
+    "assets/moon-7.webp": {
+      "bytes": 20380,
+      "sha256": "dde7083d726da512471342ae1026ab1e6263cd6e496eec07a0facda4205444de"
+    },
+    "assets/overview.webp": {
+      "bytes": 163188,
+      "sha256": "e090d022517998bb8dd49f46aa8f7d1bf08ddbfad080af9170290cc2a74967a2"
+    },
+    "assets/precipitation.webp": {
+      "bytes": 98320,
+      "sha256": "3ff07a987067ee27853db2e0d8bb02cd8d3b5d990df6d0270e635e88d8221307"
+    },
+    "assets/pressure.webp": {
+      "bytes": 76590,
+      "sha256": "5328bc8e5b8b246ea5614aead05dbe1a68240a744520cd03405d53663fb7dbc5"
+    },
+    "assets/project-hub-icons.webp": {
+      "bytes": 62474,
+      "sha256": "28c1f3e5d6d8ee1d335fff677361dc4b9cbad9abb19dc06e7d469d5066d63271"
+    },
+    "assets/project-hub-wsp.png": {
+      "bytes": 373981,
+      "sha256": "a0e9ebe11536b31232f5a116e1de2762e565ea94c65fa4e76ecee53d6214b48c"
+    },
+    "assets/rain-emblem.webp": {
+      "bytes": 60176,
+      "sha256": "a8186272dfa85b9b9cb37aeb3a16667ca8e9197a05501a79757d7f02e7dbe70a"
+    },
+    "assets/sensor-eye-closed.png": {
+      "bytes": 280267,
+      "sha256": "cef4ac18ad2adbc249515f6b366b83b411c46816e6231df037b341122b6917aa"
+    },
+    "assets/sensor-eye-open.png": {
+      "bytes": 304720,
+      "sha256": "7b9d451df1354bedc8a6e196411c787c2f767cb912098b91722ec84a5c42a2b8"
+    },
+    "assets/settings-gear.webp": {
+      "bytes": 86686,
+      "sha256": "a65478ca84ecfa55786e61f6b1892a2824450918e04be3738109d529878d628f"
+    },
+    "assets/steel-bezel.webp": {
+      "bytes": 75138,
+      "sha256": "7ff849b2b6c27e3014df1ca09485083ba4438456de594c9a28018a2fbe9518ce"
+    },
+    "assets/system-chevron-silver.webp": {
+      "bytes": 8588,
+      "sha256": "5d33f353ac0c3310d50e4b137a0e0eab297d765350522e5fdd93989feb0c9623"
+    },
+    "assets/temperature.webp": {
+      "bytes": 79194,
+      "sha256": "ef43ef7a76b89029c0d39564dcc5810ba88f299f9307f1bc97068116771042d6"
+    },
+    "assets/weather.webp": {
+      "bytes": 155972,
+      "sha256": "cb8403d4a1b3927e23e04cfb577d38889584846324d1c62bbf5e8cd0b4a6360c"
+    },
+    "assets/wind-emblem.webp": {
+      "bytes": 82758,
+      "sha256": "eb9a7cc637748a13fb41070f8db85f2161db5c95d8f51e65b86f66c1a52e466a"
+    },
+    "assets/wind.webp": {
+      "bytes": 234576,
+      "sha256": "1ab221299a32c1658922297cef622e5e9ba314b55d8ade597aa580b99c54df6b"
+    },
+    "assets/wsp-header-emblem.webp": {
+      "bytes": 5444,
+      "sha256": "c84ed7f40c05eae2ec7ce20c90487f962581689e6054b587d250443672de287f"
+    },
+    "astronomy.js": {
+      "bytes": 14580,
+      "sha256": "ace5a822398797091fccc21137e76afb980a77e86a445087c9eaeee3fbda85ee"
+    },
+    "compass.js": {
+      "bytes": 15085,
+      "sha256": "691702d5f259819ac4b329e05002a8d89bb48ad76cf33c6cde8f79376dae7795"
+    },
+    "configuration-center.js": {
+      "bytes": 49088,
+      "sha256": "99f7891eb0c2c9443e4967f26fba632d66c495a07c811fe72e13a075d9283ec7"
+    },
+    "configuration-model.js": {
+      "bytes": 23341,
+      "sha256": "eb0cdac1d7c053957ff4892b0493d4ebf7dd909c74133dd13646aa58038da514"
+    },
+    "diagnostics.js": {
+      "bytes": 27944,
+      "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
+    },
+    "history.js": {
+      "bytes": 7181,
+      "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a"
+    },
+    "icon-library.js": {
+      "bytes": 11273,
+      "sha256": "76f91ad968c893df08d3fb7217bb47eba257bc3432a377e8a0fd2a5e5e3d27ff"
+    },
+    "lunar-refinement.js": {
+      "bytes": 2648,
+      "sha256": "665db4d704acdaa47bf73aff4d1b723c157b462f109ab617a306c7a8b99c5a6e"
+    },
+    "menu-elegance.js": {
+      "bytes": 26252,
+      "sha256": "9c612593f2e305189fb3671771e551fc79fdb10ef0c520ef61703d38ee62cbc0"
+    },
+    "moon-material.js": {
+      "bytes": 4650,
+      "sha256": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8"
+    },
+    "premium-buttons.js": {
+      "bytes": 6438,
+      "sha256": "46ec69c6405fa7307934297865bac99d4481fc1e2cf538a3e97636546b69830a"
+    },
+    "premium-dropdown.js": {
+      "bytes": 11062,
+      "sha256": "d5318d9845db756f3dc25bc81bd5630895fedca1b321851136d0e3ca3685aee1"
+    },
+    "rain-setup.js": {
+      "bytes": 2285,
+      "sha256": "113375bcbedaa9909942b95e67508218c3220c6fb03bc986c1391cdf5a6955af"
+    },
+    "sensor-ui.js": {
+      "bytes": 5039,
+      "sha256": "057c5d05a139ba85eb70fdc545fa73955893bf7e3cb64d9baeb9937f2f4c57b6"
+    },
+    "sensor-visibility.js": {
+      "bytes": 13675,
+      "sha256": "5b4072a4d9834ef3b09e7d18627f94fb33b5e30f43591d3c9a20c65ae431c1ca"
+    },
+    "sky-evidence.js": {
+      "bytes": 948,
+      "sha256": "5ee08e3a12bc43be603aec62065c2444abfcf335d224129e3b7ebd25f31f1254"
+    },
+    "station-controls.js": {
+      "bytes": 30492,
+      "sha256": "5a2a77fd50427a809812b80e0871678a66614d8d74bf783c54ec2005b86aa4a5"
+    },
+    "views.js": {
+      "bytes": 43790,
+      "sha256": "ff45e9545ee58d281e0943c7227134436f9ae6fc5d60c7ab38267f4ef90e79e8"
+    },
+    "weather-artwork.js": {
+      "bytes": 45914,
+      "sha256": "d534ec068a18005f017004cc6467a70d422b339e981a7c7570fcd1fe6a44ddcb"
+    },
+    "weather-artwork.json": {
+      "bytes": 53864,
+      "sha256": "e005f6070d5317f669b0febe9240ca108b18faa2d22df9b19cda616c65004646"
+    },
+    "weather-catalog.js": {
+      "bytes": 4370,
+      "sha256": "7efd072f524a211feff4410be7364f05cd93ec3e69be6877b3ced459945b5881"
+    },
+    "weather-effects-classic.js": {
+      "bytes": 9412,
+      "sha256": "39694df79a669a6f36340ee376a6f8ed1fd1bce4ffb62ab9c649129632b69b53"
+    },
+    "weather-effects-plus.js": {
+      "bytes": 16811,
+      "sha256": "3d8681cd94ec8161527e37492890f6bd53d2939adf307379e284ed24b09296b1"
+    },
+    "weather-effects.js": {
+      "bytes": 50924,
+      "sha256": "46b03bc241a7aefb47e8d94616ebc07144e414c3927d3fc539476817386fb315"
+    },
+    "weather-station-premium.js": {
+      "bytes": 172703,
+      "sha256": "8af20a0564cb1b9b236fb83a368771509aa7a4070737b8d3c33158663ce44336"
+    }
+  },
+  "frontend_version": "3.0.17",
+  "golden_master_commit": "ba51dd16065685624babee04e18d0af2969af9d5",
+  "meteorological_reference_version": "2.4.0",
+  "release_channel": "final",
+  "source_commit": "cf52186bf2ba8b680f61ad6e73d737830a734e45",
+  "source_of_truth": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub@cf52186bf2ba8b680f61ad6e73d737830a734e45:frontend/",
+  "sunrise_context_version": "3.0.8"
+}

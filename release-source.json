@@ -1,0 +1,8 @@
+{
+  "license_sha256": "b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2",
+  "minimum_ha": "2026.9.0",
+  "release_channel": "final",
+  "source_repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+  "source_sha": "cf52186bf2ba8b680f61ad6e73d737830a734e45",
+  "version": "3.0.17"
+}
