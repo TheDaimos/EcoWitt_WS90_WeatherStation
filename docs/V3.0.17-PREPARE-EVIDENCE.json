@@ -52,5 +52,14 @@
     "operator_waiver": true,
     "control_commit": "83bd51c32a679e6dcc9e8e747e7f4e9d4b2d689d",
     "promotion_run": 47685722353
+  },
+  "promotion": {
+    "run": 47685722353,
+    "job": 146196674445,
+    "conclusion": "success",
+    "artifact": 16003001514,
+    "verified_main": "5fbe53d9cd2c1afc69823876a336224344444486",
+    "post_job": 146196802021,
+    "post_status": "in_progress"
   }
 }
