@@ -1,0 +1,50 @@
+{
+  "mode": "prepare",
+  "run": 47684516454,
+  "job": 146192932722,
+  "conclusion": "success",
+  "base_sha": "f5ef5600ced903c30462f83867b46ce23e62c2b7",
+  "candidate_sha": "5fbe53d9cd2c1afc69823876a336224344444486",
+  "source_sha": "cf52186bf2ba8b680f61ad6e73d737830a734e45",
+  "version": "3.0.17",
+  "license_approved": true,
+  "artifact": 16002596433,
+  "artifact_bytes": 736576675,
+  "artifact_sha256": "4ce4b6148ee079872de936bbb8f144ac58739edccde3b9ad2320bb27307b36d1",
+  "expires_utc": "2027-01-05T18:23:08Z",
+  "premerge": {
+    "commit": "f5ef5600ced903c30462f83867b46ce23e62c2b7",
+    "files": 495,
+    "zip": "PRE_MERGE-f5ef5600ced9.zip",
+    "zip_digest": {
+      "bytes": 121996270,
+      "sha256": "db38a73261415c3dddcc685df8751d9c90a5003469adfef4d1562f1ff59b866b"
+    },
+    "bundle": "PRE_MERGE-f5ef5600ced9.bundle",
+    "bundle_digest": {
+      "bytes": 67269814,
+      "sha256": "dcf1b5ceac9bc1fe71d33debe02999302d95d141546e75452cc904a2958e164d"
+    }
+  },
+  "candidate": {
+    "commit": "5fbe53d9cd2c1afc69823876a336224344444486",
+    "files": 766,
+    "zip": "CANDIDATE-5fbe53d9cd2c.zip",
+    "zip_digest": {
+      "bytes": 177806456,
+      "sha256": "95ce03724a5e8cec8a6dcb4d391d39784e06648e64decfa37111639b8053c5b7"
+    },
+    "bundle": "CANDIDATE-5fbe53d9cd2c.bundle",
+    "bundle_digest": {
+      "bytes": 67967474,
+      "sha256": "3f3c9d4ba972379821c013f32bdba9e56e3a3bb01e666dfd16e8796e3ea1c144"
+    }
+  },
+  "install": {
+    "name": "Weather-Station-Premium-3.0.17-INSTALL.zip",
+    "bytes": 55791158,
+    "sha256": "1a25be80cf137ed8735b611ced6f828d7d2d8965ca4c94331c997ddca1cf0c25"
+  },
+  "independent_premerge_confirmed": false,
+  "promotion_authorized": false
+}
