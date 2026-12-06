@@ -1,6 +1,6 @@
 # Weather Station Premium · Erste offizielle FINAL-Version
 
-**Entwurf zur Freigabe – Basis V3.0.16 DEV.** Die endgültige Versionsnummer, Quell-SHA und tatsächlichen Testergebnisse werden erst nach bestandener Freigabeprüfung eingetragen. Noch kein veröffentlichtes Release.
+**Entwurf zur Freigabe – Basis V3.0.16 DEV, minimaler Qualitätskandidat V3.0.17 DEV.** Die endgültige Versionsnummer, Quell-SHA und tatsächlichen Testergebnisse werden erst nach bestandener Freigabeprüfung eingetragen. Noch kein veröffentlichtes Release.
 
 **Originalentwicklung und ursprünglicher Urheber: Christian Köhler**
 
@@ -34,5 +34,5 @@ Kostenlose private Nutzung nach der mitgelieferten Gemeinschaftslizenz. Beruflic
 ### Freigabenachweis (intern vor Veröffentlichung vervollständigen)
 
 - Endgültige Version und Quell-SHA: offen, Ausgangsstand c6d6ce72226c976405d7bd0aa52f5e1f8070a675.
-- Automatisierte QA: V3.0.16 162 Chromium, 8 HA-Core erfolgreich; WebKit-Kopierprüfung offen. Keine vollständige Freigabe behaupten.
+- Isolierter WebKit-Korrekturversuch 47681288877: je 162 Chromium-/WebKit-Prüfungen erfolgreich. V3.0.17 DEV cf52186bf2ba8b680f61ad6e73d737830a734e45 übernimmt exakt den Fix; vollständige QA 47681818660 offen. Keine vollständige Freigabe behaupten.
 - Reale HA-/iPad-Abnahme, direkte Dashboard-Initialisierung, Clipboard, HACS-Installation, Rechteprüfung, unabhängige Archive: offen.
