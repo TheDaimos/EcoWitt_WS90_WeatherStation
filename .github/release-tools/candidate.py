@@ -133,7 +133,7 @@ Features: native sensor configuration, Atmospheric Intelligence Engine, weather 
 
 ## Installation
 
-Home Assistant {req["minimum_ha"]} or newer (release baseline). Add this repository to HACS as an Integration custom repository and install the released version. Alternatively extract the official integration ZIP into the Home Assistant configuration directory so that \`custom_components/weather_station_premium\` exists. Back up the current integration and HA configuration before replacement. Restart Home Assistant and add Weather Station Premium in Settings → Devices & services. Configure the sensor sources. Native setup does not require the legacy YAML package. For manual Lovelace resource registration use \`/weather_station_premium/runtime/weather-station-premium.js?v={ver}-final\` as a JavaScript module and reload the browser.
+Home Assistant {req["minimum_ha"]} or newer (release baseline). Add this repository to HACS as an Integration custom repository and install the released version. Alternatively extract the official integration ZIP into the Home Assistant configuration directory so that `custom_components/weather_station_premium` exists. Back up the current integration and HA configuration before replacement. Restart Home Assistant and add Weather Station Premium in Settings → Devices & services. Configure the sensor sources. Native setup does not require the legacy YAML package. For manual Lovelace resource registration use `/weather_station_premium/runtime/weather-station-premium.js?v={ver}-final` as a JavaScript module and reload the browser.
 
 ## Support
 
@@ -193,6 +193,24 @@ def tests(work,tree,source,ver,minimum):
     if old in s:
         check(s.count(old)==1,"unexpected historical assertion count")
         p.write_text(s.replace(old,"attributes['backend_version']=="+repr(ver)))
+    # Historical fixtures predate the two surface roles. Keep the 23-role
+    # legacy baseline and all behavior assertions; validate actual catalog first.
+    catalog=read(tree/BASE/"catalog.json")
+    specs=catalog["source_specs"]
+    check(len(specs)==33 and sum(not v.get("optional_group") for v in specs.values())==23 and {"surface_temperature","surface_moisture"}<=set(specs),"review changed role contract")
+    s=p.read_text()
+    for before,after,count in [
+        ("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==66",2),
+        ("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==33",1)
+    ]:
+        check(s.count(before)==count,"review historical HA fixture "+before)
+        s=s.replace(before,after)
+    p.write_text(s)
+    old_model=fixture/"frontend/tests/test-configuration-model.mjs"
+    s=old_model.read_text()
+    check(s.count("Object.keys(v.sources).length,23")==1,"review historical model fixture")
+    old_model.write_text(s.replace("Object.keys(v.sources).length,23","Object.keys(v.sources).length,33"))
+    print("Fixture-only adaptation: 23 legacy roles preserved; 33 current roles / 66 form fields verified from catalog; all behavior assertions retained.")
     # Execute independent actual ESM tests against the staged runtime modules.
     rt=fixture/"frontend"
     for p in (tree/RUNTIME).iterdir():
