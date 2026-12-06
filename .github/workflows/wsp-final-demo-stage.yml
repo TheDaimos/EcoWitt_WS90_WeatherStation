@@ -1,0 +1,44 @@
+name: Stage V3.0.17 FINAL demo (no publication)
+on:
+  push:
+    branches: [release-preparation/final-demo-v3.0.17]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/final-demo-v3.0.17'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5fbe53d9cd2c1afc69823876a336224344444486
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: TheDaimos/EcoWitt_WS90_WeatherStation_Pub
+          ref: cf52186bf2ba8b680f61ad6e73d737830a734e45
+          path: dev
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Stage archive from exact release runtime
+        run: python tools/stage-final-demo.py candidate dev "$RUNNER_TEMP/wsp-demo-stage"
+      - name: Browser harness
+        run: |
+          python -m pip install -r dev/frontend/tests/requirements.txt
+          python -m playwright install --with-deps chromium webkit
+      - name: Test archive and final demo in Chromium and WebKit
+        run: python tools/test-final-demo-stage.py "$RUNNER_TEMP/wsp-demo-stage/docs" "$RUNNER_TEMP/wsp-demo-stage/BROWSER-TESTS.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-V3.0.17-FINAL-DEMO-STAGED-NOT-PUBLISHED
+          path: ${{ runner.temp }}/wsp-demo-stage/
+          if-no-files-found: error
+          retention-days: 30
