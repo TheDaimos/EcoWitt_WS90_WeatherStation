@@ -1,5 +1,9 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
+async function waitReady(context){
+ for(let i=0;i<60;i++){if(await context.evaluate(()=>Boolean(window.demoCard?.shadowRoot && window.nativeDemo?.simulated===true)))return;await new Promise(r=>setTimeout(r,500));}
+ throw new Error('Demo did not initialize');
+}
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try {
@@ -21,7 +25,7 @@ const { chromium } = require('playwright');
   await page.locator('#demo-toggle').click();
   const iframe=await page.locator('#demo-mount iframe').elementHandle();
   const frame=await iframe.contentFrame();
-  await frame.waitForFunction(()=>window.demoCard?.shadowRoot && window.nativeDemo?.simulated===true,undefined,{timeout:30000});
+  await waitReady(frame);
   await frame.locator('#weathertest').click();
   assert.match(await frame.locator('#weathertest').textContent(),/Regen/);
   const old=await frame.evaluate(()=>window.demoHass.states['sensor.demo_wind_direction'].state);
@@ -32,7 +36,7 @@ const { chromium } = require('playwright');
   await page.locator('#demo-toggle').click();
   assert.equal(await page.locator('#demo-mount iframe').count(),0);
   await page.goto(base+'demo/demo.html');
-  await page.waitForFunction(()=>window.nativeDemo?.simulated===true,undefined,{timeout:30000});
+  await waitReady(page);
   await page.goto(base);
   await page.setViewportSize({width:390,height:844});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
