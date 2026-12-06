@@ -1,0 +1,35 @@
+name: WSP FINAL controlled publication
+on:
+  push:
+    branches: [ops/wsp-final-publish]
+    paths: ['.github/release-control/publish.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wsp-final-write
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/ops/wsp-final-publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Verify exact green post-promotion run, backups and approved publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B .github/release-tools/promotion.py publish "$RUNNER_TEMP/wsp-publication"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-FINAL-publication
+          path: ${{ runner.temp }}/wsp-publication/PUBLICATION.json
+          if-no-files-found: error

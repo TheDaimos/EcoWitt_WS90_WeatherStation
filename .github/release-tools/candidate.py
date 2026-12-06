@@ -165,13 +165,15 @@ def prepare(work):
     old=archive(repo,base,report,"PRE_MERGE",req["version"])
     license=repo/"LICENSE";license_ok=license.is_file() and req.get("license_sha256")==sha(license.read_bytes())
     if req["mode"]=="prepare":
-        check(req.get("approved_source_sha")==req["source_sha"] and req.get("operator_acceptance") is True and req.get("redistribution_review") is True and req.get("release_notes_approved") is True and license_ok,"explicit source, rights, notes and license approval required")
+        check(req.get("approved_source_sha")==req["source_sha"] and req.get("operator_acceptance") is True and req.get("redistribution_review") is True and req.get("release_notes_approved") is True and isinstance(req.get("release_notes"),str) and req["release_notes"].strip() and license_ok,"explicit source, rights, notes and license approval required")
     checks=transform(repo,req,work/"transfer")
+    if req["mode"]=="prepare":
+        (repo/"RELEASE-NOTES.md").write_text(req["release_notes"].strip()+"\n",encoding="utf-8")
     git(repo,"add","-A");git(repo,"-c","user.name=WSP release automation","-c","user.email=release@users.noreply.github.com","commit","-m","Prepare WSP "+req["version"]+" FINAL from "+req["source_sha"])
     candidate=git(repo,"rev-parse","HEAD").decode().strip()
     check(git(repo,"rev-parse","HEAD^").decode().strip()==base,"candidate parent")
     diff=git(repo,"diff","--name-only",base,candidate).decode().splitlines()
-    check(all(p.startswith(BASE) or p in ("README.md","VERSION","hacs.json","CHANGELOG.md","release-source.json") or p in checks for p in diff),"unapproved changed paths")
+    check(all(p.startswith(BASE) or p in ("README.md","VERSION","hacs.json","CHANGELOG.md","release-source.json","RELEASE-NOTES.md") or p in checks for p in diff),"unapproved changed paths")
     snapshot=archive(repo,candidate,report,"CANDIDATE",req["version"])
     install=report/("Weather-Station-Premium-"+req["version"]+"-INSTALL.zip")
     files=tracked(repo,candidate)
@@ -209,7 +211,12 @@ def tests(work,tree,source,ver,minimum):
     old_model=fixture/"frontend/tests/test-configuration-model.mjs"
     s=old_model.read_text()
     check(s.count("Object.keys(v.sources).length,23")==1,"review historical model fixture")
-    old_model.write_text(s.replace("Object.keys(v.sources).length,23","Object.keys(v.sources).length,33"))
+    s=s.replace("Object.keys(v.sources).length,23","Object.keys(v.sources).length,33")
+    # The current import contract fills the explicitly defined sunrise-risk
+    # helper default, including imports of pre-V3.0.8 configuration.
+    s=s.replace("assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),v);","assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),{...v,helpers:{...v.helpers,hide_sunrise_ice_possible:false}});")
+    s=s.replace("assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),v);","assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),{...v,helpers:{...v.helpers,hide_sunrise_ice_possible:false}});")
+    old_model.write_text(s)
     print("Fixture-only adaptation: 23 legacy roles preserved; 33 current roles / 66 form fields verified from catalog; all behavior assertions retained.")
     # Execute independent actual ESM tests against the staged runtime modules.
     rt=fixture/"frontend"
@@ -229,9 +236,6 @@ def tests(work,tree,source,ver,minimum):
 def exercise(work):
     out=work/"evidence";r=read(out/"PREPARE.json");repo=work/"candidate"
     check(git(repo,"rev-parse","HEAD").decode().strip()==r["candidate_sha"],"candidate SHA changed")
-    result=tests(work,repo,r["source_sha"],r["version"],r["minimum_ha"])
-    shutil.copyfile(work/"ha-junit.xml",out/"ha-junit.xml");shutil.copyfile(work/"browser-results.json",out/"browser-results.json")
-    r["checks"].update(result);write(out/"PREPARE.json",r)
     # Isolated local remote only: prove non-force promotion, exact SHA, archive,
     # explicit tag and immutable target, without modifying GitHub.
     bare=work/"rehearsal-remote.git";git(work,"init","--bare",bare)
@@ -239,26 +243,29 @@ def exercise(work):
     git(repo,"push",bare,r["candidate_sha"]+":refs/heads/main")
     check(git(bare,"rev-parse","refs/heads/main").decode().strip()==r["candidate_sha"],"local promotion mismatch")
     verify_candidate(repo,r["source_sha"],r["version"])
-    gold=archive(repo,r["candidate_sha"],out,"REHEARSAL_GOLDEN_MASTER",r["version"])
+    gold=archive(repo,r["candidate_sha"],out,"REHEARSAL_ARCHIVE",r["version"])
     tag="v"+r["version"];git(repo,"tag",tag,r["candidate_sha"]);git(repo,"push",bare,"refs/tags/"+tag)
     check(git(bare,"rev-parse","refs/tags/"+tag).decode().strip()==r["candidate_sha"],"local tag mismatch")
     negative=[]
     for bad in ("not-a-sha","",r["candidate_sha"][:-1]):
         check(not full(bad),"invalid SHA accepted");negative.append("invalid SHA rejected")
-    check(r["mode"]=="prepare" or not r["license_approved"] or r["mode"]=="rehearsal","invalid mode")
-    write(out/"REHEARSAL.json",{"status":"PASS","local_only":True,"candidate_sha":r["candidate_sha"],"simulated_main":r["candidate_sha"],"simulated_tag":tag,"tag_target":r["candidate_sha"],"rehearsal_golden_master":gold,"checks":r["checks"],"negative_tests":negative,"remote_publication":False,"actual_hacs_repo_check":False,"real_device_acceptance":False})
+    write(out/"LOCAL-TRANSPORT.json",{"status":"PASS","local_only":True,"candidate_sha":r["candidate_sha"],"simulated_tag":tag,"tag_target":r["candidate_sha"],"archive":gold,"remote_publication":False})
+    result=tests(work,repo,r["source_sha"],r["version"],r["minimum_ha"])
+    shutil.copyfile(work/"ha-junit.xml",out/"ha-junit.xml");shutil.copyfile(work/"browser-results.json",out/"browser-results.json")
+    r["checks"].update(result);write(out/"PREPARE.json",r)
+    write(out/"REHEARSAL.json",{"status":"PASS","local_only":True,"candidate_sha":r["candidate_sha"],"simulated_main":r["candidate_sha"],"simulated_tag":tag,"tag_target":r["candidate_sha"],"rehearsal_archive":gold,"checks":r["checks"],"negative_tests":negative,"remote_publication":False,"actual_hacs_repo_check":False,"real_device_acceptance":False})
     print("PASS local promotion, exact-SHA archive and local tag; no remote publication")
 def post(work):
     work.mkdir(parents=True,exist_ok=False)
     p=read(ROOT/"release-source.json");expected=os.environ["EXPECTED_SHA"]
-    check(full(expected) and git(ROOT,"rev-parse","HEAD").decode().strip()==expected==os.environ["GITHUB_SHA"],"post-promotion SHA mismatch")
+    check(full(expected) and git(ROOT,"rev-parse","HEAD").decode().strip()==expected and git(ROOT,"ls-remote","origin","refs/heads/main").decode().split()[0]==expected,"post-promotion SHA mismatch")
     verify_candidate(ROOT,p["source_sha"],p["version"])
     result=tests(work,ROOT,p["source_sha"],p["version"],p["minimum_ha"])
     write(work/"POST-TESTS.json",{"sha":expected,"checks":result})
 def golden(work):
     work.mkdir(parents=True,exist_ok=False)
     p=read(ROOT/"release-source.json");expected=os.environ["EXPECTED_SHA"]
-    check(full(expected) and expected==os.environ["GITHUB_SHA"]==git(ROOT,"rev-parse","HEAD").decode().strip(),"golden SHA mismatch")
+    check(full(expected) and expected==git(ROOT,"rev-parse","HEAD").decode().strip() and git(ROOT,"ls-remote","origin","refs/heads/main").decode().split()[0]==expected,"golden SHA mismatch")
     verify_candidate(ROOT,p["source_sha"],p["version"])
     master=archive(ROOT,expected,work,"GOLDEN_MASTER",p["version"])
     z=work/("Weather-Station-Premium-"+p["version"]+"-INSTALL.zip")

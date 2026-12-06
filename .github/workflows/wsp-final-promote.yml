@@ -1,0 +1,102 @@
+name: WSP FINAL controlled promotion
+on:
+  push:
+    branches: [ops/wsp-final-promote]
+    paths: ['.github/release-control/promote.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wsp-final-write
+  cancel-in-progress: false
+jobs:
+  promote:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/ops/wsp-final-promote'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      candidate_sha: ${{ steps.promote.outputs.candidate_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - id: promote
+        name: Verify approved evidence and promote only exact candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B .github/release-tools/promotion.py promote "$RUNNER_TEMP/wsp-promotion"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-FINAL-promotion
+          path: ${{ runner.temp }}/wsp-promotion/PROMOTION.json
+          if-no-files-found: error
+  post:
+    needs: promote
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.promote.outputs.candidate_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Post-promotion exact SHA runtime gates
+        env:
+          EXPECTED_SHA: ${{ needs.promote.outputs.candidate_sha }}
+        run: python -B .github/release-tools/candidate.py post "$RUNNER_TEMP/wsp-post"
+      - name: Hassfest
+        uses: home-assistant/actions/hassfest@master
+      - name: HACS integration validation
+        uses: hacs/action@main
+        with:
+          category: integration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-FINAL-post
+          path: ${{ runner.temp }}/wsp-post/POST-TESTS.json
+          if-no-files-found: error
+  golden:
+    needs: [promote, post]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.promote.outputs.candidate_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Create verified Golden Master and install package
+        env:
+          EXPECTED_SHA: ${{ needs.promote.outputs.candidate_sha }}
+        run: python -B .github/release-tools/candidate.py golden "$RUNNER_TEMP/wsp-golden"
+      - uses: actions/download-artifact@v4
+        with:
+          name: WSP-FINAL-post
+          path: ${{ runner.temp }}/wsp-golden
+      - uses: actions/download-artifact@v4
+        with:
+          name: WSP-FINAL-promotion
+          path: ${{ runner.temp }}/wsp-golden
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-FINAL-golden
+          path: ${{ runner.temp }}/wsp-golden/
+          if-no-files-found: error
+          retention-days: 30
