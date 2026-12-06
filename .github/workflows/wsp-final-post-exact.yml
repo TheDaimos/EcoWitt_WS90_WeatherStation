@@ -1,0 +1,53 @@
+name: WSP FINAL exact-SHA post-promotion and Golden Master
+on:
+  push:
+    branches: ['ops/wsp-final-post/v3.0.17-5ebaaa242daa']
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5ebaaa242daa7d92de45c55fdb11ec0f08618090
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Post-promotion exact SHA runtime gates
+        env:
+          EXPECTED_SHA: 5ebaaa242daa7d92de45c55fdb11ec0f08618090
+        run: python -B .github/release-tools/candidate.py post "$RUNNER_TEMP/wsp-post"
+      - name: Hassfest
+        uses: home-assistant/actions/hassfest@master
+      - name: Verify unchanged community license
+        run: |
+          echo 'b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2  LICENSE' | sha256sum --check
+          cmp LICENSE LICENSE.md
+          cmp LICENSE custom_components/weather_station_premium/LICENSE
+      - name: HACS Custom Repository technical validation
+        uses: hacs/action@main
+        with:
+          category: integration
+          ignore: license
+      - name: Create verified Golden Master and installation package
+        env:
+          EXPECTED_SHA: 5ebaaa242daa7d92de45c55fdb11ec0f08618090
+        run: python -B .github/release-tools/candidate.py golden "$RUNNER_TEMP/wsp-golden"
+      - name: Collect exact SHA test evidence
+        run: |
+          cp "$RUNNER_TEMP/wsp-post/POST-TESTS.json" "$RUNNER_TEMP/wsp-golden/"
+          cp "$RUNNER_TEMP/wsp-post/ha-junit.xml" "$RUNNER_TEMP/wsp-golden/"
+          cp "$RUNNER_TEMP/wsp-post/browser-results.json" "$RUNNER_TEMP/wsp-golden/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-FINAL-golden
+          path: ${{ runner.temp }}/wsp-golden/
+          if-no-files-found: error
+          retention-days: 30
