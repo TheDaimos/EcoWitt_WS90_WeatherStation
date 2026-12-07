@@ -19,7 +19,7 @@
 
 (() => {
   const versions = Object.freeze({
-    "3.5.3": {url:"demos/v3.5.3/demo.html",channel:"DEV",de:"Entwicklungsvorschau mit Wetterglas, Himmels-Effekten, Wettericon-Karussell und überarbeitetem One-Pager. Simulierte Messwerte; Geräteabnahme und vollständige CI noch nicht bestätigt.",en:"Development preview with weather glass, sky effects, weather icon carousel and refined One-Pager. Simulated readings; device acceptance and full CI not yet confirmed."},
+    "3.5.5": {"url":"demos/v3.5.5/demo.html","channel":"FINAL","de":"Neueste FINAL-Demo mit Wetterglas, Himmels-Effekten und überarbeitetem Mondfenster. Simulierte Messwerte; das installierbare Release befindet sich noch in Finalisierung.","en":"Latest FINAL demo with weather glass, sky effects and refined lunar window. Simulated readings; the installable release is still being finalized."},
     "3.0.17": {url:"demos/v3.0.17/demo.html",channel:"FINAL",de:"Erste offizielle Version mit nativer Integration, Premium-Design und geprüfter Browser-Kompatibilität.",en:"First official version with native integration, premium design and verified browser compatibility."},
     "3.0.11": {url:"demos/v3.0.11/demo.html",de:"Verständlichere Wetterbegriffe, überarbeitete Astronomie und zusätzliche Fachinformationen.",en:"Clearer weather terminology, refined astronomy and additional technical details."},
     "3.0.10": {url:"demo/demo.html",de:"Archivstand: Sensorzuordnung, Warnhinweise bei fehlenden Quellen und überarbeitete Sichtbarkeitslogik.",en:"Archived version: sensor assignment, missing-source warnings and refined visibility logic."}
@@ -27,7 +27,7 @@
   const selector=document.getElementById("demo-version"), button=document.getElementById("demo-toggle"), mount=document.getElementById("demo-mount"), direct=document.getElementById("demo-direct"), title=document.getElementById("demo-version-title"), description=document.getElementById("demo-version-description");
   if(!selector || !button || !mount || !direct || !title || !description)return;
   const labels={de:["Demo starten","Demo schließen"],en:["Start demo","Close demo"]};
-  function active(){return versions[selector.value] || versions["3.0.17"];}
+  function active(){return versions[selector.value] || versions["3.5.5"];}
   function setOpen(open){
     if(open){const frame=document.createElement("iframe");frame.className="demo-iframe";frame.title="Weather Station Premium V"+selector.value+" "+(active().channel||"DEV")+" – Simulation";frame.src=active().url;frame.referrerPolicy="no-referrer";mount.replaceChildren(frame);mount.hidden=false;}
     else{mount.replaceChildren();mount.hidden=true;}
