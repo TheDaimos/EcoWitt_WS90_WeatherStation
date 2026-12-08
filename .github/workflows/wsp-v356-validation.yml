@@ -38,8 +38,14 @@ jobs:
           PY
       - name: Hassfest on staged candidate integration
         uses: home-assistant/actions/hassfest@master
-      - name: HACS repository preflight (published repository metadata may still describe old release)
-        if: always()
+      - name: Verify unchanged community license (V3.0.17 release precedent)
+        run: |
+          echo 'b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2  LICENSE' | sha256sum --check
+          cmp LICENSE LICENSE.md
+          cmp LICENSE custom_components/weather_station_premium/LICENSE
+          cmp LICENSE custom_components/weather_station_premium/LICENSE.md
+      - name: HACS Custom Repository technical validation
         uses: hacs/action@main
         with:
           category: integration
+          ignore: license
