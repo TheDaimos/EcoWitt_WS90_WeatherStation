@@ -1,38 +1,33 @@
-# Weather Station Premium · Erste offizielle FINAL-Version
-
-**V3.0.17 FINAL** – exakter geprüfter DEV-Quellstand `cf52186bf2ba8b680f61ad6e73d737830a734e45`. Produktdesign entspricht der abgenommenen V3.0.16; einzige Funktionskorrektur: WebKit-Kopierkompatibilität.
+# Weather Station Premium · V3.5.6 FINAL
 
 **Originalentwicklung und ursprünglicher Urheber: Christian Köhler**
 
-## Lokale Wetterdaten. Präzise Instrumente.
+Lokale Wetterdaten. Intelligente Auswertung. Präzise Instrumente.
 
-Weather Station Premium verbindet Wetterstationen wie die Ecowitt WS90 und frei zuordenbare Einzelsensoren mit einer nativen Home-Assistant-Integration. Die erste offizielle Version vereint intelligente Wetterauswertung, historische Messdaten und eine eigenständige Premium-Oberfläche.
+Weather Station Premium verbindet Wetterstationen wie die Ecowitt WS90 und frei zuordenbare Einzelsensoren mit Home Assistant. Die Version 3.5.6 erweitert die native Integration um atmosphärische Wetter- und Astronomieeffekte, eine stabilisierte Instrumentenoberfläche sowie eine verbesserte Sensorerkennung.
 
-### Highlights
+## Highlights gegenüber V3.0.17
 
-- Native Integration mit zentraler Sensorzuordnung, Einrichtungsassistent und optionalem Seitenpanel. Kein separates YAML-Paket erforderlich.
-- Atmospheric Intelligence Engine (AIE): Auswertung von Wetterzuständen, lokalen Messwerten, Datenqualität und Kommunikationsstatus. Abgeleitete Wetterrisiken sind Hinweise, keine amtlichen Warnungen.
-- Wetterglas-Effekte, Premium-Kompass, Wettergrafiken, einheitliche Instrumente und anpassbare Ansichten einschließlich One-Pager.
-- Historien für Temperatur, Niederschlag und weitere Messgrößen, abhängig von verfügbaren Sensoren und Recorder-Daten.
-- Sonnen-/Mondinformationen, Dämmerung und astronomischer Kontext.
-- Neues abgenommenes Header-Branding: WEATHER STATION, kompaktes Emblem, feine bronzefarbene Editionszeile.
-- Dashboard-Karte und Vollbild-View auf Basis derselben nativen Integration; kopierbare Beispiele im Über-Bereich.
-- Lokale Projektvorstellung, Systemdiagnose, Urheber- und Lizenzinformationen.
+- Erweiterte Wetterglas-Effekte in Living und Living+, darunter Schnee, Frost, Eiszapfen, Mondkorona und optionale saisonale Effekte. Die Vorschau ist von der Live-Auswertung getrennt; simulierte Himmelsereignisse sind keine tatsächlichen Beobachtungen.
+- Astronomie mit originalen Mondphasen-Grafiken, acht Blutmond-Motiven, Ereignisvorschau und Hinweisen auf anstehende Himmelsereignisse.
+- Premium-Mondfenster mit verschiebbarem Chevron und Transparenzschalter; die wetterfreie Aussparung folgt dem Fensterzustand synchron. Die geometrische Aussparung reduziert den Aufwand beim Umschalten.
+- Verbesserter One-Pager mit stabilisierter Rückkehr aus Instrumentendetails, links verankertem Branding, Wettericon-Karussell und gerätebezogener Positionsspeicherung.
+- Profilbasierte WS90-Sensorerkennung, manuelle und generische Zuordnung weiterhin möglich; verbesserte kumulative Niederschlagsverarbeitung und berechnete Regenintensität. Die frühere Solarstrahlungsrolle entfällt; UV-Index und Beleuchtungsstärke bleiben verfügbar. HA-Quellentitäten und Recorder werden nicht gelöscht.
+- Inhaltsbasierte Frontend-Cache-Pfade, Diagnose des installierten Builds und robustere Migration älterer Laufzeitspeicher.
+- Reparierte interaktive Standalone-Demo, ohne zusätzliche native Installationsschritte.
 
-### Installation und Updates
+## Installation und Aktualisierung
 
-HACS → Benutzerdefinierte Repositories → https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation → Kategorie Integration. Freigegebene Version installieren, Home Assistant neu starten, anschließend unter Einstellungen → Geräte & Dienste die Integration hinzufügen und die Sensoren zuordnen. Weitere Details in der README. Voraussetzung: vorhandene HA-Sensorentitäten; die Wetterstation selbst wird über ihre geeignete HA-Anbindung eingebunden. HA 2026.9.0 ist die bisherige automatisierte Testbasis; endgültige Kompatibilitätsangabe nach Freigabe.
+HACS → Benutzerdefinierte Repositories → https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation → Kategorie Integration. Freigegebene Version installieren, Home Assistant neu starten und die Integration unter Einstellungen → Geräte & Dienste einrichten. Vor einem Update ein HA-Backup erstellen. Die Sensoren müssen bereits als HA-Entitäten verfügbar sein. Keine zusätzliche YAML-Paketinstallation oder manuelle Ressourcenregistrierung erforderlich. Home Assistant 2026.9.0 als geprüfte Mindestbasis des nativen Testharness; tatsächliche Geräteinstallation ist gesondert abzunehmen.
 
-Vor Updates Backup erstellen. Bei Migration von früheren YAML-/PKG- oder DEV-Installationen vorhandene Konfiguration und Entitätskonflikte prüfen. Keine doppelte Frontend-Registrierung.
+## Qualitätssicherung und bekannte Grenzen
 
-### Lizenz und Support
+Gepinnter Quellstand: cfd8936543d141c9834eda0f365f0b9d6ab98ef0. [DEV-CI 47962567781](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/47962567781): 20 Testgruppen, je 183 Browser-, 260 Layout- und 120 Effektprüfungen in Chromium und WebKit, native HA-Tests und Standalone-Demo erfolgreich. [Transferprobe 48016533000](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/actions/runs/48016533000): 280 Integrationsdateien und 242 Runtime-Einträge bestätigt. FINAL-Kandidatenprobe 48026142646: 7 Node-Regressionen, 9 native HA-Tests, Chromium/WebKit-Smoke-Test erfolgreich. Vollständige Chromium-Regression und WebKit-Browser-/Effektregression bestanden (48028097031, erster Versuch). Ein WebKit-Layouttest bei 768 px meldete eine Überlappung; isolierte Wiederholung 48035499452: 48/48 Prüfungen bestanden, Ursache nicht abschließend geklärt. Unveränderte vollständige WebKit-Wiederholung erfolgreich (48028097031, Versuch 2): insgesamt 1126/1126 Browser-, Effekt- und Layoutprüfungen in Chromium und WebKit. Hassfest und HACS-Custom-Repository-Vorprüfung einschließlich unveränderter Gemeinschaftslizenz erfolgreich (48031369000). Offline-FINAL-Demo in beiden Engines erfolgreich (48031566740). Positive Betreiber-Rückmeldung zum Mondfenster auf iPad und Android liegt vor; vollständige reale Geräteabnahme nicht separat belegt. Die Release-Prüfungen werden für den endgültigen Kandidaten gesondert dokumentiert. Das Master-Preset kann bei geöffnetem Mondfenster in V3.5.6 die Kartenhöhe erhöhen; keine V3.6.x-Funktionen zugesagt. Automatische Wetterrisikohinweise sind keine amtlichen Warnungen.
 
-Kostenlose private Nutzung nach der mitgelieferten Gemeinschaftslizenz. Berufliche und kommerzielle Nutzung unterliegt den dort festgelegten Genehmigungsbedingungen. HACS als benutzerdefiniertes Repository, keine Aufnahme in den Standardkatalog zugesagt.
+## Lizenz und Support
+
+Die bestehende Gemeinschaftslizenz, Urheber- und Drittanbieterhinweise bleiben unverändert. Kostenlose private Nutzung nach Lizenzbedingungen; berufliche und kommerzielle Nutzung unterliegt den dort festgelegten Genehmigungsbedingungen. HACS-Custom-Repository ist nicht gleich Aufnahme in den Standardkatalog.
 
 [Projekt und Demos](https://thedaimos.github.io/project-hub/) · [Support](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/issues)
 
-### Automatisierte Qualitätssicherung
-
-- [V3.0.17 DEV QA](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/47681818660): 15 Testgruppen, 162 Chromium- und 162 WebKit-Prüfungen, 8 HA-Core-Prüfungen, 266 remote verifizierte Integrationsdateien, DRA-Rückfall und Standalone-Demo erfolgreich.
-- [Isolierte FINAL-Übertragungsprobe](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/actions/runs/47682167353): 266 Integrationsdateien, 230 Runtime-Manifest-Einträge, native HA-Tests, Chromium/WebKit, lokale Archiv-/Tag-/Promotion-Probe erfolgreich. Keine Veröffentlichung und kein realer HACS-Installationsnachweis.
-- Die reale Geräteabnahme der V3.0.17 DEV und die unabhängige Quellsicherung mit geprüften SHA256-Prüfsummen wurden vom Betreiber bestätigt. Die tatsächliche HACS-Installation ist davon zu unterscheiden.
+Keine Übernahme von V3.6.x.

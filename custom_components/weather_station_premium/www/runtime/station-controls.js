@@ -6,7 +6,7 @@ const escapeHTML=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;'
 export function controlMarkup(card,asset,diagnosticMarkup){
  return `<div class="system-controls" data-system-controls>
  <div class="system-compact"><div class="system-mini" data-system-mini></div><button class="system-chevron" data-system-toggle aria-controls="wsp-system-drawer" aria-expanded="false" aria-label="Steuerung und System ausfahren"><img src="${chevronURL}" alt="" draggable="false"></button><div class="system-gear-slot" data-system-gear></div></div>
- <section id="wsp-system-drawer" class="system-drawer" aria-label="Steuerung und System" inert><div class="effect-controls">
+ <section id="wsp-system-drawer" class="system-drawer" aria-label="Steuerung und System" inert><div class="effect-controls wsp-glass">
  <button class="view-toggle" data-view-menu aria-label="Ansicht auswählen" aria-haspopup="dialog"><ha-icon icon="mdi:view-dashboard-outline"></ha-icon><span class="platinum-label" data-view-label>Master</span></button>
  <button data-effects aria-pressed="false" aria-label="Wettereffekte umschalten"><span class="platinum-label">Effekte</span></button><button data-wipe aria-pressed="false" aria-label="Scheibe wischen"><span class="platinum-label">Wischen</span></button><button data-clear-glass aria-label="Scheibe vollständig freiwischen"><span class="platinum-label">Klar</span></button>
  <div class="status-row"><span class="effect-state" data-effect-state></span><div data-system-status>${diagnosticMarkup(card,asset)}</div><button class="status" data-status data-diagnostic="availability" aria-haspopup="dialog"></button></div>
@@ -29,6 +29,8 @@ export function mountControls(card){
  const root=card.shadowRoot;
  const gear=root.querySelector('[data-diag-gear]');if(gear)root.querySelector('[data-system-gear]').append(gear);
  root.querySelectorAll('.system-controls .diag-separator').forEach(el=>el.remove());
+ // V3.5.1: original platinum separator (V2.3.2, .diag-separator material unchanged) between the meters of the open drawer.
+ for(const meter of root.querySelectorAll('.system-controls .diag-meters>.diag-button+.diag-button')){const sep=document.createElement('span');sep.className='diag-separator diag-meter-separator';sep.setAttribute('aria-hidden','true');meter.before(sep);}
  toggleControls(card,card._systemOpen===true);
 }
 
@@ -107,6 +109,9 @@ export const stationCSS=`
 .system-controls[data-open=true] .system-drawer{transform:translateX(0);clip-path:inset(-15px -15px -30px -15px);opacity:1;visibility:visible;pointer-events:auto;transition:transform .42s cubic-bezier(.22,1,.36,1),clip-path .42s cubic-bezier(.22,1,.36,1),opacity .24s ease}
 .system-drawer>.effect-controls{display:grid!important;grid-template-columns:minmax(108px,1.3fr) repeat(3,minmax(64px,1fr))!important;gap:6px;min-width:0;width:100%!important;max-width:100%;padding:8px;margin:0;border:1px solid #c1cbd2b0;border-radius:12px;background:linear-gradient(145deg,#334450fa,#101a27fc 72%,#283a49fa);box-shadow:inset 0 1px 1px #f4f8ff70,inset 0 -1px 2px #0009;box-sizing:border-box;position:relative;z-index:12}
 .system-drawer .effect-controls>button{width:100%;min-width:0!important;min-height:38px;padding:5px!important;justify-content:center;white-space:nowrap;grid-column:auto}.system-drawer .status-row{grid-column:1/-1;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}.system-drawer [data-system-status]{margin-left:auto}.system-drawer .status-row>.effect-state{font-size:10px;white-space:normal;margin:0;flex:1 1 100%;text-align:left}.system-drawer .diag-header:not([hidden]){display:flex!important}.system-drawer .diag-meters{gap:9px;flex-wrap:nowrap!important}.system-drawer .status-row>.status{min-height:36px;font-size:11px}
+/* V3.5.3: the glass pane is the only frame of the open drawer (no second, heavier outer rim). */
+.system-drawer:has(>.effect-controls.wsp-glass){border-color:transparent!important;background:none!important;box-shadow:none!important;padding:0!important}.system-drawer>.effect-controls.wsp-glass.wsp-glass{background-color:#0b1322!important}.system-drawer:has(>.effect-controls.wsp-glass)::before,.system-drawer:has(>.effect-controls.wsp-glass)::after{display:none!important}
+.system-controls:not([data-open=true]) .diag-meters>.diag-meter-separator{display:none!important}.system-controls[data-open=true] .diag-meters>.diag-meter-separator{display:block!important;align-self:center;height:34px;flex:0 0 5px}
 .system-tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px;grid-column:1/-1;margin:0;padding:7px 2px 1px;border-top:1px solid #c1cbd230;min-width:0}.system-tech>div{min-width:0}.system-tech dt{font-size:9px;color:#b1c6d6}.system-tech dd{margin:2px 0 0;font-size:10px;color:#e5d5ad;overflow-wrap:anywhere;line-height:1.25}
 .shell>.weather-sky{z-index:0}.shell>.glass-shine{z-index:4}.shell>.weather-glass{z-index:8}.shell>.overview,.shell>.detail{position:relative;z-index:auto}.overview[data-preset=one_pager] .sky-panel{z-index:auto!important}.overview .sky-panel .lunar-dock{z-index:10}.panel-header button,.skytitle button,.lunar-toggle,.period,.wind-history-head{position:relative;z-index:9}.menu{z-index:30}.system-chevron:focus-visible,.system-gear-slot button:focus-visible{outline:2px solid #e4ce95;outline-offset:1px;border-radius:6px}
 @container station (max-width:720px){.shell>header,.shell>header:has(.aie-center[hidden]){grid-template-columns:minmax(0,1fr) 230px minmax(180px,1fr)}.aie-brand{gap:4px}.aie-brand .brandimg{display:none}.aie-brand .eyebrow{font-size:8px}.aie-brand .title{font-size:17px}.aie-brand .sub{display:none}.system-mini .diag-button{width:30px}.system-mini .diag-name{max-width:30px;font-size:6px}.system-mini .diag-value{font-size:8px}.system-drawer{right:86px;width:calc(100cqw - 108px)}}
@@ -176,22 +181,42 @@ function textBounds(el){
  }
  return out;
 }
+// V3.5.6: geometry clip for clear windows where supported (Chromium 88+, Safari 13.1+, Firefox 71+); otherwise the mask fallback.
+const GLASS_CLIP=typeof CSS!=='undefined'&&!!CSS.supports?.('clip-path','path(evenodd,"M0 0H2V2H0Z")');
 export class WeatherCoverage {
  constructor(surface,scope,mode='values',extent='station'){
   this.surface=surface;this.scope=scope;this.mode=mode;this.extent=extent;this.lastKey='';this.timer=null;this.dead=false;
   this.resize=new ResizeObserver(()=>this.schedule());this.resize.observe(surface);this.resize.observe(scope);const head=scope.querySelector(scope.classList.contains('wgp-stage')?'.wsp-preview-head':':scope > header');if(head)this.resize.observe(head);
   this.mutations=new MutationObserver(records=>{if(records.some(r=>!(r.target.nodeType===1?r.target:r.target.parentElement)?.closest?.('canvas,.wgp-stats,.wgp-tags,.aie-center,.menu'))||scope.classList.contains('wgp-stage'))this.schedule()});
-  this.mutations.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','data-preset','data-icon-size','data-mode','data-view','data-size','data-one-fit','data-one-wide','data-one-dense','data-one-ultra','data-one-orientation','data-open']});
+  this.mutations.observe(scope,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','data-preset','data-icon-size','data-mode','data-view','data-size','data-one-fit','data-one-wide','data-one-dense','data-one-ultra','data-one-orientation','data-open','data-glass-clear']});
   this.onTransition=()=>this.schedule();scope.addEventListener('transitionend',this.onTransition);
   document.fonts?.ready.then(()=>this.schedule());this.setMode(mode);this.setExtent(extent);
  }
- schedule(){if(this.dead||(this.mode==='full'&&this.extent==='station')||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
+ schedule(){if(this.scope.querySelector('[data-glass-clear]')){clearTimeout(this.lateTimer);this.lateTimer=setTimeout(()=>{this.lastKey='';this.refresh()},600);}if(this.dead||(this.mode==='full'&&this.extent==='station'&&!this.scope.querySelector('[data-glass-clear]')&&!this.zoneActive)||this.timer!==null)return;this.timer=setTimeout(()=>{this.timer=null;this.refresh()},70);}
+ // V3.5.6: synchronous, idempotent refresh at an authoritative state change (lunar window opened/closed,
+ // transparency switched). The mask must never lag behind the window state, whatever the main-thread load.
+ invalidate(){if(this.dead)return;clearTimeout(this.timer);this.timer=null;this.lastKey='';this.refresh();}
  setExtent(extent){this.extent=extent==='header'?'header':'station';this.scope.dataset.weatherExtent=this.extent;this.lastKey='';this.refresh();}
  setMode(mode){this.mode=COVERAGE_MODES.includes(mode)?mode:'values';this.scope.dataset.weatherCoverage=this.mode;this.lastKey='';clearTimeout(this.timer);this.timer=null;this.refresh();}
+ // V3.5.6: the clear lunar window is cut out of the weather surface by geometry (clip-path, even-odd hole) instead of the
+ // SVG image mask. A changed mask-image is a new image that has to be decoded and rasterised for the whole card before
+ // it shows; on mobile GPUs under effect load that lagged by seconds. The clip-path is applied in the same frame.
+ setClip(rects){const st=this.surface.style;if(!rects.length||!GLASS_CLIP){st.removeProperty('clip-path');st.removeProperty('-webkit-clip-path');this.clipKey='';return;}const b=this.surface.getBoundingClientRect(),W=Math.round(b.width),H=Math.round(b.height),key=JSON.stringify([W,H,rects]);if(key===this.clipKey)return;this.clipKey=key;const hole=([x,y,w,h,r])=>{r=Math.max(0,Math.min(r,w/2,h/2));return 'M'+(x+r)+' '+y+'H'+(x+w-r)+'A'+r+' '+r+' 0 0 1 '+(x+w)+' '+(y+r)+'V'+(y+h-r)+'A'+r+' '+r+' 0 0 1 '+(x+w-r)+' '+(y+h)+'H'+(x+r)+'A'+r+' '+r+' 0 0 1 '+x+' '+(y+h-r)+'V'+(y+r)+'A'+r+' '+r+' 0 0 1 '+(x+r)+' '+y+'Z'};const v='path(evenodd,"M0 0H'+W+'V'+H+'H0Z'+rects.map(hole).join('')+'")';st.setProperty('-webkit-clip-path',v);st.setProperty('clip-path',v);}
  clear(){this.surface.style.removeProperty('mask-image');this.surface.style.removeProperty('-webkit-mask-image');this.surface.style.removeProperty('mask-size');this.surface.style.removeProperty('-webkit-mask-size');}
  refresh(){
   if(this.dead)return;
-  if(this.mode==='full'&&this.extent==='station'){this.clear();return;}
+  // V3.5.4: windows marked data-glass-clear (lunar window with transparency off) stay completely free of weather in every mode.
+  // A window inside the lunar dock follows the dock's open state only (not its fade opacity), so the zone appears with
+  // the opening and disappears with the closing; other windows still need to be visibly shown.
+  const clearZones=[...this.scope.querySelectorAll('[data-glass-clear]')].filter(e=>!e.closest('[hidden]')&&(e.closest('.lunar-dock')?!!e.closest('.lunar-dock[data-open=true]'):Number(getComputedStyle(e).opacity)>.05)&&visibleRect(e));
+  this.zoneActive=clearZones.length>0;
+  const origin2=this.surface.getBoundingClientRect(),clearRects=clearZones.map(e=>{const cs=getComputedStyle(e),b=e.getBoundingClientRect(),r=parseFloat(cs.borderTopLeftRadius)||0;
+   // While the window slides in or out (translate), cover both its current and its resting position, so it never leaves the clear zone.
+   let tx=0,ty=0;if(cs.transform&&cs.transform!=='none'){try{const m=new DOMMatrixReadOnly(cs.transform);tx=m.m41;ty=m.m42;}catch{}}
+   const L=Math.min(b.left,b.left-tx),T=Math.min(b.top,b.top-ty),Rt=Math.max(b.right,b.right-tx),B=Math.max(b.bottom,b.bottom-ty);
+   return [Math.round(L-origin2.left)-3,Math.round(T-origin2.top)-3,Math.round(Rt-L)+6,Math.round(B-T)+6,Math.round(r+3)]});
+  this.setClip(clearRects);const maskRects=GLASS_CLIP?[]:clearRects;
+  if(this.mode==='full'&&this.extent==='station'&&!maskRects.length){this.clear();this.lastKey='';return;}
   const origin=this.surface.getBoundingClientRect(),w=origin.width,h=origin.height;if(!w||!h)return;
   const preview=this.scope.classList.contains('wgp-stage'),selector=VALUE_TARGETS+(this.mode==='instrument'?','+HEAD_TARGETS:'');
   const shapes=[],seen=new Set();
@@ -217,14 +242,14 @@ export class WeatherCoverage {
   }
   // Info-i is never protected, even if a nearby title's soft halo reaches it.
   const unprotected=[...this.scope.querySelectorAll('[data-info],.wsp-preview-info')].filter(e=>!e.closest('[hidden]')&&visibleRect(e)).map(e=>{const b=e.getBoundingClientRect();return [Math.round(b.left-origin.left),Math.round(b.top-origin.top),Math.round(b.width),Math.round(b.height)]});
-  const key=JSON.stringify([this.mode,this.extent,Math.round(boundary),Math.round(w),Math.round(h),shapes,unprotected]);if(key===this.lastKey)return;this.lastKey=key;
-  if(!shapes.length&&this.extent==='station'){this.clear();return;}
+  const key=JSON.stringify([this.mode,this.extent,Math.round(boundary),Math.round(w),Math.round(h),shapes,unprotected,maskRects]);if(key===this.lastKey)return;this.lastKey=key;
+  if(!shapes.length&&!maskRects.length&&this.extent==='station'){this.clear();return;}
   // SVG alpha image with a luminance mask: white = full weather, dark core =
   // locally reduced opacity, continuous elliptical falloff, no painted boxes.
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><defs>'+extentGradient+'<radialGradient id="soft"><stop offset="0" stop-color="#292929"/><stop offset=".48" stop-color="#393939"/><stop offset=".76" stop-color="#b3b3b3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" style="mask-type:luminance"><rect width="'+w+'" height="'+h+'" fill="white"/>'+shapes.map(([cx,cy,rx,ry])=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#soft)"/>').join('')+unprotected.map(([x,y,width,height])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="white"/>').join('')+'</mask></defs><rect width="'+w+'" height="'+h+'" fill="'+extentFill+'" mask="url(#cut)"/></svg>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><defs>'+extentGradient+'<radialGradient id="soft"><stop offset="0" stop-color="#292929"/><stop offset=".48" stop-color="#393939"/><stop offset=".76" stop-color="#b3b3b3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'" style="mask-type:luminance"><rect width="'+w+'" height="'+h+'" fill="white"/>'+shapes.map(([cx,cy,rx,ry])=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="url(#soft)"/>').join('')+unprotected.map(([x,y,width,height])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="white"/>').join('')+maskRects.map(([x,y,width,height,r])=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" rx="'+r+'" fill="black"/>').join('')+'</mask></defs><rect width="'+w+'" height="'+h+'" fill="'+extentFill+'" mask="url(#cut)"/></svg>';
   const image='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
   this.surface.style.setProperty('-webkit-mask-image',image);this.surface.style.setProperty('mask-image',image);
   this.surface.style.setProperty('-webkit-mask-size','100% 100%');this.surface.style.setProperty('mask-size','100% 100%');
  }
- destroy(){this.dead=true;clearTimeout(this.timer);this.mutations.disconnect();this.resize.disconnect();this.scope.removeEventListener('transitionend',this.onTransition);this.clear();}
+ destroy(){this.dead=true;clearTimeout(this.timer);clearTimeout(this.lateTimer);this.mutations.disconnect();this.resize.disconnect();this.scope.removeEventListener('transitionend',this.onTransition);this.clear();this.setClip([]);}
 }

@@ -1,5 +1,5 @@
 """Canonical integration release identity."""
-BUILD_VERSION = "3.0.17"
+BUILD_VERSION = "3.5.6"
 RELEASE_CHANNEL = "final"
-FRONTEND_VERSION = "3.0.17"
+FRONTEND_VERSION = "3.5.6"
 AIE_PKG_VERSION = "2.4.0"

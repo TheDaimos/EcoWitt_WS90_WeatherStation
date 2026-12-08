@@ -12,7 +12,7 @@ PARAMETERS = CATALOG['parameter_specs']
 HELPERS = CATALOG['helper_specs']
 ENTITIES = CATALOG['entities']
 HIDES = ('sunrise_ice_possible thunderstorm fog_possible mist_possible dew_possible wet_unknown drizzle_possible light_rain moderate_rain heavy_rain precip_recent snow_possible sleet_possible freezing_rain_possible frost hoarfrost_possible ice cold heat extreme_heat severe_frost windy stormy storm storm_gust calm night twilight sunny_possible overcast_possible partly_cloudy_possible low_sun dark').split()
-UNITS = {'temp':['°C','°F'],'wind':['km/h','m/s','mph','kn','kt','knots'],'pressure':['hPa','mbar','Pa'],'pct':['%'],'rain':['mm'],'rate':['mm/h'],'lux':['lx'],'uv':[None,'','UVI','UV index','UV-Index'],'angle':['°','deg'],'radiation':['W/m²','W/m2'],'voltage':['V'],'rssi':['dBm'],'distance':['km','mi','m'],'co':['ppm'],'co2':['ppm'],'voc':['ppm','ppb'],'pm':['µg/m³','μg/m³']}
+UNITS = {'temp':['°C','°F'],'wind':['km/h','m/s','mph','kn','kt','knots'],'pressure':['hPa','mbar','Pa'],'pct':['%'],'rain':['mm'],'rate':['mm/h'],'lux':['lx'],'uv':[None,'','UVI','UV index','UV-Index'],'angle':['°','deg'],'voltage':['V'],'rssi':['dBm'],'distance':['km','mi','m'],'co':['ppm'],'co2':['ppm'],'voc':['ppm','ppb'],'pm':['µg/m³','μg/m³']}
 
 def number(value):
     return type(value) in (int,float) and math.isfinite(value)
@@ -24,6 +24,32 @@ def numeric(value):
     except (ValueError,TypeError):
         return None
 
+ORIGINS = {'auto','manual','calculated','disabled','unassigned','legacy_unknown'}
+SOURCE_METADATA = {'origin','method','profile_id','profile_version'}
+
+def source_identity(source):
+    return {k:source.get(k) for k in ('entity','mode')}
+
+def with_origins(configuration, *, fresh=False):
+    """Add native metadata without changing any source identity or mode."""
+    value=expand_configuration(configuration)
+    for source in value['sources'].values():
+        if 'origin' not in source:
+            source['origin']=('calculated' if source['mode']=='calculated' else 'unassigned') if fresh and not source['entity'] else 'legacy_unknown'
+    return value
+
+def reconcile_origins(candidate, previous):
+    for role,source in candidate['sources'].items():
+        old=previous['sources'].get(role,{})
+        if source_identity(source)==source_identity(old):
+            if 'origin' not in source:
+                source.update({k:v for k,v in old.items() if k in SOURCE_METADATA})
+            source.setdefault('origin','legacy_unknown')
+        elif source.get('origin') not in {'auto','manual','disabled','calculated','unassigned'} or (source.get('origin')==old.get('origin') and all(source.get(k)==old.get(k) for k in SOURCE_METADATA)):
+            for key in SOURCE_METADATA:source.pop(key,None)
+            source['origin']='disabled' if source['mode']=='disabled' else 'calculated' if source['mode']=='calculated' else 'manual'
+    return candidate
+
 def defaults():
     sources = {k:{'entity':'','mode':'disabled'} for k in SOURCES}
     sources['sun'] = {'entity':'sun.sun','mode':'calculated'}
@@ -34,6 +60,8 @@ def defaults():
 def expand_configuration(value):
     value=deepcopy(value)
     if isinstance(value,dict) and value.get('schema')==1 and isinstance(value.get('sources'),dict):
+        # Retired source: preserve all other configuration and HA registry/history.
+        value['sources'].pop('solar_radiation',None)
         if isinstance(value.get('helpers'),dict):value['helpers'].setdefault('hide_sunrise_ice_possible',False)
         for key,spec in SOURCES.items():
             if spec.get('optional_group'):value['sources'].setdefault(key,{'entity':'','mode':'disabled'})
@@ -54,8 +82,10 @@ def validate(value, own_entities=()):
     owned=set(ENTITIES)|set(own_entities)
     for role,source in value['sources'].items():
         modes={'entity','disabled','auto','calculated'} if SOURCES[role].get('computed') else {'entity','disabled'}
-        if type(source) is not dict or set(source)-{'entity','mode'} or source.get('mode') not in modes or type(source.get('entity')) is not str:
+        if type(source) is not dict or set(source)-({'entity','mode'}|SOURCE_METADATA) or source.get('mode') not in modes or type(source.get('entity')) is not str:
             raise ValueError('Ungültiger Quellenmodus: '+role)
+        if ('origin' in source and (type(source['origin']) is not str or source['origin'] not in ORIGINS)) or any(type(source[k]) is not str or len(source[k])>160 for k in SOURCE_METADATA-{'origin'} if k in source):
+            raise ValueError('Ungültige Zuordnungsherkunft: '+role)
         eid=source['entity']
         if eid and (len(eid)>255 or not re.fullmatch(r'(sensor|binary_sensor|weather|sun)\.[a-z0-9_]+',eid)):
             raise ValueError('Ungültige Entity-ID: '+role)

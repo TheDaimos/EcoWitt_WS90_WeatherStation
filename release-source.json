@@ -3,6 +3,6 @@
   "minimum_ha": "2026.9.0",
   "release_channel": "final",
   "source_repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
-  "source_sha": "cf52186bf2ba8b680f61ad6e73d737830a734e45",
-  "version": "3.0.17"
+  "source_sha": "cfd8936543d141c9834eda0f365f0b9d6ab98ef0",
+  "version": "3.5.6"
 }
