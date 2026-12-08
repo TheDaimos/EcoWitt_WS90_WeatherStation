@@ -1,0 +1,94 @@
+name: WSP V3.5.6 full FINAL browser regression
+on:
+  push:
+    branches: [release-preparation/v3.5.6-rehearsal]
+    paths: ['.github/workflows/wsp-v356-full-browser.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.5.6-rehearsal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48026142646
+          name: WSP-V356-CANDIDATE-REHEARSAL-NOT-FOR-PROMOTION
+          path: evidence
+      - uses: actions/checkout@v4
+        with:
+          repository: TheDaimos/EcoWitt_WS90_WeatherStation_Pub
+          ref: cfd8936543d141c9834eda0f365f0b9d6ab98ef0
+          fetch-depth: 0
+          persist-credentials: false
+          path: fixture
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify install ZIP and overlay exact FINAL runtime
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,shutil,zipfile
+          e=pathlib.Path('evidence');f=pathlib.Path('fixture')
+          p=e/'Weather-Station-Premium-3.5.6-INSTALL.zip'
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='2117eb2412e85be7f5cbed2322f78d4c8b895bb1f998de7294e4ad5cd07550c7'
+          base=f/'custom_components/weather_station_premium'
+          shutil.rmtree(base)
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              assert len(z.namelist())==280
+              assert all(x.startswith('custom_components/weather_station_premium/') and '..' not in pathlib.PurePosixPath(x).parts for x in z.namelist())
+              z.extractall(f)
+          rt=base/'www/runtime'
+          m=json.loads((base/'www/runtime-manifest.json').read_text())
+          assert m['source_commit']=='cfd8936543d141c9834eda0f365f0b9d6ab98ef0' and m['release_channel']=='final'
+          assert len(m['files'])==242
+          for n,v in m['files'].items():
+              raw=(rt/n).read_bytes()
+              assert {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}==v
+              dst=f/'frontend'/n
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              dst.write_bytes(raw)
+          # Only expected release-channel strings in test fixtures, not product assertions.
+          for n,count in [('frontend/tests/v350_support.py',1),('tools/test-v350-browser.py',2),('frontend/tests/test-v350-about.mjs',2),('tools/test-v350-demo.py',2)]:
+              q=f/n;s=q.read_text()
+              assert s.count('3.5.6 DEV')==count,(n,s.count('3.5.6 DEV'))
+              q.write_text(s.replace('3.5.6 DEV','3.5.6 FINAL'))
+          # Browser import query strings must match the candidate ESM graph.
+          for n in ('frontend/tests/v350_support.py','tools/test-v350-browser.py','tools/test-v351-layout.py','frontend/tests/test-v350-effects.py'):
+              q=f/n;s=q.read_text();q.write_text(s.replace('?v=3.5.6','?v=3.5.6-final'))
+          PY
+      - name: Install browser dependencies
+        working-directory: fixture
+        run: |
+          python -m pip install -r frontend/tests/requirements.txt
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: About and license parity
+        working-directory: fixture
+        run: node frontend/tests/test-v350-about.mjs
+      - name: Full browser regression
+        working-directory: fixture
+        run: python tools/test-v350-browser.py --browser ${{ matrix.browser }}
+      - name: Full effect regression
+        working-directory: fixture
+        run: python frontend/tests/test-v350-effects.py --browser ${{ matrix.browser }} --out deliveries/V3.5.6/qa/${{ matrix.browser }}/effects
+      - name: Full layout regression
+        working-directory: fixture
+        run: python tools/test-v351-layout.py --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-V356-FINAL-full-browser-${{ matrix.browser }}
+          path: fixture/deliveries/V3.5.6/qa/
+          if-no-files-found: warn
+          retention-days: 30
