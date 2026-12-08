@@ -1,0 +1,98 @@
+name: Stage tested V3.5.6 FINAL project live demo
+on:
+  push:
+    branches: [ops/wsp-v356-demo-stage]
+    paths: ['.github/workflows/wsp-v356-demo-stage.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  demo:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/ops/wsp-v356-demo-stage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 56b469c962311fa3d4ee338806b4118928d0ac13
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48031566740
+          name: WSP-V356-FINAL-demo-not-published
+          path: ${{ runner.temp }}/demo-evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Stage exact verified standalone HTML and bilingual selector
+        run: |
+          python - <<'PY'
+          import hashlib,os,pathlib,shutil
+          root=pathlib.Path('docs')
+          matches=list((pathlib.Path(os.environ['RUNNER_TEMP'])/'demo-evidence').rglob('Weather-Station-Premium-V3.5.6-FINAL-Demo.html'))
+          assert len(matches)==1,matches
+          p=matches[0]
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='7625e9174ac1ae65163adb11e220c472e8c6cd97650a91be2871d2a629c3a0ea'
+          assert p.stat().st_size<100*1024*1024,'GitHub single-file size limit'
+          dest=root/'demos/v3.5.6/demo.html';dest.parent.mkdir(parents=True,exist_ok=False);shutil.copyfile(p,dest)
+          def swap(s,a,b):
+              assert s.count(a)==1,(a,s.count(a))
+              return s.replace(a,b)
+          p=root/'index.html';s=p.read_text()
+          s=swap(s,'V3.5.5 FINAL · Neueste Live-Demo','V3.5.6 FINAL · Neueste Live-Demo')
+          s=swap(s,'V3.5.5 FINAL · Latest live demo','V3.5.6 FINAL · Latest live demo')
+          s=swap(s,'<option value="3.5.5" selected>V3.5.5 FINAL · Latest Version</option>','<option value="3.5.6" selected>V3.5.6 FINAL · Latest Version</option><option value="3.5.5">V3.5.5 FINAL · Archiv / Archive</option>')
+          s=swap(s,'id="demo-direct" class="button" href="demos/v3.5.5/demo.html"','id="demo-direct" class="button" href="demos/v3.5.6/demo.html"')
+          s=swap(s,'id="demo-version-title">V3.5.5 FINAL','id="demo-version-title">V3.5.6 FINAL')
+          s=swap(s,'Neueste FINAL-Demo mit Wetterglas, Himmels-Effekten und überarbeitetem Mondfenster. Simulierte Messwerte; das installierbare Release befindet sich noch in Finalisierung.','V3.5.6 mit synchronem Mondfenster und optimiertem Wetterglas. Simulierte Messwerte; installierbare Version siehe GitHub Releases.')
+          s=swap(s,'Latest FINAL demo with weather glass, sky effects and refined lunar window. Simulated readings; the installable release is still being finalized.','V3.5.6 with synchronized lunar window and optimized weather glass. Simulated readings; see GitHub Releases for installable versions.')
+          s=swap(s,'Die neueste Live-Demo zeigt V3.5.5 FINAL. Das installierbare GitHub-/HACS-Release V3.5.5 befindet sich noch in Finalisierung; V3.0.17 bleibt das aktuell veröffentlichte Release. Die Demo nutzt ausschließlich simulierte Daten.','Die neueste Live-Demo zeigt V3.5.6 FINAL. Die installierbaren Versionen findest du unter GitHub Releases. Die Demo nutzt ausschließlich simulierte Daten.')
+          s=swap(s,'The latest live demo presents V3.5.5 FINAL. The installable V3.5.5 GitHub/HACS release is still being finalized; V3.0.17 remains the published release. The demo uses simulated data only.','The latest live demo presents V3.5.6 FINAL. See GitHub Releases for installable versions. The demo uses simulated data only.')
+          p.write_text(s)
+          p=root/'script.js';s=p.read_text()
+          s=swap(s,'  const versions = Object.freeze({','  const versions = Object.freeze({\n    "3.5.6": {url:"demos/v3.5.6/demo.html",channel:"FINAL",de:"V3.5.6 mit synchronem Mondfenster und optimiertem Wetterglas. Simulierte Messwerte; installierbare Version siehe GitHub Releases.",en:"V3.5.6 with synchronized lunar window and optimized weather glass. Simulated readings; see GitHub Releases for installable versions."},')
+          s=swap(s,'versions["3.5.5"];','versions["3.5.6"];')
+          p.write_text(s)
+          p=root/'DEMO-ARCHIVE.md'
+          with p.open('a') as f:f.write('\nV3.5.6 FINAL standalone simulation: source cfd8936543d141c9834eda0f365f0b9d6ab98ef0; verified demo run 48031566740, SHA256 7625e9174ac1ae65163adb11e220c472e8c6cd97650a91be2871d2a629c3a0ea. Exact HTML bytes; older snapshots retained. No HA connection.\n')
+          PY
+      - name: Verify live demo selector and exact rendered demo in both engines
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium webkit
+          python - <<'PY'
+          import functools,http.server,threading
+          from playwright.sync_api import sync_playwright
+          srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory='docs'))
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          with sync_playwright() as pw:
+              for engine in ('chromium','webkit'):
+                  b=getattr(pw,engine).launch()
+                  p=b.new_page()
+                  p.goto(f'http://127.0.0.1:{srv.server_port}/index.html')
+                  sel=p.locator('#demo-version')
+                  assert sel.input_value()=='3.5.6'
+                  assert sel.locator('option').count()==5
+                  p.locator('#demo-toggle').click()
+                  frame=p.frame_locator('#demo-mount iframe')
+                  frame.locator('weather-station-premium').wait_for(timeout=90000)
+                  assert frame.locator('weather-station-premium').evaluate("(c)=>c.frontendVersion")=='3.5.6 FINAL'
+                  p.locator('#demo-toggle').click()
+                  for v in ('3.5.5','3.0.17','3.0.11','3.0.10'):
+                      sel.select_option(v)
+                      assert p.locator('#demo-direct').get_attribute('href')
+                      assert p.locator('#demo-mount iframe').count()==0
+                  print('PASS',engine)
+                  b.close()
+          PY
+      - name: Commit only tested demo website to isolated ready branch
+        run: |
+          git add docs
+          git diff --cached --name-only | python -c 'import sys; p=sys.stdin.read().splitlines(); assert set(p)=={"docs/index.html","docs/script.js","docs/DEMO-ARCHIVE.md","docs/demos/v3.5.6/demo.html"},p'
+          git -c user.name="WSP website automation" -c user.email="release@users.noreply.github.com" commit -m "Stage verified V3.5.6 FINAL live demo and preserve archive"
+          git push origin HEAD:refs/heads/ops/wsp-v356-demo-ready
+          git rev-parse HEAD
