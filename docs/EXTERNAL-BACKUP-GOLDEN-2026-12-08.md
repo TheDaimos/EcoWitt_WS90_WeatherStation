@@ -1,0 +1,3 @@
+# Golden Master V3.5.6 – externe Sicherung
+
+Betreiber am 08.12.2026: „Golden master Download ist erledigt.“ Artefakt 16170039689, Run 48068728424, 475811715 Bytes, GitHub SHA256 f47cc0ff242ee8a0e285fa5ee66849c2a54d38d8e7503c183eb746540ca68ddb. Kandidat/main 6bbaba54c9829814cbb8b05920fd5acfb608b154. ZIP SHA256 laut CI fdd98ccfcd99a358184de16683336b4cc2f7cb4aeefa8761b36042a3785631dd; Bundle SHA256 laut CI 2cf14eaeb1db5be864d03906af0e9a6b90d10ed7323748daf567ffbbd1bd534b. Download durch Betreiber bestätigt, lokale Prüfsummenberechnung nicht separat bestätigt. Veröffentlichung zuvor ausdrücklich autorisiert.
