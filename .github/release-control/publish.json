@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "authorize": true,
+  "candidate_sha": "6bbaba54c9829814cbb8b05920fd5acfb608b154",
+  "source_sha": "cfd8936543d141c9834eda0f365f0b9d6ab98ef0",
+  "version": "3.5.6",
+  "prepare_run": 48063659556,
+  "promotion_run": 48068728424,
+  "promotion_control_sha": "57f06824b10859d4bf5139bab64c232da14bf665",
+  "independent_golden": {
+    "zip_sha256": "fdd98ccfcd99a358184de16683336b4cc2f7cb4aeefa8761b36042a3785631dd",
+    "bundle_sha256": "2cf14eaeb1db5be864d03906af0e9a6b90d10ed7323748daf567ffbbd1bd534b",
+    "reference": "Operator confirmed Golden Master artifact 16170039689 download 2026-12-08; docs/EXTERNAL-BACKUP-GOLDEN-2026-12-08.md on rehearsal branch. Hashes from CI, local hash calculation not separately confirmed."
+  }
+}
