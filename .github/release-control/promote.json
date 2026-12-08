@@ -1,0 +1,14 @@
+{
+  "action": "promote",
+  "authorize": true,
+  "prepare_run": 48063659556,
+  "base_sha": "56b469c962311fa3d4ee338806b4118928d0ac13",
+  "candidate_sha": "6bbaba54c9829814cbb8b05920fd5acfb608b154",
+  "source_sha": "cfd8936543d141c9834eda0f365f0b9d6ab98ef0",
+  "version": "3.5.6",
+  "independent_premerge": {
+    "zip_sha256": "2641a833c244e971e96e89fa5ce929b7479a18821a204009a9846ba4c906d59a",
+    "bundle_sha256": "643b67e1acb57fc692b21159000f5a38a24e9481c4d7430438e7fac27999815b",
+    "reference": "Operator confirmed external storage of artifact 16169157065 on 2026-12-08; docs/EXTERNAL-BACKUP-FINAL-PREPARE-2026-12-08.md at 6e55f7d457eb960941639a6b77513295601e3dd5. Hashes from CI; independent local hash calculation not attested."
+  }
+}
