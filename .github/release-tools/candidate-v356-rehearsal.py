@@ -194,13 +194,37 @@ def tests(work,tree,source,ver,minimum):
     catalog=read(tree/BASE/"catalog.json")
     specs=catalog["source_specs"]
     check(len(specs)==32 and "solar_radiation" not in specs and "uv_index" in specs,"V3.5.6 role contract")
-    print("Current V3.5.6 fixtures retained; only exact historical backend version assertion adapted.")
+    # Same exact native fixture adjustments as the passing pinned DEV QA.
+    s=p.read_text()
+    for before,after,count in [
+        ("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),
+        ("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1),
+    ]:
+        check(s.count(before)==count,"unexpected historical native fixture "+before)
+        s=s.replace(before,after)
+    p.write_text(s)
+    # Retain the additional historical configuration test; bind the count to
+    # the independently checked 32-role catalog, and preserve round-trip checks.
+    old_model=fixture/"frontend/tests/test-configuration-model.mjs"
+    s=old_model.read_text()
+    before="Object.keys(v.sources).length,23"
+    check(s.count(before)==1,"unexpected historical model fixture")
+    s=s.replace(before,"Object.keys(v.sources).length,32")
+    for before,after in [
+        ("assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),v);","assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),{...v,helpers:{...v.helpers,hide_sunrise_ice_possible:false}});"),
+        ("assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),v);","assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),{...v,helpers:{...v.helpers,hide_sunrise_ice_possible:false}});"),
+    ]:
+        check(s.count(before)==1,"unexpected historical roundtrip fixture")
+        s=s.replace(before,after)
+    old_model.write_text(s)
+    print("Fixture-only adjustments: exact 32-role catalog, 64 form fields, 32 backup roles and explicit historical helper default.")
+
     # Execute independent actual ESM tests against the staged runtime modules.
     rt=fixture/"frontend"
     for p in (tree/RUNTIME).iterdir():
         q=rt/p.name
         if p.is_file(): shutil.copyfile(p,q)
-    for name in ("test-v310-sensor-status.mjs","test-history.mjs","test-effects-astronomy.mjs","test-configuration-model.mjs"):
+    for name in ("test-v310-sensor-status.mjs","test-history.mjs","test-effects-astronomy.mjs","test-configuration-model.mjs","test-v311-terminology.mjs","test-aie-journal.mjs","test-moon-selection.mjs"):
         p=rt/"tests"/name
         check(p.is_file(),"required regression absent "+name)
         subprocess.run(["node",str(p)],cwd=fixture,check=True)
@@ -209,7 +233,7 @@ def tests(work,tree,source,ver,minimum):
     subprocess.run([sys.executable,"-m","pytest","-q","tests/integration","--junitxml="+str(work/"ha-junit.xml")],cwd=fixture,check=True)
     subprocess.run([sys.executable,"-m","playwright","install","--with-deps","chromium","webkit"],check=True)
     subprocess.run([sys.executable,str(TOOLS/"browser-smoke.py"),str(fixture),ver,str(work/"browser-results.json")],check=True)
-    return {"node_regressions":4,"ha_harness":minimum,"ha_pytest":True,"chromium":True,"webkit":True}
+    return {"node_regressions":7,"ha_harness":minimum,"ha_pytest":True,"chromium":True,"webkit":True}
 def exercise(work):
     out=work/"evidence";r=read(out/"PREPARE.json");repo=work/"candidate"
     check(git(repo,"rev-parse","HEAD").decode().strip()==r["candidate_sha"],"candidate SHA changed")
