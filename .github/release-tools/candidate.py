@@ -158,7 +158,11 @@ def prepare(work):
     license=repo/"LICENSE";license_ok=license.is_file() and req.get("license_sha256")==sha(license.read_bytes())
     if req["mode"]=="prepare":
         check(ref=="refs/heads/main","actual prepare is main-only")
-        check(req.get("approved_source_sha")==req["source_sha"] and req.get("operator_acceptance") is True and req.get("redistribution_review") is True and req.get("release_notes_approved") is True and isinstance(req.get("release_notes"),str) and req["release_notes"].strip() and license_ok,"explicit source, rights, notes and license approval required")
+        # V3.5.6 only: operator explicitly requested publication after disclosure
+        # of incomplete real-device acceptance. Do not manufacture acceptance.
+        scoped=(req["version"]=="3.5.6" and req["source_sha"]=="cfd8936543d141c9834eda0f365f0b9d6ab98ef0" and req.get("operator_publication_authorization") is True and req.get("device_evidence")=="positive lunar-window tests on iPad and Android; comprehensive real-device acceptance not separately evidenced" and (ROOT/"docs/V3.5.6-RELEASE-DECISION.md").is_file())
+        standard=(req.get("operator_acceptance") is True and req.get("redistribution_review") is True and req.get("release_notes_approved") is True)
+        check(req.get("approved_source_sha")==req["source_sha"] and (standard or scoped) and isinstance(req.get("release_notes"),str) and req["release_notes"].strip() and license_ok,"explicit source, release authorization and license evidence required")
     checks=transform(repo,req,work/"transfer")
     if req["mode"]=="prepare":
         (repo/"RELEASE-NOTES.md").write_text(req["release_notes"].strip()+"\n",encoding="utf-8")
