@@ -63,7 +63,7 @@ def source_checkout(path,source):
     check(full(source),"source must be full SHA")
     path.mkdir()
     git(path,"init","-q")
-    git(path,"-c","fetch.fsckObjects=true","fetch","--depth=1","--no-tags","https://github.com/"+SRC+".git",source)
+    git(path,"-c","fetch.fsckObjects=true","fetch","--no-tags","https://github.com/"+SRC+".git",source)
     git(path,"checkout","--detach","FETCH_HEAD")
     check(git(path,"rev-parse","HEAD").decode().strip()==source,"wrong source SHA")
 def manifest_order(meta):
