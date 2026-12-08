@@ -1,0 +1,48 @@
+name: WSP V3.5.6 candidate rehearsal
+on:
+  push:
+    branches: [release-preparation/v3.5.6-rehearsal]
+    paths: ['.github/workflows/wsp-v356-candidate-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.5.6-rehearsal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm non-promotable request
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('.github/release-control/prepare.json'))
+          assert r['mode']=='rehearsal' and r['source_sha']=='cfd8936543d141c9834eda0f365f0b9d6ab98ef0'
+          assert r['version']=='3.5.6' and r['approved_source_sha'] is None
+          assert not any(r[k] for k in ('operator_acceptance','redistribution_review','release_notes_approved','license_sha256'))
+          PY
+      - name: Build exact isolated candidate and archives
+        run: python -B .github/release-tools/candidate-v356-rehearsal.py prepare "$RUNNER_TEMP/wsp-candidate"
+      - name: Run candidate QA and local promotion rehearsal
+        run: python -B .github/release-tools/candidate-v356-rehearsal.py exercise "$RUNNER_TEMP/wsp-candidate"
+      - name: Confirm worktree untouched
+        if: always()
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-V356-CANDIDATE-REHEARSAL-NOT-FOR-PROMOTION
+          path: ${{ runner.temp }}/wsp-candidate/evidence/
+          if-no-files-found: warn
+          retention-days: 30
