@@ -1,0 +1,45 @@
+name: WSP V3.5.6 candidate Hassfest and HACS preflight
+on:
+  push:
+    branches: [release-preparation/v3.5.6-rehearsal]
+    paths: ['.github/workflows/wsp-v356-validation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validation:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.5.6-rehearsal'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48026142646
+          name: WSP-V356-CANDIDATE-REHEARSAL-NOT-FOR-PROMOTION
+          path: ${{ runner.temp }}/candidate-evidence
+      - name: Materialize verified candidate integration
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib,shutil,zipfile
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'candidate-evidence'/'Weather-Station-Premium-3.5.6-INSTALL.zip'
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='2117eb2412e85be7f5cbed2322f78d4c8b895bb1f998de7294e4ad5cd07550c7'
+          shutil.rmtree('custom_components/weather_station_premium')
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None and len(z.namelist())==280
+              assert all(x.startswith('custom_components/weather_station_premium/') and '..' not in pathlib.PurePosixPath(x).parts for x in z.namelist())
+              z.extractall('.')
+          m=json.loads(pathlib.Path('custom_components/weather_station_premium/manifest.json').read_text())
+          assert m['version']=='3.5.6'
+          h=json.loads(pathlib.Path('hacs.json').read_text())
+          assert h['homeassistant']=='2026.9.0' and h['hide_default_branch'] is True
+          PY
+      - name: Hassfest on staged candidate integration
+        uses: home-assistant/actions/hassfest@master
+      - name: HACS repository preflight (published repository metadata may still describe old release)
+        if: always()
+        uses: hacs/action@main
+        with:
+          category: integration
