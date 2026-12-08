@@ -63,7 +63,7 @@ def source_checkout(path,source):
     check(full(source),"source must be full SHA")
     path.mkdir()
     git(path,"init","-q")
-    git(path,"-c","fetch.fsckObjects=true","fetch","--depth=1","--no-tags","https://github.com/"+SRC+".git",source)
+    git(path,"-c","fetch.fsckObjects=true","fetch","--no-tags","https://github.com/"+SRC+".git",source)
     git(path,"checkout","--detach","FETCH_HEAD")
     check(git(path,"rev-parse","HEAD").decode().strip()==source,"wrong source SHA")
 def manifest_order(meta):
@@ -163,7 +163,7 @@ def prepare(work):
     if req["mode"]=="prepare":
         (repo/"RELEASE-NOTES.md").write_text(req["release_notes"].strip()+"\n",encoding="utf-8")
     else:
-        (repo/"RELEASE-NOTES.md").write_text("# REHEARSAL ONLY – not a released version\n\n"+(repo/"docs/RELEASE-NOTES-FIRST-FINAL.md").read_text(encoding="utf-8"),encoding="utf-8")
+        (repo/"RELEASE-NOTES.md").write_text("# REHEARSAL ONLY – not a released version\n\n"+"V3.5.6 isolated candidate; release notes and operator approval pending.",encoding="utf-8")
     git(repo,"add","-A");git(repo,"-c","user.name=WSP release automation","-c","user.email=release@users.noreply.github.com","commit","-m","Prepare WSP "+req["version"]+" FINAL from "+req["source_sha"])
     candidate=git(repo,"rev-parse","HEAD").decode().strip()
     check(git(repo,"rev-parse","HEAD^").decode().strip()==base,"candidate parent")
@@ -190,35 +190,41 @@ def tests(work,tree,source,ver,minimum):
     if old in s:
         check(s.count(old)==1,"unexpected historical assertion count")
         p.write_text(s.replace(old,"attributes['backend_version']=="+repr(ver)))
-    # Historical fixtures predate the two surface roles. Keep the 23-role
-    # legacy baseline and all behavior assertions; validate actual catalog first.
+    # V3.5.6 uses the current source fixtures without historical role rewrites.
     catalog=read(tree/BASE/"catalog.json")
     specs=catalog["source_specs"]
-    check(len(specs)==33 and sum(not v.get("optional_group") for v in specs.values())==23 and {"surface_temperature","surface_moisture"}<=set(specs),"review changed role contract")
+    check(len(specs)==32 and "solar_radiation" not in specs and "uv_index" in specs,"V3.5.6 role contract")
+    # Same exact native fixture adjustments as the passing pinned DEV QA.
     s=p.read_text()
     for before,after,count in [
-        ("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==66",2),
-        ("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==33",1)
+        ("len(result['data_schema'].schema)==62","len(result['data_schema'].schema)==64",2),
+        ("len(entry.options['backup']['sources'])==31","len(entry.options['backup']['sources'])==32",1),
     ]:
-        check(s.count(before)==count,"review historical HA fixture "+before)
+        check(s.count(before)==count,"unexpected historical native fixture "+before)
         s=s.replace(before,after)
     p.write_text(s)
+    # Retain the additional historical configuration test; bind the count to
+    # the independently checked 32-role catalog, and preserve round-trip checks.
     old_model=fixture/"frontend/tests/test-configuration-model.mjs"
     s=old_model.read_text()
-    check(s.count("Object.keys(v.sources).length,23")==1,"review historical model fixture")
-    s=s.replace("Object.keys(v.sources).length,23","Object.keys(v.sources).length,33")
-    # The current import contract fills the explicitly defined sunrise-risk
-    # helper default, including imports of pre-V3.0.8 configuration.
-    s=s.replace("assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),v);","assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),{...v,helpers:{...v.helpers,hide_sunrise_ice_possible:false}});")
-    s=s.replace("assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),v);","assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),{...v,helpers:{...v.helpers,hide_sunrise_ice_possible:false}});")
+    before="Object.keys(v.sources).length,23"
+    check(s.count(before)==1,"unexpected historical model fixture")
+    s=s.replace(before,"Object.keys(v.sources).length,32")
+    for before,after in [
+        ("assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),v);","assert.deepEqual(parseConfigurationYAML(exportConfiguration(v)),{...v,helpers:{...v.helpers,hide_sunrise_ice_possible:false}});"),
+        ("assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),v);","assert.deepEqual(parseConfigurationYAML(JSON.stringify(v)),{...v,helpers:{...v.helpers,hide_sunrise_ice_possible:false}});"),
+    ]:
+        check(s.count(before)==1,"unexpected historical roundtrip fixture")
+        s=s.replace(before,after)
     old_model.write_text(s)
-    print("Fixture-only adaptation: 23 legacy roles preserved; 33 current roles / 66 form fields verified from catalog; all behavior assertions retained.")
+    print("Fixture-only adjustments: exact 32-role catalog, 64 form fields, 32 backup roles and explicit historical helper default.")
+
     # Execute independent actual ESM tests against the staged runtime modules.
     rt=fixture/"frontend"
     for p in (tree/RUNTIME).iterdir():
         q=rt/p.name
         if p.is_file(): shutil.copyfile(p,q)
-    for name in ("test-v310-sensor-status.mjs","test-history.mjs","test-effects-astronomy.mjs","test-configuration-model.mjs"):
+    for name in ("test-v310-sensor-status.mjs","test-history.mjs","test-effects-astronomy.mjs","test-configuration-model.mjs","test-v311-terminology.mjs","test-aie-journal.mjs","test-moon-selection.mjs"):
         p=rt/"tests"/name
         check(p.is_file(),"required regression absent "+name)
         subprocess.run(["node",str(p)],cwd=fixture,check=True)
@@ -227,7 +233,7 @@ def tests(work,tree,source,ver,minimum):
     subprocess.run([sys.executable,"-m","pytest","-q","tests/integration","--junitxml="+str(work/"ha-junit.xml")],cwd=fixture,check=True)
     subprocess.run([sys.executable,"-m","playwright","install","--with-deps","chromium","webkit"],check=True)
     subprocess.run([sys.executable,str(TOOLS/"browser-smoke.py"),str(fixture),ver,str(work/"browser-results.json")],check=True)
-    return {"node_regressions":4,"ha_harness":minimum,"ha_pytest":True,"chromium":True,"webkit":True}
+    return {"node_regressions":7,"ha_harness":minimum,"ha_pytest":True,"chromium":True,"webkit":True}
 def exercise(work):
     out=work/"evidence";r=read(out/"PREPARE.json");repo=work/"candidate"
     check(git(repo,"rev-parse","HEAD").decode().strip()==r["candidate_sha"],"candidate SHA changed")

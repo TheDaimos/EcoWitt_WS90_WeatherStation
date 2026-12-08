@@ -58,10 +58,17 @@ jobs:
         run: python -B .github/release-tools/candidate.py post "$RUNNER_TEMP/wsp-post"
       - name: Hassfest
         uses: home-assistant/actions/hassfest@master
-      - name: HACS integration validation
+      - name: Verify unchanged community license
+        run: |
+          echo 'b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2  LICENSE' | sha256sum --check
+          cmp LICENSE LICENSE.md
+          cmp LICENSE custom_components/weather_station_premium/LICENSE
+          cmp LICENSE custom_components/weather_station_premium/LICENSE.md
+      - name: HACS Custom Repository technical validation
         uses: hacs/action@main
         with:
           category: integration
+          ignore: license
       - uses: actions/upload-artifact@v4
         with:
           name: WSP-FINAL-post
