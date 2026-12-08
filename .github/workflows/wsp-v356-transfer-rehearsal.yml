@@ -1,0 +1,53 @@
+name: WSP V3.5.6 isolated transfer rehearsal
+on:
+  push:
+    branches: [release-preparation/v3.5.6-rehearsal]
+    paths: ['.github/workflows/wsp-v356-transfer-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  transfer:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.5.6-rehearsal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run existing transfer verifier with isolated ref adapter
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, pathlib, json
+          tmp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          src=pathlib.Path('.github/release-tools/verify-transfer.py').read_text()
+          old='"refs/heads/main","refs/heads/release-preparation/first-final"'
+          assert src.count(old)==1
+          src=src.replace(old,'"refs/heads/release-preparation/v3.5.6-rehearsal"')
+          (tmp/'verify-v356.py').write_text(src)
+          (tmp/'request-v356.json').write_text(json.dumps({'mode':'dry-run','source_repository':'TheDaimos/EcoWitt_WS90_WeatherStation_Pub','destination_repository':'TheDaimos/EcoWitt_WS90_WeatherStation','source_sha':'cfd8936543d141c9834eda0f365f0b9d6ab98ef0'}))
+          PY
+          python -B "$RUNNER_TEMP/verify-v356.py" "$RUNNER_TEMP/v356-transfer" "$RUNNER_TEMP/request-v356.json"
+          python - <<'PY'
+          import os,json,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'v356-transfer'/'TRANSFER-REPORT.json'
+          r=json.loads(p.read_text())
+          assert r['status']=='PASS' and r['source_version']=='3.5.6'
+          assert r['integration_files']==280 and r['runtime_manifest_records_verified']==242
+          assert r['final_release_created'] is False and r['final_metadata_applied'] is False
+          PY
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-V356-TRANSFER-REHEARSAL-NOT-FOR-PROMOTION
+          path: ${{ runner.temp }}/v356-transfer/
+          if-no-files-found: warn
+          retention-days: 30
