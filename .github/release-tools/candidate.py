@@ -144,7 +144,7 @@ def transform(tree,req,stage):
 def prepare(work):
     req=read(ROOT/".github/release-control/prepare.json")
     ref=os.environ.get("GITHUB_REF")
-    check(os.environ.get("GITHUB_REPOSITORY")==DST and (ref=="refs/heads/main" or (ref=="refs/heads/release-preparation/first-final" and req["mode"]=="rehearsal")),"wrong target or rehearsal-only branch")
+    check(os.environ.get("GITHUB_REPOSITORY")==DST and (ref=="refs/heads/main" or (ref in ("refs/heads/release-preparation/first-final","refs/heads/release-preparation/v3.6.17") and req["mode"]=="rehearsal")),"wrong target or rehearsal-only branch")
     check(req["mode"] in ("rehearsal","prepare") and version(req["version"]) and full(req["source_sha"]),"invalid prepare request")
     check(req["minimum_ha"]=="2026.9.0","minimum HA not validated by current harness")
     base=os.environ["GITHUB_SHA"];check(git(ROOT,"rev-parse","HEAD").decode().strip()==base,"wrong base")
@@ -167,7 +167,7 @@ def prepare(work):
     if req["mode"]=="prepare":
         (repo/"RELEASE-NOTES.md").write_text(req["release_notes"].strip()+"\n",encoding="utf-8")
     else:
-        (repo/"RELEASE-NOTES.md").write_text("# REHEARSAL ONLY – not a released version\n\n"+"V3.5.6 isolated candidate; release notes and operator approval pending.",encoding="utf-8")
+        (repo/"RELEASE-NOTES.md").write_text("# REHEARSAL ONLY – not a released version\n\n"+f"V{req['version']} isolated candidate; release notes and operator approval pending.",encoding="utf-8")
     git(repo,"add","-A");git(repo,"-c","user.name=WSP release automation","-c","user.email=release@users.noreply.github.com","commit","-m","Prepare WSP "+req["version"]+" FINAL from "+req["source_sha"])
     candidate=git(repo,"rev-parse","HEAD").decode().strip()
     check(git(repo,"rev-parse","HEAD^").decode().strip()==base,"candidate parent")
