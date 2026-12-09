@@ -31,7 +31,9 @@
     "Exact source inventory: 283 integration files, 245 runtime files, 58752676 bytes, zero tracked gzip files; inspect delivery-generated gzip separately",
     "Isolated read-only transfer guard/control/workflow committed 631c5c9ab31cb74d78abcef9a64ed9f74816066a",
     "Read-only transfer PASS: exact source, syntax, inventory, archive readback and canonical runtime parity; run 48404073786, log inspected",
-    "Isolated candidate rehearsal branch guard, non-authorizing control and read-only workflow committed dd66b6845de8d63b5d9f0eb1bb922a079cabf022"
+    "Isolated candidate rehearsal branch guard, non-authorizing control and read-only workflow committed dd66b6845de8d63b5d9f0eb1bb922a079cabf022",
+    "Isolated candidate build/archive step succeeded in run 48404532877; exercise still running",
+    "Current six browser/demo suites inspected; exact FINAL channel assertions require fixture-only changes, and instrument/wizard/effect tests serve frontend paths requiring runtime overlay"
   ],
   "pending": [
     "full DEV CI and Claude remaining checks",
@@ -49,7 +51,7 @@
     "New artwork redistribution and operator acceptance pending",
     "Actual prepare requires standard approvals; previous scoped exception not applicable"
   ],
-  "next_action": "Refresh DEV CI and candidate rehearsal run for dd66b6845de8d63b5d9f0eb1bb922a079cabf022; inspect logs/artifacts; extend exact candidate QA to current suites without weakening assertions; no main changes or release.",
+  "next_action": "Check DEV run 48396107209 and rehearsal 48404532877; inspect evidence. Implement separate full FINAL QA runner from pinned fixtures, overlay exact candidate runtime recursively, preserve fixture-only demo and test code; change exact DEV identity expectations to FINAL; build offline demo from candidate; test both engines. Do not edit running workflow or main.",
   "operator_evidence": {
     "device_acceptance": null,
     "redistribution_review": null,
@@ -77,8 +79,10 @@
   "rehearsal": {
     "head_sha": "dd66b6845de8d63b5d9f0eb1bb922a079cabf022",
     "workflow": ".github/workflows/wsp-v3617-candidate-rehearsal.yml",
-    "run_id": null,
-    "status": "push committed; run not yet visible",
-    "conclusion": null
+    "run_id": 48404532877,
+    "status": "in_progress",
+    "conclusion": null,
+    "build_step": "success",
+    "job_id": 148663027342
   }
 }
