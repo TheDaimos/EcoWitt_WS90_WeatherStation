@@ -1,6 +1,6 @@
 {
   "version": "3.6.17",
-  "phase": "1-await-full-dev-qa",
+  "phase": "2-isolated-transfer-and-full-dev-qa-pending",
   "updated": "2026-12-09",
   "release_authorized": false,
   "source": {
@@ -25,7 +25,11 @@
     "release controller and current DEV fixtures audited",
     "isolated preparation branch created",
     "runbook committed ba16571209b63e3703875d1987b1bd40143a769a",
-    "release notes draft created"
+    "release notes draft created",
+    "Six legal files verified identical by Git blob SHA across DEV, published FINAL base and installed DEV directory; rights attestation still pending",
+    "New emblem provenance read: artwork/astronomy/emblems/README.md and artwork/brand-lockup/README.md document owner-provided originals, FINAL rights review pending",
+    "Exact source inventory: 283 integration files, 245 runtime files, 58752676 bytes, zero tracked gzip files; inspect delivery-generated gzip separately",
+    "Isolated read-only transfer guard/control/workflow committed 631c5c9ab31cb74d78abcef9a64ed9f74816066a"
   ],
   "pending": [
     "full DEV CI and Claude remaining checks",
@@ -38,12 +42,14 @@
     "release and Pages demo"
   ],
   "blockers": [
-    "CI still in progress at last read",
-    "actual prepare gate contains version-specific 3.5.6 exception not transferable",
-    "current prepare workflow main-only; isolated branch rehearsal requires deliberate tooling",
-    "gzip/JS consistency and exact candidate regression matrix need audit"
+    "DEV CI in_progress at last read",
+    "Isolated transfer run not yet visible; no PASS claimed",
+    "Actual prepare gate contains version-specific 3.5.6 exception not transferable",
+    "Candidate rehearsal workflow main-only; isolated candidate rehearsal still to implement",
+    "Exact FINAL regression matrix and generated gzip delivery parity need audit",
+    "New artwork redistribution confirmation pending"
   ],
-  "next_action": "On 'Finalisierung fortsetzen' read runbook and this status, refresh exact source/CI/main refs and advance safe isolated prep; do not promote or publish.",
+  "next_action": "Refresh DEV CI 48396107209 and isolated transfer push run for 631c5c9ab31cb74d78abcef9a64ed9f74816066a. Verify actual transfer report if green. Advance isolated candidate tooling; no main changes or release.",
   "operator_evidence": {
     "device_acceptance": null,
     "redistribution_review": null,
@@ -52,5 +58,11 @@
     "golden_backup": null
   },
   "release_notes": "docs/RELEASE-NOTES-V3.6.17-DRAFT.md",
-  "runbook": "docs/V3.6.17-FINALISIERUNGSPLAN.md"
+  "runbook": "docs/V3.6.17-FINALISIERUNGSPLAN.md",
+  "transfer": {
+    "workflow": ".github/workflows/wsp-v3617-transfer-rehearsal.yml",
+    "head_sha": "631c5c9ab31cb74d78abcef9a64ed9f74816066a",
+    "run_id": null,
+    "status": "push committed; run not yet visible in API"
+  }
 }
