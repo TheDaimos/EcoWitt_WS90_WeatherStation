@@ -1,0 +1,55 @@
+name: WSP V3.6.17 extended exact-install QA
+on:
+  push:
+    branches: [release-preparation/v3.6.17]
+    paths: ['.github/release-control/extended-qa.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wsp-v3617-extended-qa
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.6.17'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch exact rehearsal evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          q=json.load(open('.github/release-control/extended-qa.json'))
+          assert q['run_id']==48404532877 and q['head_sha']=='dd66b6845de8d63b5d9f0eb1bb922a079cabf022'
+          j=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+str(q['run_id'])]))
+          assert j['head_sha']==q['head_sha'] and j['status']=='completed' and j['conclusion']=='success'
+          subprocess.run(['gh','run','download',str(q['run_id']),'--repo',os.environ['GITHUB_REPOSITORY'],'--name','WSP-V3.6.17-isolated-candidate-evidence','--dir',os.environ['RUNNER_TEMP']+'/rehearsal-evidence'],check=True)
+          PY
+      - name: Install browser requirements from pinned source
+        run: |
+          git init "$RUNNER_TEMP/qa-requirements"
+          git -C "$RUNNER_TEMP/qa-requirements" fetch --no-tags --depth=1 https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub.git 8ddbdf4b314ad1b854b2c412d3b0af4af72d0aca
+          test "$(git -C "$RUNNER_TEMP/qa-requirements" rev-parse FETCH_HEAD)" = 8ddbdf4b314ad1b854b2c412d3b0af4af72d0aca
+          git -C "$RUNNER_TEMP/qa-requirements" show FETCH_HEAD:frontend/tests/requirements.txt > "$RUNNER_TEMP/browser-requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/browser-requirements.txt"
+          python -m playwright install --with-deps chromium webkit
+      - name: Run exact FINAL archive tests
+        run: python -B .github/release-tools/extended-final-qa.py "$RUNNER_TEMP/extended-work" "$RUNNER_TEMP/rehearsal-evidence" "$RUNNER_TEMP/extended-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-V3.6.17-extended-FINAL-QA
+          path: ${{ runner.temp }}/extended-results/
+          if-no-files-found: warn
+          retention-days: 30
