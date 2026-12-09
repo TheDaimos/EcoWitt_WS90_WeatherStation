@@ -1,6 +1,6 @@
 {
   "version": "3.6.17",
-  "phase": "2-isolated-transfer-and-full-dev-qa-pending",
+  "phase": "3-isolated-candidate-rehearsal-and-dev-qa",
   "updated": "2026-12-09",
   "release_authorized": false,
   "source": {
@@ -29,7 +29,9 @@
     "Six legal files verified identical by Git blob SHA across DEV, published FINAL base and installed DEV directory; rights attestation still pending",
     "New emblem provenance read: artwork/astronomy/emblems/README.md and artwork/brand-lockup/README.md document owner-provided originals, FINAL rights review pending",
     "Exact source inventory: 283 integration files, 245 runtime files, 58752676 bytes, zero tracked gzip files; inspect delivery-generated gzip separately",
-    "Isolated read-only transfer guard/control/workflow committed 631c5c9ab31cb74d78abcef9a64ed9f74816066a"
+    "Isolated read-only transfer guard/control/workflow committed 631c5c9ab31cb74d78abcef9a64ed9f74816066a",
+    "Read-only transfer PASS: exact source, syntax, inventory, archive readback and canonical runtime parity; run 48404073786, log inspected",
+    "Isolated candidate rehearsal branch guard, non-authorizing control and read-only workflow committed dd66b6845de8d63b5d9f0eb1bb922a079cabf022"
   ],
   "pending": [
     "full DEV CI and Claude remaining checks",
@@ -42,14 +44,12 @@
     "release and Pages demo"
   ],
   "blockers": [
-    "DEV CI in_progress at last read",
-    "Isolated transfer run not yet visible; no PASS claimed",
-    "Actual prepare gate contains version-specific 3.5.6 exception not transferable",
-    "Candidate rehearsal workflow main-only; isolated candidate rehearsal still to implement",
-    "Exact FINAL regression matrix and generated gzip delivery parity need audit",
-    "New artwork redistribution confirmation pending"
+    "DEV full QA not yet verified",
+    "Isolated candidate rehearsal not yet verified; initial harness is baseline smoke, additional current DEV suites still required",
+    "New artwork redistribution and operator acceptance pending",
+    "Actual prepare requires standard approvals; previous scoped exception not applicable"
   ],
-  "next_action": "Refresh DEV CI 48396107209 and isolated transfer push run for 631c5c9ab31cb74d78abcef9a64ed9f74816066a. Verify actual transfer report if green. Advance isolated candidate tooling; no main changes or release.",
+  "next_action": "Refresh DEV CI and candidate rehearsal run for dd66b6845de8d63b5d9f0eb1bb922a079cabf022; inspect logs/artifacts; extend exact candidate QA to current suites without weakening assertions; no main changes or release.",
   "operator_evidence": {
     "device_acceptance": null,
     "redistribution_review": null,
@@ -62,7 +62,23 @@
   "transfer": {
     "workflow": ".github/workflows/wsp-v3617-transfer-rehearsal.yml",
     "head_sha": "631c5c9ab31cb74d78abcef9a64ed9f74816066a",
+    "run_id": 48404073786,
+    "status": "completed",
+    "conclusion": "success",
+    "report_verified_from_job_log": true,
+    "job_id": 148661413766,
+    "artifact_id": 16334726599,
+    "artifact_sha256": "c55ddc44a94a396893d2af339c7e625a741f114d257314f89ad026cc1a749b99",
+    "staged_zip_sha256": "97a061237d3823c1cb975bd72e9618ae859dcba750f1b25b26acd4ae94610651",
+    "integration_files": 283,
+    "runtime_files": 245,
+    "staged_files": 291
+  },
+  "rehearsal": {
+    "head_sha": "dd66b6845de8d63b5d9f0eb1bb922a079cabf022",
+    "workflow": ".github/workflows/wsp-v3617-candidate-rehearsal.yml",
     "run_id": null,
-    "status": "push committed; run not yet visible in API"
+    "status": "push committed; run not yet visible",
+    "conclusion": null
   }
 }
