@@ -1,0 +1,44 @@
+name: WSP V3.6.17 isolated FINAL candidate rehearsal
+on:
+  push:
+    branches: [release-preparation/v3.6.17]
+    paths: ['.github/workflows/wsp-v3617-candidate-rehearsal.yml', '.github/release-control/prepare.json', '.github/release-tools/candidate.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wsp-v3617-isolated-candidate
+  cancel-in-progress: false
+jobs:
+  rehearsal:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.6.17'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require rehearsal only
+        run: python -c "import json; q=json.load(open('.github/release-control/prepare.json')); assert q['mode']=='rehearsal' and q['version']=='3.6.17' and q['operator_publication_authorization'] is False"
+      - name: Build exact isolated candidate and archives
+        run: python -B .github/release-tools/candidate.py prepare "$RUNNER_TEMP/wsp-candidate"
+      - name: Exercise candidate and local promotion only
+        run: python -B .github/release-tools/candidate.py exercise "$RUNNER_TEMP/wsp-candidate"
+      - name: Verify clean checkout
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-V3.6.17-isolated-candidate-evidence
+          path: ${{ runner.temp }}/wsp-candidate/evidence/
+          if-no-files-found: warn
+          retention-days: 30
