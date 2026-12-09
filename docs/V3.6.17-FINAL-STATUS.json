@@ -1,6 +1,6 @@
 {
   "version": "3.6.17",
-  "phase": "3-isolated-candidate-rehearsal-and-dev-qa",
+  "phase": "blocked-dev-full-qa-failure",
   "updated": "2026-12-09",
   "release_authorized": false,
   "source": {
@@ -11,7 +11,14 @@
     "ci_run": 48396107209,
     "ci_status": "completed",
     "ci_conclusion": "failure",
-    "full_mode_verified": false
+    "full_mode_verified": true,
+    "failure": {
+      "job_id": 148632829010,
+      "artifact_id": 16335262138,
+      "test": "tools/test-v361-instruments.py:212 / open_detail:206",
+      "error": "Page.wait_for_function: Timeout 6000ms exceeded; temperature detail chart size control not found after retries",
+      "handoff": "docs/V3.6.17-DEV-CI-BLOCKER-CLAUDE.md"
+    }
   },
   "destination": {
     "repository": "TheDaimos/EcoWitt_WS90_WeatherStation",
@@ -47,12 +54,13 @@
     "release and Pages demo"
   ],
   "blockers": [
-    "DEV full QA not yet verified",
-    "Isolated candidate rehearsal not yet verified; initial harness is baseline smoke, additional current DEV suites still required",
+    "Full DEV QA failed in WebKit instrument test; publication blocked until resolved and full exact-source QA succeeds",
+    "Isolated candidate rehearsal still running; not a substitute for full QA",
+    "Extended exact-install QA runner prepared, not executed; source/run binding needs update if corrected candidate changes",
     "New artwork redistribution and operator acceptance pending",
-    "Actual prepare requires standard approvals; previous scoped exception not applicable"
+    "Actual prepare requires standard approvals"
   ],
-  "next_action": "Refresh DEV run 48396107209 and rehearsal 48404532877. On successful rehearsal, inspect logs and evidence, then create extended-qa.json with run_id 48404532877 and head_sha dd66b6845de8d63b5d9f0eb1bb922a079cabf022 to trigger extended QA. If failure diagnose before proceeding; no main changes or release.",
+  "next_action": "Check DEV HEAD and Claude fix/complete full CI. Inspect isolated rehearsal for evidence only. Keep failed source and results; do not trigger extended QA for rejected source as release gate. If new SHA/version, explicitly re-anchor transfer/rehearsal/extended QA and update plan; no main changes or release.",
   "operator_evidence": {
     "device_acceptance": null,
     "redistribution_review": null,
