@@ -1,0 +1,56 @@
+{
+  "version": "3.6.17",
+  "phase": "1-await-full-dev-qa",
+  "updated": "2026-12-09",
+  "release_authorized": false,
+  "source": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+    "branch": "develop/v3.6",
+    "sha": "8ddbdf4b314ad1b854b2c412d3b0af4af72d0aca",
+    "manifest_version": "3.6.17",
+    "ci_run": 48396107209,
+    "ci_status": "in_progress",
+    "ci_conclusion": null,
+    "full_mode_verified": false
+  },
+  "destination": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation",
+    "main_at_start": "0e82bc9c7c1902b11297355179304fc7b13cdf84",
+    "current_final": "3.5.6",
+    "preparation_branch": "release-preparation/v3.6.17"
+  },
+  "completed": [
+    "source and destination anchors read",
+    "source manifest/catalog verified: 32 entities, 32 roles",
+    "release controller and current DEV fixtures audited",
+    "isolated preparation branch created",
+    "runbook committed ba16571209b63e3703875d1987b1bd40143a769a",
+    "release notes draft created"
+  ],
+  "pending": [
+    "full DEV CI and Claude remaining checks",
+    "verify license and new redistribution rights",
+    "isolated transfer/rehearsal tooling and QA",
+    "operator acceptance and release notes approval",
+    "actual prepare and independent PRE_MERGE backup",
+    "promotion/post/golden",
+    "independent Golden backup and publication authorization",
+    "release and Pages demo"
+  ],
+  "blockers": [
+    "CI still in progress at last read",
+    "actual prepare gate contains version-specific 3.5.6 exception not transferable",
+    "current prepare workflow main-only; isolated branch rehearsal requires deliberate tooling",
+    "gzip/JS consistency and exact candidate regression matrix need audit"
+  ],
+  "next_action": "On 'Finalisierung fortsetzen' read runbook and this status, refresh exact source/CI/main refs and advance safe isolated prep; do not promote or publish.",
+  "operator_evidence": {
+    "device_acceptance": null,
+    "redistribution_review": null,
+    "release_notes_approved": null,
+    "premerge_backup": null,
+    "golden_backup": null
+  },
+  "release_notes": "docs/RELEASE-NOTES-V3.6.17-DRAFT.md",
+  "runbook": "docs/V3.6.17-FINALISIERUNGSPLAN.md"
+}
