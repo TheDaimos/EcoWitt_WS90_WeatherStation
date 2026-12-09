@@ -9,8 +9,8 @@
     "sha": "8ddbdf4b314ad1b854b2c412d3b0af4af72d0aca",
     "manifest_version": "3.6.17",
     "ci_run": 48396107209,
-    "ci_status": "in_progress",
-    "ci_conclusion": null,
+    "ci_status": "completed",
+    "ci_conclusion": "failure",
     "full_mode_verified": false
   },
   "destination": {
@@ -33,7 +33,8 @@
     "Read-only transfer PASS: exact source, syntax, inventory, archive readback and canonical runtime parity; run 48404073786, log inspected",
     "Isolated candidate rehearsal branch guard, non-authorizing control and read-only workflow committed dd66b6845de8d63b5d9f0eb1bb922a079cabf022",
     "Isolated candidate build/archive step succeeded in run 48404532877; exercise still running",
-    "Current six browser/demo suites inspected; exact FINAL channel assertions require fixture-only changes, and instrument/wizard/effect tests serve frontend paths requiring runtime overlay"
+    "Current six browser/demo suites inspected; exact FINAL channel assertions require fixture-only changes, and instrument/wizard/effect tests serve frontend paths requiring runtime overlay",
+    "Extended exact-install QA runner committed 3937e68d579c8600211f80d692ad9b5ae8907e04; isolated read-only workflow committed c6631fe01a858cd0bd83213ed59fd26d6076b859. Covers 13 groups including both engines and offline demo; not yet executed."
   ],
   "pending": [
     "full DEV CI and Claude remaining checks",
@@ -51,7 +52,7 @@
     "New artwork redistribution and operator acceptance pending",
     "Actual prepare requires standard approvals; previous scoped exception not applicable"
   ],
-  "next_action": "Check DEV run 48396107209 and rehearsal 48404532877; inspect evidence. Implement separate full FINAL QA runner from pinned fixtures, overlay exact candidate runtime recursively, preserve fixture-only demo and test code; change exact DEV identity expectations to FINAL; build offline demo from candidate; test both engines. Do not edit running workflow or main.",
+  "next_action": "Refresh DEV run 48396107209 and rehearsal 48404532877. On successful rehearsal, inspect logs and evidence, then create extended-qa.json with run_id 48404532877 and head_sha dd66b6845de8d63b5d9f0eb1bb922a079cabf022 to trigger extended QA. If failure diagnose before proceeding; no main changes or release.",
   "operator_evidence": {
     "device_acceptance": null,
     "redistribution_review": null,
@@ -84,5 +85,13 @@
     "conclusion": null,
     "build_step": "success",
     "job_id": 148663027342
+  },
+  "extended_qa": {
+    "runner_commit": "3937e68d579c8600211f80d692ad9b5ae8907e04",
+    "workflow_commit": "c6631fe01a858cd0bd83213ed59fd26d6076b859",
+    "workflow": ".github/workflows/wsp-v3617-extended-qa.yml",
+    "control": ".github/release-control/extended-qa.json",
+    "status": "prepared; not triggered",
+    "prerequisite": "successful exact rehearsal 48404532877"
   }
 }
