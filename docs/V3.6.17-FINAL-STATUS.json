@@ -1,6 +1,6 @@
 {
   "version": "3.6.17",
-  "phase": "blocked-dev-full-qa-failure",
+  "phase": "await-claude-development-completion",
   "updated": "2026-12-09",
   "release_authorized": false,
   "source": {
@@ -54,13 +54,12 @@
     "release and Pages demo"
   ],
   "blockers": [
-    "Full DEV QA failed in WebKit instrument test; publication blocked until resolved and full exact-source QA succeeds",
-    "Isolated candidate rehearsal still running; not a substitute for full QA",
-    "Extended exact-install QA runner prepared, not executed; source/run binding needs update if corrected candidate changes",
-    "New artwork redistribution and operator acceptance pending",
-    "Actual prepare requires standard approvals"
+    "3.6.17 full DEV QA failed; successor 3.6.18 reported fixed, full CI not yet verified",
+    "Claude continues development; successor not frozen",
+    "Final candidate re-anchoring and exact-install extended QA pending",
+    "Operator acceptance and redistribution review pending"
   ],
-  "next_action": "Check DEV HEAD and Claude fix/complete full CI. Inspect isolated rehearsal for evidence only. Keep failed source and results; do not trigger extended QA for rejected source as release gate. If new SHA/version, explicitly re-anchor transfer/rehearsal/extended QA and update plan; no main changes or release.",
+  "next_action": "Refresh DEV HEAD and run 48411239999, await Claude completion and stable candidate designation. Preserve failed 3.6.17 evidence and existing preparation tooling; re-anchor version, SHA and all source-specific tests only once development candidate is stable. No main modifications or publication.",
   "operator_evidence": {
     "device_acceptance": null,
     "redistribution_review": null,
@@ -101,5 +100,25 @@
     "control": ".github/release-control/extended-qa.json",
     "status": "prepared; not triggered",
     "prerequisite": "successful exact rehearsal 48404532877"
+  },
+  "successor_observation": {
+    "version": "3.6.18",
+    "sha": "9477979650386b13de59876248cd73f648788a1a",
+    "dev_head_at_observation": "9477979650386b13de59876248cd73f648788a1a",
+    "ci_run": 48411239999,
+    "ci_status": "in_progress",
+    "ci_conclusion": null,
+    "owner_report": "Claude continues development; do not freeze successor yet",
+    "claude_report": {
+      "root_cause": "Chart markup replacement removed embedded chevron on history data arrival or period change; WebKit could receive data after last sensor update",
+      "fix": "Chevron sibling of chart, visually overlaid; 3.6.17 carousel fix retained",
+      "regression": "detail-chevron-survives-chart-repaint; two period changes; diagnostic on detail-open failure",
+      "local_chromium_reported": {
+        "browser": 184,
+        "layout": 271,
+        "instruments": 158
+      },
+      "independently_verified": false
+    }
   }
 }
