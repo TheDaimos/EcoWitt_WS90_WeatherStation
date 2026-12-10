@@ -92,7 +92,7 @@ def run(work, evidence, out):
     try:
         execute("about-node",["node","frontend/tests/test-v350-about.mjs"])
         for browser in ("chromium","webkit"):
-            for name,script in (("terminology","tools/test-v350-browser.py"),("layout","tools/test-v351-layout.py"),("instruments","tools/test-v361-instruments.py"),("wizard","tools/test-v3612-wizard.py"),("effects","frontend/tests/test-v350-effects.py")):
+            for name,script in (("effects","frontend/tests/test-v350-effects.py"),("terminology","tools/test-v350-browser.py"),("layout","tools/test-v351-layout.py"),("instruments","tools/test-v361-instruments.py"),("wizard","tools/test-v3612-wizard.py")):
                 args=[sys.executable,script,"--browser",browser]
                 if name=="effects":args+=["--out",str(out/browser/"effects")]
                 execute(browser+"-"+name,args)
