@@ -216,18 +216,33 @@
         "reported": "Ja das Karussell funktioniert und wurde bereits komplett geprüft",
         "scope": "Operator confirms complete carousel check in response to two-state carousel rotation/rest flicker test; no separate detailed metrics asserted.",
         "date": "2026-12-10"
+      },
+      "solar_event_labels": {
+        "status": "passed",
+        "version": "3.6.20 DEV",
+        "device": "iPad (conversation context)",
+        "reported": "Ja das würde umgesetzt, bestätigt",
+        "scope": "Operator confirms solar event label change after civil dusk to Nacht · seit HH:MM; no independent screenshot or timed replay supplied.",
+        "date": "2026-12-10"
       }
     },
     "redistribution_review": null,
     "release_notes_approved": null,
     "premerge_backup": null,
-    "golden_backup": null
+    "golden_backup": null,
+    "targeted_device_checklist": {
+      "status": "passed",
+      "confirmed_items": 9,
+      "total_items": 9,
+      "date": "2026-12-10",
+      "scope": "Targeted conversational checklist only; not a waiver of automated FINAL QA or broader publication authorization."
+    }
   },
   "blockers": [
-    "Three extended FINAL WebKit test failures require investigation; real iPad horizontal lunar repositioning reported successful, not a substitute for CI",
-    "Remaining device acceptance, redistribution and release approvals pending"
+    "Three extended FINAL WebKit test failures require investigation; targeted real device checklist 9/9 passed, including Master humidity interaction (not equivalent to synthetic Clean DOM click)",
+    "Redistribution and release approvals pending; any additional release-gate device scope to be explicitly distinguished from completed targeted checklist"
   ],
-  "next_action": "Investigate three WebKit failures against exact pinned candidate. Reproduce isolated tests without weakening assertions; record real iPad lunar drag pass separately. Continue all unblocked tasks; no publication until gates.",
+  "next_action": "Investigate and reproduce three extended FINAL WebKit failures without weakening assertions; targeted device checklist completed. No publication until release gates.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md"
 }
