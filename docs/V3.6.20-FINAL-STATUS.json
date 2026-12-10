@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "isolated-candidate-rehearsal",
+  "phase": "candidate-and-dependent-extended-qa",
   "updated": "2026-12-10",
   "release_authorized": false,
   "source": {
@@ -32,7 +32,9 @@
     "new release notes and runbook created",
     "new extended QA runner/workflow bound to exact candidate",
     "legal blob parity rechecked",
-    "isolated transfer passed"
+    "isolated transfer passed",
+    "isolated candidate build/archive step succeeded",
+    "extended QA triggered with bounded dependency wait for successful exact rehearsal; no manual restart required"
   ],
   "legal": [
     {
@@ -145,14 +147,19 @@
         "status": "pending",
         "conclusion": null
       }
-    ]
+    ],
+    "conclusion": null,
+    "build_step": "success"
   },
   "extended_qa": {
     "runner_commit": "41e26915f3f4debde60f5f3ff42c5761a28d94fe",
-    "workflow_commit": "e84a165de1f11d53e5a601c22704afeb1b779fb4",
+    "workflow_commit": "50d8701bf801bb4ff420f9e337d2b5672cdbf8af",
     "workflow": ".github/workflows/wsp-v3620-extended-qa.yml",
     "control": ".github/release-control/extended-qa.json",
-    "status": "prepared not triggered"
+    "status": "in_progress",
+    "trigger_commit": "824a28b622326ff7fb3900bd87b4124a3724bb96",
+    "run_id": 48491410342,
+    "conclusion": null
   },
   "operator_evidence": {
     "device_acceptance": null,
@@ -162,12 +169,11 @@
     "golden_backup": null
   },
   "blockers": [
-    "candidate rehearsal not yet verified",
-    "extended exact-install QA pending",
+    "baseline rehearsal and dependent extended exact-install QA not yet completed",
     "real device acceptance and redistribution review pending",
     "actual prepare/promotion/publication approvals pending"
   ],
-  "next_action": "Read this status and V3.6.20 plan. Refresh DEV HEAD, FINAL main, rehearsal 48490771640; if green inspect logs/artifact and create extended-qa.json with run_id 48490771640 and head_sha ea81cc034a90f42ef8105236eded5110752fd1bd. No publication or main change before gates.",
+  "next_action": "Refresh rehearsal 48490771640 and extended QA push run for 824a28b622326ff7fb3900bd87b4124a3724bb96. Verify actual logs/artifacts and exact install hash; then assemble approval/backup package. Continue all unblocked tasks without interim confirmations. No main modifications before required approvals.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md"
 }
