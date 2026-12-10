@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "golden-readback",
+  "phase": "publication",
   "updated": "2026-12-10",
   "release_authorized": true,
   "source": {
@@ -328,9 +328,9 @@
     "publication_mandate": "Okay, mach alles ohne weitere Rückfragen fertig, die Sicherungen kannst du in deinem finalen Statusbericht gesammelt zur Verfügung stellen."
   },
   "blockers": [
-    "Golden readback must complete before publication"
+    "Public release workflow must finish, then Pages deployment"
   ],
-  "next_action": "Verify Golden readback then publish via exact control branch; update Pages only after public release confirmed.",
+  "next_action": "Verify release assets and tag, update live demo preserving older versions.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md",
   "actual_prepare": {
@@ -403,6 +403,22 @@
         "status": "in_progress"
       }
     ],
-    "scope": "separate runner copy; external backup not claimed"
+    "scope": "separate runner copy; external backup not claimed",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 48562969371,
+    "artifact_id": 16414045743,
+    "artifact_digest": "sha256:3cf3dcea14f4e6d6417914707c45be06d5b110f76d24c353f449ed569949e6b3",
+    "external_backup_verified": false
+  },
+  "publication": {
+    "control_sha": "a19194a226ccc532422074d1ecdd79e61c3dc260",
+    "runs": [
+      {
+        "id": 48564957290,
+        "status": "in_progress"
+      }
+    ],
+    "status": "triggered"
   }
 }
