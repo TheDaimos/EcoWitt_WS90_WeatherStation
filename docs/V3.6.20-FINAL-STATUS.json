@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "archive-readback",
+  "phase": "actual-promotion",
   "updated": "2026-12-10",
   "release_authorized": true,
   "source": {
@@ -310,7 +310,12 @@
       "status": "delegated_finalization",
       "commit": "034dd0c92b8b0ce09096e368221c96b4e8f3cc25"
     },
-    "premerge_backup": null,
+    "premerge_backup": {
+      "status": "verified_separate_runner_copy",
+      "reference": "48556181503 / 16409239002",
+      "external_backup_verified": false,
+      "decision": "Operator requested full completion and continued after explicit disclosure that external backup is not evidenced. Use separately verified GitHub copy; no claim of external backup."
+    },
     "golden_backup": null,
     "targeted_device_checklist": {
       "status": "passed",
@@ -323,9 +328,9 @@
     "publication_mandate": "Okay, mach alles ohne weitere Rückfragen fertig, die Sicherungen kannst du in deinem finalen Statusbericht gesammelt zur Verfügung stellen."
   },
   "blockers": [
-    "Separate archive readback pending; no external or operator-local backup verified. Do not equate independent runner with external storage."
+    "Promotion/post/Golden workflow must complete; independently verify Golden archives and exact install hash before publish"
   ],
-  "next_action": "Check archive readback and decide only on actual evidence and operator archive policy; no fabricated independent external attestation.",
+  "next_action": "Verify exact promotion run and main ref; verify Golden backup with separate readback, then publish and update Pages. No external backup claim.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md",
   "actual_prepare": {
@@ -357,6 +362,25 @@
         "status": "in_progress"
       }
     ],
-    "scope": "separate runner and artifact copy, not external backup; connector direct download failed twice (1.66 GB source artifact)"
+    "scope": "separate runner and artifact copy, not external backup; connector direct download failed twice (1.66 GB source artifact)",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 48556181503,
+    "artifact_id": 16409239002,
+    "artifact_digest": "sha256:7f385385f9e4b95decd85fca3d512ef906efc143146d0ba725ea548f0b2cdc88",
+    "expires_at": "2027-03-10T13:25:53Z",
+    "external_backup_verified": false
+  },
+  "promotion": {
+    "control_branch": "ops/wsp-final-promote/v3.6.20-f2d828549c4a",
+    "control_sha": "aa1ff8cf38024d232040e89ce91b7b0eb8f3ca98",
+    "runs": [
+      {
+        "id": 48558790447,
+        "status": "in_progress",
+        "name": "WSP FINAL controlled promotion"
+      }
+    ],
+    "status": "triggered"
   }
 }
