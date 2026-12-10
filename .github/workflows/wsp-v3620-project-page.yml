@@ -1,0 +1,90 @@
+name: WSP V3.6.20 project page verification and deployment
+on:
+  push:
+    branches: [ops/wsp-v3620-project-page]
+    paths: ['.github/workflows/wsp-v3620-project-page.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Fetch exact tested FINAL demo and check public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/release.json"
+          python -c "import json,sys; j=json.load(open(sys.argv[1])); assert j['tag_name']=='v3.6.20' and j['target_commitish']=='f2d828549c4a55197e2ff86159dec0ac1a1a15fd' and not j['draft'] and len(j['assets'])==9" "$RUNNER_TEMP/release.json"
+          gh run download 48537200011 --repo "$GITHUB_REPOSITORY" --name WSP-V3.6.20-extended-FINAL-QA --dir "$RUNNER_TEMP/demo-evidence"
+          mkdir -p docs/demos/v3.6.20
+          cp "$RUNNER_TEMP/demo-evidence/Weather-Station-Premium-3.6.20-FINAL-Demo.html" docs/demos/v3.6.20/demo.html
+          echo '510ee3428dc404af03d1c7c78d10136ba81650d0b6da4a826eab873d2d65bb4c  docs/demos/v3.6.20/demo.html' | sha256sum -c
+      - name: Test page on mobile and desktop in Chromium and WebKit
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium webkit
+          python -m http.server 8765 --directory docs > "$RUNNER_TEMP/http.log" 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import time
+          with sync_playwright() as p:
+              for engine in (p.chromium,p.webkit):
+                  browser=engine.launch()
+                  for width in (390,768,1440):
+                      page=browser.new_page(viewport={'width':width,'height':900})
+                      errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
+                      page.goto('http://127.0.0.1:8765/?lang=de')
+                      assert page.locator('#demo-version option').count()==3
+                      assert page.locator('#demo-version').input_value()=='3.6.20'
+                      assert page.locator('#demo-mount iframe').count()==0
+                      for version in ('3.6.20','3.5.6','3.0.17'):
+                          page.select_option('#demo-version',version)
+                          page.locator('#release-notes-open').click()
+                          assert page.locator('#release-notes').evaluate('(e)=>e.open')
+                          assert page.locator('#release-title').inner_text()=='V'+version+' FINAL'
+                          assert page.locator('.release-group').count()>=4
+                          assert page.locator('#release-source').get_attribute('href').endswith('/v'+version)
+                          assert page.locator('#release-notes').evaluate('(e)=>e.scrollWidth<=e.clientWidth+2')
+                          page.keyboard.press('Escape')
+                          assert not page.locator('#release-notes').evaluate('(e)=>e.open')
+                          assert page.locator('#demo-direct').get_attribute('href').endswith('v'+version+'/demo.html')
+                          assert page.request.get('http://127.0.0.1:8765/demos/v'+version+'/demo.html').ok
+                      page.locator('[data-set-lang=en]').click()
+                      page.locator('#release-notes-open').click()
+                      assert 'first official milestone' in page.locator('#release-headline').inner_text().lower()
+                      page.locator('#release-close').click()
+                      page.select_option('#demo-version','3.6.20')
+                      page.locator('#demo-toggle').click()
+                      assert page.locator('#demo-mount iframe').count()==1
+                      page.locator('#demo-toggle').click()
+                      assert page.locator('#demo-mount iframe').count()==0
+                      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                      assert not errors,errors
+                      print('PASS',engine.name,width)
+                      page.close()
+                  browser.close()
+          PY
+      - name: Commit only approved site files and publish without force
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/demos/v3.6.20/demo.html
+          git commit -m "site: archive exact tested V3.6.20 FINAL live demo"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = f2d828549c4a55197e2ff86159dec0ac1a1a15fd
+          git checkout -b publish-site origin/main
+          git checkout "$GITHUB_SHA" -- docs/index.html docs/style.css docs/script.js docs/DEMO-ARCHIVE.md
+          cp "$RUNNER_TEMP/demo-evidence/Weather-Station-Premium-3.6.20-FINAL-Demo.html" docs/demos/v3.6.20/demo.html
+          git add docs/demos/v3.6.20/demo.html
+          git diff --cached --name-only
+          git commit -m "site: V3.6.20 FINAL demo and categorized bilingual release notes"
+          git push origin HEAD:main
