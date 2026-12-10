@@ -192,6 +192,14 @@
         "reported": "der Chevron ist dauerhaft sicht und nutzbar",
         "scope": "Persistent visibility and usability of detail chart enlargement control; four-stat layout and reload persistence not individually confirmed.",
         "date": "2026-12-10"
+      },
+      "detail_statistics": {
+        "status": "passed",
+        "version": "3.6.20 DEV",
+        "device": "iPad (conversation context)",
+        "reported": "Ja das tun sie",
+        "scope": "Four temperature detail statistics displayed side by side in one row on tested device; asynchronous arrival scenario not separately reproduced.",
+        "date": "2026-12-10"
       }
     },
     "redistribution_review": null,
