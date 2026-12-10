@@ -64,6 +64,31 @@ def run(work, evidence, out):
         report["groups"].append({"name":name,"exit_code":result.returncode,"passed":result.returncode==0})
         write(out/"EXTENDED-QA.json",report)
         print("PASS" if result.returncode==0 else "FAIL",name,flush=True)
+    if os.environ.get("WSP_AB_DIAGNOSTIC")=="1":
+        # Separate, unchanged DEV control checkout and exact FINAL archive.
+        dev=work/"dev-control"
+        source_checkout(dev,q["source_sha"])
+        results=[]
+        for name,root in (("DEV",dev),("FINAL",fixture)):
+            script=root/"tools/test-v350-browser.py"
+            raw=script.read_text()
+            needle="    labels=c.locator('.solar-events .event-item>span').all_text_contents()"
+            check(raw.count(needle)==1,"diagnostic anchor")
+            # Evidence only: original assertion, timeouts and all runtime bytes remain unchanged.
+            extra=needle+"\n    print('SOLAR TRACE',"+repr(name)+",p.evaluate(\"()=>({now:new Date().toISOString(),alt:demoCard._atmoCelestial?.sun?.alt,minute:demoCard._skyMinute,phase:demoCard.shadowRoot.querySelector('[data-solar-phase]')?.textContent,items:[...demoCard.shadowRoot.querySelectorAll('.solar-events .event-item')].map(e=>({text:e.textContent,active:e.classList.contains('is-active'),html:e.outerHTML}))})\"),labels,flush=True)"
+            # repr is Python built-in; generated script retains original assertion.
+            script.write_text(raw.replace(needle,extra))
+            for i in range(3):
+                args=[sys.executable,str(script),"--browser","webkit"]
+                log=out/(name+"-terminology-"+str(i+1)+".log")
+                with log.open("w") as f:
+                    rc=subprocess.run(args,cwd=root,stdout=f,stderr=subprocess.STDOUT).returncode
+                print(name,i+1,rc,log.read_text(),flush=True)
+                results.append({"channel":name,"attempt":i+1,"exit_code":rc})
+        report["diagnostic_results"]=results
+        report["status"]="DIAGNOSTIC_ONLY"
+        write(out/"EXTENDED-QA.json",report)
+        return
     try:
         execute("about-node",["node","frontend/tests/test-v350-about.mjs"])
         for browser in ("chromium","webkit"):
