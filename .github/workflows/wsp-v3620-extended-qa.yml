@@ -13,7 +13,7 @@ jobs:
   verify:
     if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.6.20'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,16 +24,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Fetch exact rehearsal evidence
+      - name: Await successful exact rehearsal and fetch evidence
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
-          import json, os, subprocess
+          import json, os, subprocess, time
           q=json.load(open('.github/release-control/extended-qa.json'))
           assert q['run_id']==48490771640 and q['head_sha']=='ea81cc034a90f42ef8105236eded5110752fd1bd'
-          j=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+str(q['run_id'])]))
-          assert j['head_sha']==q['head_sha'] and j['status']=='completed' and j['conclusion']=='success'
+          deadline=time.monotonic()+3600
+          while True:
+              j=json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+str(q['run_id'])]))
+              assert j['head_sha']==q['head_sha'] and j['head_branch']=='release-preparation/v3.6.20'
+              if j['status']=='completed':
+                  assert j['conclusion']=='success', j['conclusion']
+                  break
+              assert time.monotonic()<deadline, 'rehearsal not completed within bounded dependency wait'
+              time.sleep(30)
           subprocess.run(['gh','run','download',str(q['run_id']),'--repo',os.environ['GITHUB_REPOSITORY'],'--name','WSP-V3.6.20-isolated-candidate-evidence','--dir',os.environ['RUNNER_TEMP']+'/rehearsal-evidence'],check=True)
           PY
       - name: Install browser requirements from pinned source
