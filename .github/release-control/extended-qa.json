@@ -1,4 +1,9 @@
 {
   "run_id": 48490771640,
-  "head_sha": "ea81cc034a90f42ef8105236eded5110752fd1bd"
+  "head_sha": "ea81cc034a90f42ef8105236eded5110752fd1bd",
+  "recheck": {
+    "previous_run": 48491410342,
+    "reason": "Repeat unchanged exact FINAL QA after targeted operator device checklist 9/9; preserve all functional assertions and timeouts",
+    "attempt": 2
+  }
 }
