@@ -5,5 +5,7 @@
     "previous_run": 48491410342,
     "reason": "Repeat unchanged exact FINAL QA after targeted operator device checklist 9/9; preserve all functional assertions and timeouts",
     "attempt": 2
-  }
+  },
+  "diagnostic": "ab-solar",
+  "reason": "Same runner and original DEV dependency setup, three original WebKit terminology runs per channel, log exact label/altitude/DOM before unchanged assertion. Diagnostic only, not a release pass."
 }
