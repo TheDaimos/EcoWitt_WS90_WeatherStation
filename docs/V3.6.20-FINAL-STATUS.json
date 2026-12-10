@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "extended-qa-investigation",
+  "phase": "extended-qa-recheck",
   "updated": "2026-12-10",
   "release_authorized": false,
   "source": {
@@ -165,7 +165,23 @@
       "webkit-terminology: all-event-labels",
       "webkit-layout: lunar-direct-drag-master",
       "webkit-instruments: humidity-tap-cycle-clean"
-    ]
+    ],
+    "previous_attempt": {
+      "run_id": 48491410342,
+      "conclusion": "failure",
+      "artifact_id": 16377737240,
+      "failed_tests": [
+        "webkit-terminology: all-event-labels",
+        "webkit-layout: lunar-direct-drag-master",
+        "webkit-instruments: humidity-tap-cycle-clean"
+      ]
+    },
+    "recheck": {
+      "run_id": 48505696171,
+      "trigger_commit": "9fed5144048287568c21335ac2b398c33ed2a0cf",
+      "status": "in_progress",
+      "scope": "unchanged exact candidate archive, all 13 groups, unchanged functional assertions and timeouts"
+    }
   },
   "operator_evidence": {
     "device_acceptance": {
@@ -242,7 +258,7 @@
     "Three extended FINAL WebKit test failures require investigation; targeted real device checklist 9/9 passed, including Master humidity interaction (not equivalent to synthetic Clean DOM click)",
     "Redistribution and release approvals pending; any additional release-gate device scope to be explicitly distinguished from completed targeted checklist"
   ],
-  "next_action": "Investigate and reproduce three extended FINAL WebKit failures without weakening assertions; targeted device checklist completed. No publication until release gates.",
+  "next_action": "Review recheck 48505696171 and compare against first failure; preserve both attempts and distinguish targeted device confirmation from automated failures.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md"
 }
