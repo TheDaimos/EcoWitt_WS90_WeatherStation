@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "extended-qa-recheck",
+  "phase": "final-harness-comparison",
   "updated": "2026-12-10",
   "release_authorized": false,
   "source": {
@@ -179,8 +179,18 @@
     "recheck": {
       "run_id": 48505696171,
       "trigger_commit": "9fed5144048287568c21335ac2b398c33ed2a0cf",
-      "status": "in_progress",
-      "scope": "unchanged exact candidate archive, all 13 groups, unchanged functional assertions and timeouts"
+      "status": "completed",
+      "scope": "unchanged exact candidate archive, all 13 groups, unchanged functional assertions and timeouts",
+      "conclusion": "failure",
+      "artifact_id": 16389555666,
+      "artifact_digest": "sha256:4e583f85ca382229e6094974d47d2284ad2382fb491b6a3c7a9446fa290f5fdf",
+      "failed_tests": [
+        "all-event-labels",
+        "carousel-titles-complete-768",
+        "master-lunar-opens-upwards-1024",
+        "detail-stats-follow-late-data-390",
+        "humidity-tap-cycle-master"
+      ]
     }
   },
   "operator_evidence": {
@@ -240,6 +250,13 @@
         "reported": "Ja das würde umgesetzt, bestätigt",
         "scope": "Operator confirms solar event label change after civil dusk to Nacht · seit HH:MM; no independent screenshot or timed replay supplied.",
         "date": "2026-12-10"
+      },
+      "overall_dev_operation": {
+        "status": "passed",
+        "version": "3.6.20 DEV",
+        "reported": "Ich habe die 3.6.20 instalkiertnund sie läuft fehlerfrei",
+        "date": "2026-12-10",
+        "scope": "Operator confirms installed DEV version runs without observed errors; targeted checklist 9/9. Not a claim that automated FINAL tests passed or explicit publishing authorization."
       }
     },
     "redistribution_review": null,
@@ -255,10 +272,10 @@
     }
   },
   "blockers": [
-    "Three extended FINAL WebKit test failures require investigation; targeted real device checklist 9/9 passed, including Master humidity interaction (not equivalent to synthetic Clean DOM click)",
-    "Redistribution and release approvals pending; any additional release-gate device scope to be explicitly distinguished from completed targeted checklist"
+    "Extended FINAL QA WebKit failed twice with varying failures; all-event-labels repeated. DEV full QA and operator real device acceptance passed. Investigate test harness and FINAL conversion before attributing failures to product.",
+    "Redistribution and final release authorization pending"
   ],
-  "next_action": "Review recheck 48505696171 and compare against first failure; preserve both attempts and distinguish targeted device confirmation from automated failures.",
+  "next_action": "Compare pinned original DEV QA orchestration and dependencies against extended FINAL harness; investigate repeatable labels failure and module URL differences with targeted diagnostic evidence. No new DEV version or UI changes without demonstrated defect.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md"
 }
