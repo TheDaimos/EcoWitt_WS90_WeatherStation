@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "authorize": true,
+  "version": "3.6.20",
+  "candidate_sha": "f2d828549c4a55197e2ff86159dec0ac1a1a15fd",
+  "source_sha": "a21dc68b67102630f224307cdc67f9c0b5a88562",
+  "prepare_run": 48551721246,
+  "promotion_run": 48558790447,
+  "promotion_control_sha": "aa1ff8cf38024d232040e89ce91b7b0eb8f3ca98",
+  "independent_golden": {
+    "zip_sha256": "5f528c2ab262618fb5f4f6d36ca17349a44eaec2142294daa5d888aae0097377",
+    "bundle_sha256": "8e02247b7a7f06e787991fcbbf382db7cf97dea4a545b9a669038feea3485983",
+    "reference": "Separate runner readback 48562969371 / artifact 16414045743; SHA256 recomputed, ZIP CRC and git bundle verified; copy retained until 2027-03-10. No external storage or operator local download claimed. Operator authorized completion after explicit disclosure."
+  }
+}
