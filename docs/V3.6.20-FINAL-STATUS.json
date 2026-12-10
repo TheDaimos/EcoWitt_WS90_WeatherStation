@@ -1,8 +1,8 @@
 {
   "version": "3.6.20",
-  "phase": "aligned-full-final-qa",
+  "phase": "actual-prepare",
   "updated": "2026-12-10",
-  "release_authorized": false,
+  "release_authorized": true,
   "source": {
     "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
     "branch": "develop/v3.6",
@@ -225,8 +225,15 @@
     "aligned_full": {
       "run_id": 48537200011,
       "trigger_commit": "f1c24b2cf9b16d63f8d9df90bb161b8b244852ee",
-      "status": "in_progress",
-      "scope": "all 13 groups, exact archive, original browser order and dependency recipe, assertions/timeouts unchanged"
+      "status": "completed",
+      "scope": "all 13 groups, exact archive, original browser order and dependency recipe, assertions/timeouts unchanged",
+      "conclusion": "success",
+      "groups": 13,
+      "browser_checks": 1553,
+      "artifact_id": 16403484508,
+      "artifact_digest": "sha256:471f8a2882ea7801416cd2d126c83e14bea32b22260b0bd81942807f1cc4562d",
+      "install_sha256": "8a1e47ed9cb78be7c7fb49e28ade00670cf8dd484a99894535078316c46b9d5c",
+      "demo_sha256": "510ee3428dc404af03d1c7c78d10136ba81650d0b6da4a826eab873d2d65bb4c"
     }
   },
   "operator_evidence": {
@@ -295,8 +302,14 @@
         "scope": "Operator confirms installed DEV version runs without observed errors; targeted checklist 9/9. Not a claim that automated FINAL tests passed or explicit publishing authorization."
       }
     },
-    "redistribution_review": null,
-    "release_notes_approved": null,
+    "redistribution_review": {
+      "status": "reviewed",
+      "basis": "Owner authorship and earlier redistribution confirmation, unchanged legal documents, documented owner supplied new original artwork, current explicit publication mandate. No new rights asserted."
+    },
+    "release_notes_approved": {
+      "status": "delegated_finalization",
+      "commit": "034dd0c92b8b0ce09096e368221c96b4e8f3cc25"
+    },
     "premerge_backup": null,
     "golden_backup": null,
     "targeted_device_checklist": {
@@ -306,13 +319,25 @@
       "date": "2026-12-10",
       "scope": "Targeted conversational checklist only; not a waiver of automated FINAL QA or broader publication authorization."
     },
-    "continuation_request": "Dann komplett umsetzen und fertig machen"
+    "continuation_request": "Dann komplett umsetzen und fertig machen",
+    "publication_mandate": "Okay, mach alles ohne weitere Rückfragen fertig, die Sicherungen kannst du in deinem finalen Statusbericht gesammelt zur Verfügung stellen."
   },
   "blockers": [
-    "Aligned full FINAL QA must complete; A/B diagnostic is not full release gate",
-    "Required exact archive/backup attestations and release approvals not yet recorded"
+    "Actual prepare must complete and actual install digest must match tested archive",
+    "Independent PRE_MERGE and Golden backup evidence must be verified; no fictitious attestation"
   ],
-  "next_action": "Verify aligned full run, then actual preparation/promotion/publish gates in order; no false backup attestations.",
+  "next_action": "Inspect actual prepare artifact, retrieve independent archive material if connector download permits verification; only then promotion. Operator authorized publication without further routine questions.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
-  "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md"
+  "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md",
+  "actual_prepare": {
+    "base_sha": "03eba618197c7cec96b56ab2c7a96f2cc9d7a4a4",
+    "runs": [
+      {
+        "id": 48551721246,
+        "status": "in_progress",
+        "name": "WSP FINAL candidate preparation"
+      }
+    ],
+    "status": "triggered"
+  }
 }
