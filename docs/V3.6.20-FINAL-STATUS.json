@@ -176,6 +176,22 @@
         "reported": "Verschieben klappt hervorragend",
         "scope": "horizontal repositioning of lunar toggle; no separate persistence or open/close result asserted",
         "date": "2026-12-10"
+      },
+      "humidity_master": {
+        "status": "passed",
+        "version": "3.6.20 DEV",
+        "device": "iPad (conversation context)",
+        "reported": "Komplett durchschalten als auch den marker umschalten .. alles mehrfach gemacht",
+        "scope": "Master digital/steel/bronze cycle and double-tap marker change repeated. Operator reports Clean does not expose this interaction; automated Clean DOM click is not equivalent to real Master acceptance.",
+        "date": "2026-12-10"
+      },
+      "detail_chevron": {
+        "status": "passed",
+        "version": "3.6.20 DEV",
+        "device": "iPad (conversation context)",
+        "reported": "der Chevron ist dauerhaft sicht und nutzbar",
+        "scope": "Persistent visibility and usability of detail chart enlargement control; four-stat layout and reload persistence not individually confirmed.",
+        "date": "2026-12-10"
       }
     },
     "redistribution_review": null,
