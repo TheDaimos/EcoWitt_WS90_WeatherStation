@@ -49,13 +49,12 @@ jobs:
           git -C "$RUNNER_TEMP/qa-requirements" fetch --no-tags --depth=1 https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub.git a21dc68b67102630f224307cdc67f9c0b5a88562
           test "$(git -C "$RUNNER_TEMP/qa-requirements" rev-parse FETCH_HEAD)" = a21dc68b67102630f224307cdc67f9c0b5a88562
           git -C "$RUNNER_TEMP/qa-requirements" show FETCH_HEAD:frontend/tests/requirements.txt > "$RUNNER_TEMP/browser-requirements.txt"
+          git -C "$RUNNER_TEMP/qa-requirements" show FETCH_HEAD:tests/integration/requirements.txt > "$RUNNER_TEMP/integration-requirements.txt"
+          python -m pip install aiohttp -r "$RUNNER_TEMP/integration-requirements.txt" -r "$RUNNER_TEMP/browser-requirements.txt" playwright==1.65.3 Pillow==12.3.0 PyYAML==6.0.3
+          python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
+          python -m pip freeze
           if python -c "import json; assert json.load(open('.github/release-control/extended-qa.json')).get('diagnostic') == 'ab-solar'"; then
-            git -C "$RUNNER_TEMP/qa-requirements" show FETCH_HEAD:tests/integration/requirements.txt > "$RUNNER_TEMP/integration-requirements.txt"
-            python -m pip install aiohttp -r "$RUNNER_TEMP/integration-requirements.txt" -r "$RUNNER_TEMP/browser-requirements.txt" playwright==1.65.3 Pillow==12.3.0 PyYAML==6.0.3
-            python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
             echo "WSP_AB_DIAGNOSTIC=1" >> "$GITHUB_ENV"
-          else
-            python -m pip install -r "$RUNNER_TEMP/browser-requirements.txt"
           fi
           python -m playwright install --with-deps chromium webkit
       - name: Run exact FINAL archive tests
