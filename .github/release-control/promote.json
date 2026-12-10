@@ -1,0 +1,14 @@
+{
+  "action": "promote",
+  "authorize": true,
+  "version": "3.6.20",
+  "base_sha": "03eba618197c7cec96b56ab2c7a96f2cc9d7a4a4",
+  "candidate_sha": "f2d828549c4a55197e2ff86159dec0ac1a1a15fd",
+  "source_sha": "a21dc68b67102630f224307cdc67f9c0b5a88562",
+  "prepare_run": 48551721246,
+  "independent_premerge": {
+    "zip_sha256": "69a04b1604559bb646f42fc9dd36c39d7879488134b018cc8196d302506df8d2",
+    "bundle_sha256": "3d0c3a7652bfc30009449c37118c9932df3239c11397074397993e11f7392017",
+    "reference": "Separate runner readback 48556181503, independently recomputed SHA256 and checked ZIP CRC and git bundle; second GitHub artifact 16409239002 retained until 2027-03-10. No external storage or operator local download claimed. Operator authorized completing release without further questions and instructed continuation after explicit disclosure that external backup is not evidenced."
+  }
+}
