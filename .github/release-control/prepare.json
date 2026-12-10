@@ -1,8 +1,8 @@
 {
   "mode": "rehearsal",
-  "source_sha": "8ddbdf4b314ad1b854b2c412d3b0af4af72d0aca",
+  "source_sha": "a21dc68b67102630f224307cdc67f9c0b5a88562",
   "approved_source_sha": null,
-  "version": "3.6.17",
+  "version": "3.6.20",
   "minimum_ha": "2026.9.0",
   "operator_acceptance": false,
   "redistribution_review": false,
