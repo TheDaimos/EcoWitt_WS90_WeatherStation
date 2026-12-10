@@ -144,7 +144,7 @@ def transform(tree,req,stage):
 def prepare(work):
     req=read(ROOT/".github/release-control/prepare.json")
     ref=os.environ.get("GITHUB_REF")
-    check(os.environ.get("GITHUB_REPOSITORY")==DST and (ref=="refs/heads/main" or (ref in ("refs/heads/release-preparation/first-final","refs/heads/release-preparation/v3.6.17") and req["mode"]=="rehearsal")),"wrong target or rehearsal-only branch")
+    check(os.environ.get("GITHUB_REPOSITORY")==DST and (ref=="refs/heads/main" or (ref in ("refs/heads/release-preparation/first-final","refs/heads/release-preparation/v3.6.20") and req["mode"]=="rehearsal")),"wrong target or rehearsal-only branch")
     check(req["mode"] in ("rehearsal","prepare") and version(req["version"]) and full(req["source_sha"]),"invalid prepare request")
     check(req["minimum_ha"]=="2026.9.0","minimum HA not validated by current harness")
     base=os.environ["GITHUB_SHA"];check(git(ROOT,"rev-parse","HEAD").decode().strip()==base,"wrong base")
