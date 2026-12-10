@@ -208,6 +208,14 @@
         "reported": "Ja",
         "scope": "Enlarged temperature history remains enlarged after page reload and reopening temperature detail.",
         "date": "2026-12-10"
+      },
+      "carousel_android": {
+        "status": "passed",
+        "version": "3.6.20 DEV",
+        "device": "Android (conversation context)",
+        "reported": "Ja das Karussell funktioniert und wurde bereits komplett geprüft",
+        "scope": "Operator confirms complete carousel check in response to two-state carousel rotation/rest flicker test; no separate detailed metrics asserted.",
+        "date": "2026-12-10"
       }
     },
     "redistribution_review": null,
