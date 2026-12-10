@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "actual-promotion",
+  "phase": "golden-readback",
   "updated": "2026-12-10",
   "release_authorized": true,
   "source": {
@@ -328,9 +328,9 @@
     "publication_mandate": "Okay, mach alles ohne weitere Rückfragen fertig, die Sicherungen kannst du in deinem finalen Statusbericht gesammelt zur Verfügung stellen."
   },
   "blockers": [
-    "Promotion/post/Golden workflow must complete; independently verify Golden archives and exact install hash before publish"
+    "Golden readback must complete before publication"
   ],
-  "next_action": "Verify exact promotion run and main ref; verify Golden backup with separate readback, then publish and update Pages. No external backup claim.",
+  "next_action": "Verify Golden readback then publish via exact control branch; update Pages only after public release confirmed.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md",
   "actual_prepare": {
@@ -381,6 +381,28 @@
         "name": "WSP FINAL controlled promotion"
       }
     ],
-    "status": "triggered"
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 48558790447,
+    "main_verified": "f2d828549c4a55197e2ff86159dec0ac1a1a15fd",
+    "post_artifact": 16413250821,
+    "promotion_artifact": 16412695119,
+    "golden_artifact": 16412975654,
+    "golden_artifact_digest": "sha256:425d8663aa17681c3b4686b95d5badc7e7c2efe268f3d7fef02e22e05be90925",
+    "golden_zip_sha256": "5f528c2ab262618fb5f4f6d36ca17349a44eaec2142294daa5d888aae0097377",
+    "golden_bundle_sha256": "8e02247b7a7f06e787991fcbbf382db7cf97dea4a545b9a669038feea3485983",
+    "install_sha256": "8a1e47ed9cb78be7c7fb49e28ade00670cf8dd484a99894535078316c46b9d5c",
+    "hassfest": true,
+    "hacs_custom": true
+  },
+  "golden_readback": {
+    "trigger_commit": "39e1e837309fe6d4788b3379c1b1e937074053e6",
+    "runs": [
+      {
+        "id": 48562969371,
+        "status": "in_progress"
+      }
+    ],
+    "scope": "separate runner copy; external backup not claimed"
   }
 }
