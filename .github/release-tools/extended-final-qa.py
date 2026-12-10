@@ -4,10 +4,10 @@ from pathlib import Path
 from candidate import BASE, RUNTIME, SRC, DST, check, full, read, write, digest, safe, source_checkout
 
 def run(work, evidence, out):
-    check(os.environ.get("GITHUB_REPOSITORY")==DST and os.environ.get("GITHUB_REF")=="refs/heads/release-preparation/v3.6.17","isolated QA only")
+    check(os.environ.get("GITHUB_REPOSITORY")==DST and os.environ.get("GITHUB_REF")=="refs/heads/release-preparation/v3.6.20","isolated QA only")
     q=read(evidence/"PREPARE.json")
-    check(q["mode"]=="rehearsal" and q["release_created"] is False and q["version"]=="3.6.17","wrong rehearsal")
-    check(q["source_sha"]=="8ddbdf4b314ad1b854b2c412d3b0af4af72d0aca" and full(q["candidate_sha"]),"source/candidate identity")
+    check(q["mode"]=="rehearsal" and q["release_created"] is False and q["version"]=="3.6.20","wrong rehearsal")
+    check(q["source_sha"]=="a21dc68b67102630f224307cdc67f9c0b5a88562" and full(q["candidate_sha"]),"source/candidate identity")
     zpath=evidence/q["install"]["name"]
     check(zpath.parent==evidence and digest(zpath)=={k:q["install"][k] for k in ("bytes","sha256")},"install digest")
     work.mkdir(parents=True,exist_ok=False)
@@ -45,16 +45,16 @@ def run(work, evidence, out):
     changes=[]
     for rel,count in patches.items():
         p=fixture/rel;before=p.read_text(encoding="utf-8")
-        check(before.count("3.6.17 DEV")==count,"unexpected identity assertions "+rel)
-        after=before.replace("3.6.17 DEV","3.6.17 FINAL")
+        check(before.count("3.6.20 DEV")==count,"unexpected identity assertions "+rel)
+        after=before.replace("3.6.20 DEV","3.6.20 FINAL")
         if rel=="tools/test-v350-demo.py":
-            check(after.count("3.6.17-DEV-Demo.html")==1,"demo name")
-            after=after.replace("3.6.17-DEV-Demo.html","3.6.17-FINAL-Demo.html")
+            check(after.count("3.6.20-DEV-Demo.html")==1,"demo name")
+            after=after.replace("3.6.20-DEV-Demo.html","3.6.20-FINAL-Demo.html")
         p.write_text(after,encoding="utf-8")
         changes.append({"file":rel,"identity_replacements":count,"original_sha256":hashlib.sha256(before.encode()).hexdigest(),"fixture_sha256":hashlib.sha256(after.encode()).hexdigest()})
     demo=fixture/"frontend/demo.html"
-    before=demo.read_text(encoding="utf-8");check("3.6.17 DEV" in before,"demo identity")
-    demo.write_text(before.replace("3.6.17 DEV","3.6.17 FINAL"),encoding="utf-8")
+    before=demo.read_text(encoding="utf-8");check("3.6.20 DEV" in before,"demo identity")
+    demo.write_text(before.replace("3.6.20 DEV","3.6.20 FINAL"),encoding="utf-8")
     (fixture/"VERSION").write_text(q["version"]+" FINAL\n",encoding="utf-8")
     report={"status":"RUNNING","source_sha":q["source_sha"],"candidate_sha":q["candidate_sha"],"install":q["install"],"runtime_files":len(manifest["files"]),"fixture_only_changes":changes,"real_device":False,"groups":[]}
     write(out/"EXTENDED-QA.json",report)
@@ -79,8 +79,8 @@ def run(work, evidence, out):
             dest=out/"suite-results"/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
         demo_path=fixture/"frontend/demo-standalone.html"
         if demo_path.is_file():
-            shutil.copyfile(demo_path,out/"Weather-Station-Premium-3.6.17-FINAL-Demo.html")
-            report["demo_digest"]=digest(out/"Weather-Station-Premium-3.6.17-FINAL-Demo.html")
+            shutil.copyfile(demo_path,out/"Weather-Station-Premium-3.6.20-FINAL-Demo.html")
+            report["demo_digest"]=digest(out/"Weather-Station-Premium-3.6.20-FINAL-Demo.html")
         check(len(report["groups"])==13 and all(g["passed"] for g in report["groups"]),"extended QA failed or incomplete")
         report["status"]="PASS"
     except BaseException:
