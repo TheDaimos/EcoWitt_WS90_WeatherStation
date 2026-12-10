@@ -1,0 +1,173 @@
+{
+  "version": "3.6.20",
+  "phase": "isolated-candidate-rehearsal",
+  "updated": "2026-12-10",
+  "release_authorized": false,
+  "source": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+    "branch": "develop/v3.6",
+    "sha": "a21dc68b67102630f224307cdc67f9c0b5a88562",
+    "manifest_version": "3.6.20",
+    "ci_run": 48436385334,
+    "ci_status": "completed",
+    "ci_conclusion": "success",
+    "full_mode_verified": true,
+    "job_id": 148776210987,
+    "groups": 24,
+    "browser_checks": 1553,
+    "ha_checks": 16,
+    "qa_artifact": 16353171176,
+    "delivery_artifact": 16353301062
+  },
+  "destination": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation",
+    "main_at_start": "0e82bc9c7c1902b11297355179304fc7b13cdf84",
+    "current_final": "3.5.6",
+    "preparation_branch": "release-preparation/v3.6.20"
+  },
+  "historical_preparation": "release-preparation/v3.6.17 @ 97414c5defa2b1f7df3bb038840e784d01da1d7e; failed DEV source superseded, historical rehearsal success not valid for 3.6.20",
+  "completed": [
+    "full DEV QA log independently verified",
+    "re-anchored isolated transfer and candidate controls",
+    "new release notes and runbook created",
+    "new extended QA runner/workflow bound to exact candidate",
+    "legal blob parity rechecked",
+    "isolated transfer passed"
+  ],
+  "legal": [
+    {
+      "p": "LICENSE",
+      "blob": "0e3e7be4d0dbdad67f710eba5568b306d0aa4f77",
+      "match": true
+    },
+    {
+      "p": "LICENSE.md",
+      "blob": "0e3e7be4d0dbdad67f710eba5568b306d0aa4f77",
+      "match": true
+    },
+    {
+      "p": "AUTHORS.md",
+      "blob": "4030ce3d1dd57b7c36a0246f031ac63841a4dc81",
+      "match": true
+    },
+    {
+      "p": "COPYRIGHT.md",
+      "blob": "e18745df59f3c38b73f4e44d2868d97dbe3e781a",
+      "match": true
+    },
+    {
+      "p": "BRANDING.md",
+      "blob": "ea0d30bd63427f84bfbfa03d5da4abd41e2075ac",
+      "match": true
+    },
+    {
+      "p": "THIRD_PARTY_NOTICES.md",
+      "blob": "4ef9913a6e2aebecbb2cf89171b472269e91b5f5",
+      "match": true
+    }
+  ],
+  "transfer": {
+    "run_id": 48490765616,
+    "head_sha": "ab3262846b8a583ea00ba05e558821cb9667afd6",
+    "status": "completed",
+    "conclusion": "success",
+    "job_id": 148960806916,
+    "artifact_id": 16375330240,
+    "artifact_sha256": "7d3dea56c2391a00305e78b7358582ca83b0e0ca5302e9e276f1e47a20aa95e9",
+    "staged_zip_sha256": "225b4ae7faef3330d8d0d61b13caaa235a0c3e1cfe3663d07ffd3cea5d2c822f",
+    "integration_files": 283,
+    "runtime_files": 245,
+    "staged_files": 291
+  },
+  "rehearsal": {
+    "run_id": 48490771640,
+    "head_sha": "ea81cc034a90f42ef8105236eded5110752fd1bd",
+    "status": "in_progress",
+    "job_id": 148960826146,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Require rehearsal only",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build exact isolated candidate and archives",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Exercise candidate and local promotion only",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Verify clean checkout",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "pending",
+        "conclusion": null
+      }
+    ]
+  },
+  "extended_qa": {
+    "runner_commit": "41e26915f3f4debde60f5f3ff42c5761a28d94fe",
+    "workflow_commit": "e84a165de1f11d53e5a601c22704afeb1b779fb4",
+    "workflow": ".github/workflows/wsp-v3620-extended-qa.yml",
+    "control": ".github/release-control/extended-qa.json",
+    "status": "prepared not triggered"
+  },
+  "operator_evidence": {
+    "device_acceptance": null,
+    "redistribution_review": null,
+    "release_notes_approved": null,
+    "premerge_backup": null,
+    "golden_backup": null
+  },
+  "blockers": [
+    "candidate rehearsal not yet verified",
+    "extended exact-install QA pending",
+    "real device acceptance and redistribution review pending",
+    "actual prepare/promotion/publication approvals pending"
+  ],
+  "next_action": "Read this status and V3.6.20 plan. Refresh DEV HEAD, FINAL main, rehearsal 48490771640; if green inspect logs/artifact and create extended-qa.json with run_id 48490771640 and head_sha ea81cc034a90f42ef8105236eded5110752fd1bd. No publication or main change before gates.",
+  "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
+  "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md"
+}
