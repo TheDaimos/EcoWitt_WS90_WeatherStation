@@ -50,7 +50,7 @@ jobs:
                           page.locator('#release-notes-open').click()
                           assert page.locator('#release-notes').evaluate('(e)=>e.open')
                           assert page.locator('#release-title').inner_text()=='V'+version+' FINAL'
-                          assert page.locator('.release-group').count()>=4
+                          assert page.locator('.release-group').count()>={ '3.6.20':15,'3.5.6':8,'3.0.17':9 }[version]
                           assert page.locator('#release-source').get_attribute('href').endswith('/v'+version)
                           assert page.locator('#release-notes').evaluate('(e)=>e.scrollWidth<=e.clientWidth+2')
                           page.keyboard.press('Escape')
@@ -83,6 +83,7 @@ jobs:
           test "$(git rev-parse origin/main)" = f2d828549c4a55197e2ff86159dec0ac1a1a15fd
           git checkout -b publish-site origin/main
           git checkout "$GITHUB_SHA" -- docs/index.html docs/style.css docs/script.js docs/DEMO-ARCHIVE.md
+          mkdir -p docs/demos/v3.6.20
           cp "$RUNNER_TEMP/demo-evidence/Weather-Station-Premium-3.6.20-FINAL-Demo.html" docs/demos/v3.6.20/demo.html
           git add docs/demos/v3.6.20/demo.html
           git diff --cached --name-only
