@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "candidate-and-dependent-extended-qa",
+  "phase": "extended-qa-investigation",
   "updated": "2026-12-10",
   "release_authorized": false,
   "source": {
@@ -84,7 +84,7 @@
   "rehearsal": {
     "run_id": 48490771640,
     "head_sha": "ea81cc034a90f42ef8105236eded5110752fd1bd",
-    "status": "in_progress",
+    "status": "completed",
     "job_id": 148960826146,
     "steps": [
       {
@@ -148,7 +148,7 @@
         "conclusion": null
       }
     ],
-    "conclusion": null,
+    "conclusion": "success",
     "build_step": "success"
   },
   "extended_qa": {
@@ -156,24 +156,38 @@
     "workflow_commit": "50d8701bf801bb4ff420f9e337d2b5672cdbf8af",
     "workflow": ".github/workflows/wsp-v3620-extended-qa.yml",
     "control": ".github/release-control/extended-qa.json",
-    "status": "in_progress",
+    "status": "completed",
     "trigger_commit": "824a28b622326ff7fb3900bd87b4124a3724bb96",
     "run_id": 48491410342,
-    "conclusion": null
+    "conclusion": "failure",
+    "artifact_id": 16377737240,
+    "failed_tests": [
+      "webkit-terminology: all-event-labels",
+      "webkit-layout: lunar-direct-drag-master",
+      "webkit-instruments: humidity-tap-cycle-clean"
+    ]
   },
   "operator_evidence": {
-    "device_acceptance": null,
+    "device_acceptance": {
+      "lunar_horizontal_drag": {
+        "status": "passed",
+        "version": "3.6.20 DEV",
+        "device": "iPad (conversation context)",
+        "reported": "Verschieben klappt hervorragend",
+        "scope": "horizontal repositioning of lunar toggle; no separate persistence or open/close result asserted",
+        "date": "2026-12-10"
+      }
+    },
     "redistribution_review": null,
     "release_notes_approved": null,
     "premerge_backup": null,
     "golden_backup": null
   },
   "blockers": [
-    "baseline rehearsal and dependent extended exact-install QA not yet completed",
-    "real device acceptance and redistribution review pending",
-    "actual prepare/promotion/publication approvals pending"
+    "Three extended FINAL WebKit test failures require investigation; real iPad horizontal lunar repositioning reported successful, not a substitute for CI",
+    "Remaining device acceptance, redistribution and release approvals pending"
   ],
-  "next_action": "Refresh rehearsal 48490771640 and extended QA push run for 824a28b622326ff7fb3900bd87b4124a3724bb96. Verify actual logs/artifacts and exact install hash; then assemble approval/backup package. Continue all unblocked tasks without interim confirmations. No main modifications before required approvals.",
+  "next_action": "Investigate three WebKit failures against exact pinned candidate. Reproduce isolated tests without weakening assertions; record real iPad lunar drag pass separately. Continue all unblocked tasks; no publication until gates.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md"
 }
