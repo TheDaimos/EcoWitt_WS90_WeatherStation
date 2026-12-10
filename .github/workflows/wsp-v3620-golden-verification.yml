@@ -1,0 +1,63 @@
+name: WSP V3.6.20 Golden Master independent readback
+on:
+  push:
+    branches: [release-preparation/v3.6.20]
+    paths: ['.github/workflows/wsp-v3620-golden-verification.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch exact successful promotion archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = TheDaimos/EcoWitt_WS90_WeatherStation
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48558790447" > "$RUNNER_TEMP/run.json"
+          python -c "import json,sys; j=json.load(open(sys.argv[1])); assert j['head_sha']=='aa1ff8cf38024d232040e89ce91b7b0eb8f3ca98' and j['conclusion']=='success'" "$RUNNER_TEMP/run.json"
+          gh run download 48558790447 --repo "$GITHUB_REPOSITORY" --name WSP-FINAL-golden --dir "$RUNNER_TEMP/evidence"
+      - name: Verify and preserve independent runner copy
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os,shutil,zipfile,subprocess
+          from pathlib import Path
+          t=Path(os.environ['RUNNER_TEMP']); e=t/'evidence'; o=t/'verified';o.mkdir()
+          q=json.loads((e/'GOLDEN.json').read_text())
+          assert q['sha']=='f2d828549c4a55197e2ff86159dec0ac1a1a15fd'
+          assert q['source_sha']=='a21dc68b67102630f224307cdc67f9c0b5a88562'
+          assert q['status']=='PASS' and q['version']=='3.6.20'
+          post=json.loads((e/'POST-TESTS.json').read_text())
+          assert post['sha']==q['sha'] and all(post['checks'].get(k) is True for k in ('ha_pytest','chromium','webkit'))
+          def verify(p,sha):
+              with p.open('rb') as f: got=hashlib.file_digest(f,'sha256').hexdigest()
+              assert got==sha,(p.name,got,sha)
+              shutil.copyfile(p,o/p.name)
+              with (o/p.name).open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==sha
+          a=q['golden']
+          expected={'zip':'5f528c2ab262618fb5f4f6d36ca17349a44eaec2142294daa5d888aae0097377','bundle':'8e02247b7a7f06e787991fcbbf382db7cf97dea4a545b9a669038feea3485983'}
+          for k,v in expected.items():
+              assert a[k+'_digest']['sha256']==v
+              verify(e/a[k],v)
+          with zipfile.ZipFile(o/a['zip']) as z: assert z.testzip() is None
+          subprocess.run(['git','init',str(t/'check')],check=True)
+          subprocess.run(['git','-C',str(t/'check'),'bundle','verify',str(o/a['bundle'])],check=True)
+          assert subprocess.check_output(['git','bundle','list-heads',str(o/a['bundle'])]).decode().split()[0]==q['sha']
+          assert q['install']['sha256']=='8a1e47ed9cb78be7c7fb49e28ade00670cf8dd484a99894535078316c46b9d5c'
+          verify(e/q['install']['name'],q['install']['sha256'])
+          for name in ('GOLDEN.json','POST-TESTS.json','PROMOTION.json'): shutil.copyfile(e/name,o/name)
+          report={'status':'PASS','original_run':48558790447,'original_artifact':16412975654,'candidate_sha':q['sha'],'golden':a,'install':q['install'],'verification':'separate GitHub runner and separate artifact; not external storage or operator local download'}
+          (o/'ARCHIVE-READBACK.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-V3.6.20-verified-GOLDEN
+          path: ${{ runner.temp }}/verified/
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: error
