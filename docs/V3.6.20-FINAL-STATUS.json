@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "actual-prepare",
+  "phase": "archive-readback",
   "updated": "2026-12-10",
   "release_authorized": true,
   "source": {
@@ -323,10 +323,9 @@
     "publication_mandate": "Okay, mach alles ohne weitere Rückfragen fertig, die Sicherungen kannst du in deinem finalen Statusbericht gesammelt zur Verfügung stellen."
   },
   "blockers": [
-    "Actual prepare must complete and actual install digest must match tested archive",
-    "Independent PRE_MERGE and Golden backup evidence must be verified; no fictitious attestation"
+    "Separate archive readback pending; no external or operator-local backup verified. Do not equate independent runner with external storage."
   ],
-  "next_action": "Inspect actual prepare artifact, retrieve independent archive material if connector download permits verification; only then promotion. Operator authorized publication without further routine questions.",
+  "next_action": "Check archive readback and decide only on actual evidence and operator archive policy; no fabricated independent external attestation.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md",
   "actual_prepare": {
@@ -338,6 +337,26 @@
         "name": "WSP FINAL candidate preparation"
       }
     ],
-    "status": "triggered"
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 48551721246,
+    "artifact_id": 16406774631,
+    "artifact_digest": "sha256:4610f6abba995138672c4231cc85a545e51f493f0a2427379ffd7583431f9199",
+    "candidate_sha": "f2d828549c4a55197e2ff86159dec0ac1a1a15fd",
+    "install_sha256": "8a1e47ed9cb78be7c7fb49e28ade00670cf8dd484a99894535078316c46b9d5c",
+    "premerge": {
+      "zip_sha256": "69a04b1604559bb646f42fc9dd36c39d7879488134b018cc8196d302506df8d2",
+      "bundle_sha256": "3d0c3a7652bfc30009449c37118c9932df3239c11397074397993e11f7392017"
+    }
+  },
+  "archive_readback": {
+    "trigger_commit": "945d4317590821826d1f1de72b584d8ec1e7f46b",
+    "runs": [
+      {
+        "id": 48556181503,
+        "status": "in_progress"
+      }
+    ],
+    "scope": "separate runner and artifact copy, not external backup; connector direct download failed twice (1.66 GB source artifact)"
   }
 }
