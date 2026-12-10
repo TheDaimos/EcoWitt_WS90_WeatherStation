@@ -1,6 +1,6 @@
 {
   "version": "3.6.20",
-  "phase": "final-harness-ab-diagnostic",
+  "phase": "aligned-full-final-qa",
   "updated": "2026-12-10",
   "release_authorized": false,
   "source": {
@@ -195,13 +195,38 @@
     "diagnostic": {
       "trigger_commit": "a3185887e0a949f985f39934bcbf49c1aa06aead",
       "run_id": 48530841150,
-      "status": "in_progress",
+      "status": "completed",
       "scope": "three DEV and three exact FINAL WebKit terminology runs, original assertion unchanged, same runner, DEV dependency recipe with observed pins, solar DOM trace",
       "observed_differences": [
         "DEV effects before terminology; extended effects after wizard",
         "DEV Pillow 12.3.0 and PyYAML 6.0.3; extended Pillow 13.0.0 and PyYAML 6.0.4",
         "Both Playwright 1.65.3 and WebKit 2388"
-      ]
+      ],
+      "conclusion": "diagnostic_only",
+      "dev_exit_codes": [
+        1,
+        0,
+        0
+      ],
+      "final_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "final_browser_checks": 552,
+      "artifacts": [
+        {
+          "id": 16399373342,
+          "digest": "sha256:42553893412e6c65d1b8e69c35c793a2a5a65a22071863256939d6b59eada68c"
+        }
+      ],
+      "finding": "Original DEV reproduces same all-event-labels failure; solar altitude -57.445 degrees and phase Nacht, active label still Es wird dunkel. FINAL all three passed; exact cause not established."
+    },
+    "aligned_full": {
+      "run_id": 48537200011,
+      "trigger_commit": "f1c24b2cf9b16d63f8d9df90bb161b8b244852ee",
+      "status": "in_progress",
+      "scope": "all 13 groups, exact archive, original browser order and dependency recipe, assertions/timeouts unchanged"
     }
   },
   "operator_evidence": {
@@ -280,13 +305,14 @@
       "total_items": 9,
       "date": "2026-12-10",
       "scope": "Targeted conversational checklist only; not a waiver of automated FINAL QA or broader publication authorization."
-    }
+    },
+    "continuation_request": "Dann komplett umsetzen und fertig machen"
   },
   "blockers": [
-    "Extended FINAL QA WebKit failed twice with varying failures; all-event-labels repeated. DEV full QA and operator real device acceptance passed. Investigate test harness and FINAL conversion before attributing failures to product.",
-    "Redistribution and final release authorization pending"
+    "Aligned full FINAL QA must complete; A/B diagnostic is not full release gate",
+    "Required exact archive/backup attestations and release approvals not yet recorded"
   ],
-  "next_action": "Inspect A/B diagnostic logs; diagnostic-only status is not release acceptance. If harness-specific root cause established, document and run corrected full QA.",
+  "next_action": "Verify aligned full run, then actual preparation/promotion/publish gates in order; no false backup attestations.",
   "runbook": "docs/V3.6.20-FINALISIERUNGSPLAN.md",
   "release_notes": "docs/RELEASE-NOTES-V3.6.20-DRAFT.md"
 }
