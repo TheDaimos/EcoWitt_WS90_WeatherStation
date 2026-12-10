@@ -9,3 +9,8 @@
 
 - Native Weather Station Premium integration and approved runtime artwork.
 - Source commit: cfd8936543d141c9834eda0f365f0b9d6ab98ef0.
+
+## 3.6.20 FINAL
+
+- Native Weather Station Premium integration and approved runtime artwork.
+- Source commit: a21dc68b67102630f224307cdc67f9c0b5a88562.

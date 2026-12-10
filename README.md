@@ -1,4 +1,4 @@
-# Weather Station Premium · 3.5.6 FINAL
+# Weather Station Premium · 3.6.20 FINAL
 
 **Originalentwicklung und ursprünglicher Urheber: Christian Köhler**
 
@@ -67,6 +67,6 @@ Vor einem Update ein HA-Backup erstellen. Die Integration über HACS aktualisier
 
 [Projektseite & Live-Demos](https://thedaimos.github.io/project-hub/) · [Fehler melden](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/issues)
 
-[Release Notes](RELEASE-NOTES.md) · [Versionshistorie](CHANGELOG.md) · [Quellstand](release-source.json) · [Vollständiger Quellcode](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/tree/cfd8936543d141c9834eda0f365f0b9d6ab98ef0) · [Lizenz](LICENSE) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
+[Release Notes](RELEASE-NOTES.md) · [Versionshistorie](CHANGELOG.md) · [Quellstand](release-source.json) · [Vollständiger Quellcode](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/tree/a21dc68b67102630f224307cdc67f9c0b5a88562) · [Lizenz](LICENSE) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
 
 Kostenlose private Nutzung nach der mitgelieferten Gemeinschaftslizenz. Berufliche und kommerzielle Nutzung unterliegt den dort festgelegten Genehmigungsbedingungen. Die Einbindung als HACS-Custom-Repository ist von einer Aufnahme in den HACS-Standardkatalog zu unterscheiden.

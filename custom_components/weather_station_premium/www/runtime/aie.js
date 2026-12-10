@@ -1,11 +1,12 @@
-import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.5.6-final';
+import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.6.20-final';
 import {solarContext,solarContextText} from './astronomy.js?v=3.0.11';
 import {WEATHER_LABELS,WEATHER_DEFAULTS,WEATHER_DETAILS} from './weather-catalog.js?v=3.0.11';
 import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferences,iconPreferenceKey,writeIconPreferences,resolveWeatherIcon,iconValid} from './icon-library.js?v=3.0.11';
 import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
 import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.0.12';
 import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
-import {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.5.6-final';
+import {skyEffectsContent,skyEffectsClick} from './weather-astro.js?v=3.6.20-final';
+import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.6.20-final';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */
 const LABELS=WEATHER_LABELS;
 const ICONS=WEATHER_DEFAULTS;
@@ -55,10 +56,19 @@ export const aieCSS=`
 .shell>header>.aie-center>.aie-nav:hover svg{filter:drop-shadow(0 0 4px #f4c36899) brightness(1.12)}
 .shell>header>.aie-center>.aie-nav:active svg{transform:scale(.9)}
 .shell>header>.aie-center>.aie-nav:focus-visible{outline:2px solid #e9cf96;outline-offset:1px;border-radius:6px}
-.shell>header>.aie-center[data-carousel=true]{padding-inline:0}
+.shell>header>.aie-center[data-carousel=true]:not([data-ring=true]){padding-inline:0}
 .shell>header>.aie-center[data-carousel=true]>button[data-aie-open]{touch-action:pan-y;transition:opacity .3s ease,translate .25s ease}
 .shell>header>.aie-center[data-dragging=true]>button[data-aie-open]{translate:var(--aie-drag,0px) 0;transition:opacity .3s ease}
-@container station (max-width:759px){.shell>header>.aie-center[data-carousel=true]{padding-inline:18px;box-sizing:border-box}.shell>header>.aie-center>.aie-prev{left:-1px}.shell>header>.aie-center>.aie-next{right:-1px}}
+/* V3.6.1: freely turning carousel — while dragged or springing, the icons leave the grid and glide on a continuous
+   track (positions, sizes and fading interpolated between the grid slots); at rest the original grid takes over. */
+.shell>header>.aie-center[data-free=true]{position:relative}
+.shell>header>.aie-center[data-free=true]>button[data-aie-open]{position:absolute;margin:0;grid-column:auto!important;grid-row:auto!important;transition:none!important;will-change:left,opacity}
+.shell>header>.aie-center[data-free=true]>button[data-aie-open] img{transition:none!important}
+.shell>header>.aie-center[data-free=true][data-grabbing=true]{cursor:grabbing}
+.shell>header>.aie-center[data-carousel=true]>button[data-aie-open] img{-webkit-user-drag:none;user-drag:none}
+/* V3.6.6: touch on iPad/iOS — no callout or text selection may take over a horizontal drag. */
+.shell>header>.aie-center[data-carousel=true]>button[data-aie-open],.shell>header>.aie-center[data-carousel=true]>button[data-aie-open] *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@container station (max-width:759px){.shell>header>.aie-center[data-carousel=true]:not([data-ring=true]){padding-inline:18px;box-sizing:border-box}.shell>header>.aie-center>.aie-prev{left:-1px}.shell>header>.aie-center>.aie-next{right:-1px}}
 @media(prefers-reduced-motion:reduce){.shell>header>.aie-center>.aie-nav svg{transition:none}}`;
 export function aieIcon(c,k,fallback){return resolveWeatherIcon(c,k,fallback);}
 export function aieMarkup(){return '<div class="aie-center" data-aie-center aria-label="Lokaler Wetterzustand"></div>'}
@@ -121,14 +131,30 @@ function weatherCarousel(c,el){
  if(!el._carouselBound){el._carouselBound=true;
   el.insertAdjacentHTML('beforeend',`<button type="button" class="aie-nav aie-prev" data-aie-rotate="-1" aria-label="Vorheriger Wetterzustand" hidden>${GOLD_CHEVRON('prev')}</button><button type="button" class="aie-nav aie-next" data-aie-rotate="1" aria-label="Nächster Wetterzustand" hidden>${GOLD_CHEVRON('next')}</button>`);
   el.addEventListener('click',e=>{const nav=e.target.closest('[data-aie-rotate]');if(nav){e.preventDefault();e.stopPropagation();rotateWeather(c,el,Number(nav.dataset.aieRotate));return;}if(el._dragged){e.preventDefault();e.stopPropagation();el._dragged=false;}},true);
-  // Drag: press an icon and pull sideways. A held press without movement keeps the existing long-press (icon size).
+  // V3.6.1: drag follows the finger freely (no slots), keeps its momentum and springs onto the nearest icon.
+  // A held press without movement keeps the existing long-press (icon size).
   let start=null;
-  el.addEventListener('pointerdown',e=>{if(el.dataset.carousel!=='true'||!e.target.closest('button[data-aie-open]'))return;start={x:e.clientX,y:e.clientY,steps:0,active:false};});
-  el.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(!start.active){if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.2)return;start.active=true;el._dragged=true;}const steps=Math.trunc(dx/48);if(steps!==start.steps){el.style.setProperty('--aie-drag','0px');rotateWeather(c,el,start.steps-steps);start.steps=steps;}el.dataset.dragging='true';el.style.setProperty('--aie-drag',Math.round((dx-steps*48)*.6)+'px');});
-  const end=()=>{if(start?.active)setTimeout(()=>{el._dragged=false;},350);start=null;delete el.dataset.dragging;el.style.removeProperty('--aie-drag');};
-  for(const t of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(t,end);
-  if(typeof ResizeObserver==='function'){let w=0;el._carouselObserver=new ResizeObserver(()=>{const now=Math.round(el.clientWidth);if(now!==w){w=now;weatherCarousel(c,el);}});el._carouselObserver.observe(el);}
+  el.addEventListener('pointerdown',e=>{if(el.dataset.carousel!=='true'||!e.target.closest('button[data-aie-open]'))return;start={x:e.clientX,y:e.clientY,id:e.pointerId,active:false,trail:[]};});
+  el.addEventListener('pointermove',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;
+   if(!start.active){if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.2)return;start.active=true;el._dragged=true;carouselFree(c,el);start.phi=el._phi-(-dx/el._geo.pitch);el._dragging=true;el.dataset.grabbing='true';try{el.setPointerCapture(start.id);}catch{}}
+   e.preventDefault();const now=performance.now();start.trail.push([now,dx]);while(start.trail.length>2&&now-start.trail[0][0]>90)start.trail.shift();
+   el._phi=start.phi-dx/el._geo.pitch;el._vel=0;carouselPaint(c,el);});
+  const end=()=>{if(!start)return;const s0=start;start=null;if(!s0.active)return;setTimeout(()=>{el._dragged=false;},350);el._dragging=false;delete el.dataset.grabbing;
+   // Release speed from the last 100 ms only; a finger that stopped before lifting gives no momentum.
+   const now=performance.now(),t=s0.trail.filter(x=>now-x[0]<=100),a=t[0],b=t[t.length-1],dt=a&&b?(b[0]-a[0])/1000:0,vel=dt>.012&&now-b[0]<=60?-(b[1]-a[1])/dt/el._geo.pitch:0;
+   // Momentum: project the release speed with friction, then always come to rest on a whole icon.
+   el._vel=Math.max(-14,Math.min(14,vel));el._target=Math.round(el._phi+el._vel*.32);carouselSpring(c,el);};
+  for(const t of ['pointerup','pointercancel'])el.addEventListener(t,end);
+  // V3.6.6: WebKit (iPad/iOS) may still start its own pan during an active horizontal drag; hold it off explicitly.
+  el.addEventListener('touchmove',e=>{if(start?.active&&e.cancelable)e.preventDefault();},{passive:false});
+  // A mouse drag must never turn into the browser's native image drag (it would swallow the pointer moves).
+  el.addEventListener('dragstart',e=>{if(el.dataset.carousel==='true'&&e.target.closest?.('button[data-aie-open]'))e.preventDefault();});
+  el.addEventListener('keydown',e=>{if(el.dataset.carousel!=='true'||!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.closest?.('button[data-aie-open]'))return;e.preventDefault();rotateWeather(c,el,e.key==='ArrowRight'?1:-1);});
+  if(typeof ResizeObserver==='function'){let w=0;// V3.6.6: the re-layout runs in the next frame, never inside the observer callback (WebKit reports a
+  // "ResizeObserver loop" error when observed boxes change size during delivery).
+  el._carouselObserver=new ResizeObserver(()=>{if(el._carouselFrame)return;el._carouselFrame=requestAnimationFrame(()=>{el._carouselFrame=0;if(!el.isConnected)return;const now=Math.round(el.clientWidth);if(now!==w){w=now;carouselSettle(c,el);weatherCarousel(c,el);}});});el._carouselObserver.observe(el);}
  }
+ if(el._free){el._layoutPending=true;return;}
  const prev=el.querySelector('.aie-prev'),next=el.querySelector('.aie-next');
  if(!n||!el.clientWidth){prev.hidden=next.hidden=true;return;}
  const order=[...items].sort((a,b)=>baseSlot(a)-baseSlot(b)),center=order.findIndex(b=>b.dataset.aieRank==='0');
@@ -137,26 +163,93 @@ function weatherCarousel(c,el){
  const columns=Math.max(1,getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length),maxCap=columns%2?columns:columns-1;
  for(const b of items){if(b.dataset.aieWeight===undefined)b.dataset.aieWeight=b.style.getPropertyValue('--weight');}
  const natural=Math.min(maxCap,n%2?n:n+1);
- const place=(cap,rot)=>{const active=n>cap,half=(cap-1)/2,own=active||cap<natural;
+ // V3.6.6: the carousel turns whenever there are at least two weather states (operator: also on iPad and desktop,
+ // where all states fit). If they all fit ("ring"), the rest layout, sizes and opacity stay exactly the original
+ // AIE layout; sizes belong to the slots, so a turned ring keeps the same picture. Only with more states than
+ // slots ("over") do positions take the stepped carousel sizes and fading.
+ const slotW={};for(const b of items)slotW[baseSlot(b)]=b.dataset.aieWeight;
+ const place=(cap,rot)=>{const over=n>cap,active=n>=2,half=(cap-1)/2,own=over||cap<natural;
   // Own grid only when the carousel or a reduced count is in effect; otherwise the original header grid stays untouched.
-  el.dataset.carousel=String(active);
+  el.dataset.carousel=String(active);if(active&&!over)el.dataset.ring='true';else delete el.dataset.ring;
   if(own)el.style.gridTemplateColumns=half?`repeat(${half},minmax(0,1fr)) minmax(0,1.5fr) repeat(${half},minmax(0,1fr))`:'minmax(0,1fr)';else el.style.removeProperty('grid-template-columns');
-  order.forEach((b,j)=>{let p=baseSlot(b);if(active){p=((j-center-rot)%n+n)%n;if(p>n/2)p-=n;}
+  order.forEach((b,j)=>{let p=baseSlot(b);if(active){p=((j-center-rot)%n+n)%n;if(p>=n/2)p-=n;}
    const show=Math.abs(p)<=half,isCenter=p===0,rotated=active&&rot!==0;
    b.style.setProperty('--slot',String(p));b.style.display=show?'flex':'none';if(own)b.style.gridColumn=String(half+1+p);else b.style.removeProperty('grid-column');
    b.classList.toggle('aie-primary',active?isCenter:b.dataset.aieRank==='0');b.classList.toggle('aie-secondary',active?!isCenter:b.dataset.aieRank!=='0');
    // Carousel: size follows the position only (centre largest, stepping down outwards); otherwise the original AIE weight.
-   b.style.setProperty('--weight',active?(isCenter?'1':String([0,.7,.58,.5,.46][Math.min(4,Math.abs(p))])):b.dataset.aieWeight);b.style.opacity=active&&!isCenter?String(Math.max(.62,1-.14*Math.abs(p))):'';
+   b.style.setProperty('--weight',over?(isCenter?'1':String([0,.7,.58,.5,.46][Math.min(4,Math.abs(p))])):(active?slotW[p]??b.dataset.aieWeight:b.dataset.aieWeight));b.style.opacity=over&&!isCenter?String(Math.max(.62,1-.14*Math.abs(p))):'';
    if(show)b.removeAttribute('aria-hidden');else b.setAttribute('aria-hidden','true');b.tabIndex=show?0:-1;});
   return active;};
  const fits=()=>items.every(b=>b.style.display==='none'||(()=>{const name=b.querySelector('.name');return !name||name.scrollWidth<=name.clientWidth+1;})());
  let cap=Math.min(maxCap,n%2?n:n+1),rot=((c._aieRotation||0)%n+n)%n,active=place(cap,rot);
  while(cap>1&&!fits()){cap-=2;active=place(cap,rot);}
+ // V3.6.1: the turning carousel keeps one icon count for every position, so the strip never changes its slots while it
+ // spins: the count is the one at which every rotation shows complete single-line titles (cached per states and width).
+ if(active){const key=[el._aieHTML,Math.round(el.clientWidth),el.dataset.weatherSize,cap].join('|');
+  if(el._capKey!==key){let stable=cap;for(let r=0;r<n;r++){if(r===rot)continue;place(stable,r);while(stable>1&&!fits()){stable-=2;place(stable,r);}}el._capKey=key;el._stableCap=stable;}
+  if(el._stableCap<cap)cap=el._stableCap;active=place(cap,rot);}
  if(!active&&rot){c._aieRotation=0;place(cap,0);}
  el.dataset.visibleStates=String(Math.min(cap,n));
  prev.hidden=next.hidden=!active;
 }
+/* V3.6.1 free carousel track. Geometry of the grid slots at rest (centre, width, top per slot) is measured once;
+   a continuous phase (in slots) then places, sizes and fades every icon between the slots. */
+const CAR_WEIGHT=[1,.7,.58,.5,.46];
+const carReduce=()=>!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+function carouselFree(c,el){
+ if(el._free)return;
+ const items=[...el.querySelectorAll(':scope>button[data-aie-open]')],n=items.length,box=el.getBoundingClientRect();
+ const order=[...items].sort((a,b)=>baseSlot(a)-baseSlot(b)),center=order.findIndex(b=>b.dataset.aieRank==='0');
+ const X={},W={},T={},WT={};let half=0;
+ for(const b of items){if(b.style.display==='none')continue;const p=Number(b.style.getPropertyValue('--slot'))||0,r=b.getBoundingClientRect();X[p]=r.left-box.left+r.width/2;W[p]=r.width;T[p]=r.top-box.top;WT[p]=parseFloat(b.style.getPropertyValue('--weight'))||1;half=Math.max(half,Math.abs(p));}
+ // V3.6.6: a ring (all states fit) may leave a side slot empty; mirror the measured opposite slot.
+ for(let k=1;k<=half;k++)for(const s of [-1,1])if(X[s*k]===undefined&&X[-s*k]!==undefined&&X[s*(k-1)]!==undefined){X[s*k]=X[s*(k-1)]-(X[-s*k]-X[-s*(k-1)]);W[s*k]=W[-s*k];T[s*k]=T[-s*k];WT[s*k]=WT[-s*k];}
+ const pitch=half?(X[half]-X[-half])/(2*half):Math.max(40,box.width/2),outer=half?X[half]-X[half-1]:pitch;
+ const over=n>2*half+1;
+ for(const s of [-1,1]){const e=s*(half+1),k=s*half;X[e]=X[k]+s*outer;W[e]=W[k];T[e]=T[k];WT[e]=over?CAR_WEIGHT[Math.min(4,half+1)]:WT[k];}
+ el._geo={items,order,center,n,half,over,X,W,T,WT,pitch:Math.max(24,pitch),R0:c._aieRotation||0,height:box.height};
+ el._phi=0;el._vel=0;el._target=0;el._free=true;el.style.height=box.height+'px';el.dataset.free='true';
+}
+function carLerp(m,e,h){e=Math.max(-(h+1),Math.min(h+1,e));const a=Math.floor(e),b=Math.ceil(e),t=e-a;return a===b?m[a]:m[a]+(m[b]-m[a])*t;}
+function carouselPaint(c,el){
+ const g=el._geo;if(!g)return;const rot=g.R0+el._phi;
+ // V3.6.16: with two states the side icon rests exactly on the ring's seam (p = ±1 = n/2): any spring overshoot flipped it
+ // between left and right and faded it out (visible jitter at the edges, Android). For n = 2 the seam lies at +0.5/-1.5,
+ // i.e. on the empty right slot, so both resting icons are well away from it.
+ const two=g.n===2&&!g.over;
+ g.order.forEach((b,j)=>{let p=((j-g.center-rot)%g.n+g.n)%g.n;if(two?p>=.5:p>=g.n/2)p-=g.n;const a=Math.abs(p),show=a<g.half+.999;
+  b.style.display=show?'flex':'none';if(!show)return;
+  const w=carLerp(g.W,p,g.half);b.style.left=(carLerp(g.X,p,g.half)-w/2).toFixed(2)+'px';b.style.top=carLerp(g.T,p,g.half).toFixed(2)+'px';b.style.width=w.toFixed(2)+'px';
+  const i=Math.min(4,Math.floor(a)),f=a-Math.floor(a),wt=!g.over?carLerp(g.WT,p,g.half):a>=4?CAR_WEIGHT[4]:CAR_WEIGHT[i]+(CAR_WEIGHT[Math.min(4,i+1)]-CAR_WEIGHT[i])*f;
+  b.style.setProperty('--weight',wt.toFixed(3));
+  // V3.6.6 ring: full opacity as at rest; an icon passing the ring's seam (where it changes sides) fades out and in.
+  if(!g.over){const seam=Math.max(0,Math.min(1,(two?Math.min(Math.abs(p-.5),Math.abs(p+1.5)):g.n/2-a)/.35)),moving=Math.abs(p-Math.round(p))>.001;b.style.opacity=moving&&seam<1?seam.toFixed(3):'';return;}
+  const op=Math.max(.62,1-.14*a)*(a>g.half?Math.max(0,1-(a-g.half)):1);b.style.opacity=a<.001?'':op.toFixed(3);});
+}
+function carouselExit(c,el){
+ const g=el._geo;if(!g)return;for(const b of g.items){b.style.removeProperty('left');b.style.removeProperty('top');b.style.removeProperty('width');}
+ el._free=false;el._geo=null;el.style.removeProperty('height');delete el.dataset.free;delete el.dataset.grabbing;el._layoutPending=false;weatherCarousel(c,el);
+}
+// Commit the nearest whole icon immediately (state change, resize).
+function carouselSettle(c,el){if(!el._free)return;cancelAnimationFrame(el._spring);el._spring=null;c._aieRotation=el._geo.R0+Math.round(el._dragging?el._phi:el._target??el._phi);el._dragging=false;carouselExit(c,el);}
+/* Spring with the compass feel: slight overshoot onto the target icon; critically damped (no overshoot) for
+   reduced motion. Integrated in fixed sub-steps so slow devices keep real time. */
+function carouselSpring(c,el){
+ if(el._spring)return;const reduce=carReduce(),k=reduce?260:130,d=reduce?2*Math.sqrt(260):15;let last=null;
+ const step=ts=>{
+  if(!el._free||el._dragging){el._spring=null;return;}
+  // V3.6.14: real time up to 0.25 s per frame (was 0.1 s): on slow frames (WebKit under load, ~200 ms) the spring ran at
+  // half speed and took >3 s to settle. Normal 16–33 ms frames are unchanged; 240 Hz sub-steps keep it stable.
+  const elapsed=last===null?1/60:Math.min(.25,Math.max(.001,(ts-last)/1000));last=ts;const n=Math.max(1,Math.ceil(elapsed*240)),dt=elapsed/n;
+  for(let i=0;i<n;i++){el._vel+=(k*(el._target-el._phi)-d*el._vel)*dt;el._phi+=el._vel*dt;}
+  if(Math.abs(el._target-el._phi)<.002&&Math.abs(el._vel)<.03){el._spring=null;el._phi=el._target;c._aieRotation=el._geo.R0+el._target;carouselExit(c,el);return;}
+  carouselPaint(c,el);el._spring=requestAnimationFrame(step);};
+ el._spring=requestAnimationFrame(step);
+}
 function rotateWeather(c,el,step){
+ // V3.6.1: chevrons and arrow keys turn through the same spring; repeated presses add up while it still runs.
+ if(el.dataset.carousel==='true'&&!carReduce()&&typeof requestAnimationFrame==='function'){carouselFree(c,el);el._target=(el._spring||el._target!==Math.round(el._phi)?el._target:Math.round(el._phi))+step;carouselSpring(c,el);return;}
+ carouselSettle(c,el);
  const reduce=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,items=[...el.querySelectorAll(':scope>button[data-aie-open]')];
  const before=new Map(items.filter(b=>b.style.display!=='none').map(b=>[b,b.getBoundingClientRect()]));
  c._aieRotation=(c._aieRotation||0)+step;weatherCarousel(c,el);
@@ -165,7 +258,7 @@ function rotateWeather(c,el,step){
   if(prev&&now.width){const dx=prev.left+prev.width/2-(now.left+now.width/2);b.animate?.([{transform:`translateX(${dx}px)`},{transform:'translateX(0)'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});}
   else b.animate?.([{opacity:0,transform:`translateX(${step>0?40:-40}px) scale(.7)`},{opacity:Number(b.style.opacity||1),transform:'none'}],{duration:340,easing:'ease-out'});}
 }
-export function aieUpdate(c,asset){bindIconFallback(c,c.shadowRoot,asset);syncMenu(c);const el=c.shadowRoot.querySelector('[data-aie-center]');if(!el)return;el.hidden=c._config.aie?.enabled===false;if(el.hidden)return;let list=ranked(c);if(c._preset==='one_pager'&&c._id('wind_speed'))list=list.filter(v=>v.k!=='calm');if(!list.length){el.hidden=true;return;}const k=list[0].k,quality=state(c)?.attributes?.datenqualitaet,size=weatherIconSize(c);el.dataset.weatherSize=size;let button=(v,i)=>{const main=i===0,offset=main?0:(i%2?-(i+1)/2:i/2),scale=main?1:Math.min(.88,Math.max(.49,(.58+.30*v.weight/100)-.09*(Math.ceil(i/2)-1)));return `<button data-aie-open="${ESC(v.k)}" data-aie-rank="${i}" class="${main?'aie-primary':'aie-secondary'}" style="--slot:${offset};--weight:${scale.toFixed(3)}" title="${ESC(liveLabel(c,v.k)+' · '+type(v.k)+' · Langdruck: Icon-Größe')}" aria-label="${ESC(liveLabel(c,v.k)+' · Wetteranalyse öffnen')}"><span class="name">${ESC(liveLabel(c,v.k,true))}</span><img src="${src(c,asset,v.k)}" alt="">${main?`<small>${quality==='eingeschraenkt'?'Daten eingeschränkt':quality==='unzureichend'?'Daten unzureichend':type(v.k)}</small>`:''}</button>`;};const html=list.slice(0,12).map(button).join('');if(el._aieHTML!==html){reconcileWeatherIcons(el,html);el._aieHTML=html;}weatherCarousel(c,el);}
+export function aieUpdate(c,asset){bindIconFallback(c,c.shadowRoot,asset);syncMenu(c);const el=c.shadowRoot.querySelector('[data-aie-center]');if(!el)return;el.hidden=c._config.aie?.enabled===false;if(el.hidden)return;let list=ranked(c);if(c._preset==='one_pager'&&c._id('wind_speed'))list=list.filter(v=>v.k!=='calm');if(!list.length){el.hidden=true;return;}const k=list[0].k,quality=state(c)?.attributes?.datenqualitaet,size=weatherIconSize(c);el.dataset.weatherSize=size;let button=(v,i)=>{const main=i===0,offset=main?0:(i%2?-(i+1)/2:i/2),scale=main?1:Math.min(.88,Math.max(.49,(.58+.30*v.weight/100)-.09*(Math.ceil(i/2)-1)));return `<button data-aie-open="${ESC(v.k)}" data-aie-rank="${i}" class="${main?'aie-primary':'aie-secondary'}" style="--slot:${offset};--weight:${scale.toFixed(3)}" title="${ESC(liveLabel(c,v.k)+' · '+type(v.k)+' · Langdruck: Icon-Größe')}" aria-label="${ESC(liveLabel(c,v.k)+' · Wetteranalyse öffnen')}"><span class="name">${ESC(liveLabel(c,v.k,true))}</span><img src="${src(c,asset,v.k)}" alt="">${main?`<small>${quality==='eingeschraenkt'?'Daten eingeschränkt':quality==='unzureichend'?'Daten unzureichend':type(v.k)}</small>`:''}</button>`;};const html=list.slice(0,12).map(button).join('');if(el._aieHTML!==html){carouselSettle(c,el);reconcileWeatherIcons(el,html);el._aieHTML=html;}weatherCarousel(c,el);}
 function syncMenu(c){ const m=c.shadowRoot.querySelector('.menu[data-aie-dialog]');if(m?.open){for(const b of m.querySelectorAll('[data-aie-toggle]')){const v=st(c,b.dataset.aieToggle);b.textContent=v===undefined?'—':v==='on'?'AUS':'AN';b.disabled=v===undefined||!!c._aiePending?.has(b.dataset.aieToggle);b.setAttribute('aria-pressed',String(v==='off'));}for(const n of m.querySelectorAll('[data-aie-weather-size]'))n.setAttribute('aria-pressed',String(n.dataset.aieWeatherSize===weatherIconSize(c)));const tech=m.querySelector('[data-aie-technical-values]');if(tech){const html=technicalValues(c);if(tech.innerHTML!==html)tech.innerHTML=html;}const cur=m.querySelector('[data-aie-current-label]');if(cur)cur.textContent=liveLabel(c,aieState(c));for(const n of m.querySelectorAll('[data-live-weather-label]'))n.textContent=liveLabel(c,n.dataset.liveWeatherLabel);for(const n of m.querySelectorAll('[data-solar-context]'))n.textContent=solarContextText(c);}}
 // Thunderstorm is independent of the selected glass mode (never invent local rain).
 export function aieLightning(c){
@@ -198,7 +291,9 @@ function toggle(c,id,label,detail=""){let v=st(c,id);return `<div class="aie-set
 const ENGINE_TEXT={classic:'Klassisches Wetterglas mit ruhigen Wetterbildern. Wischen und Regeneration bleiben möglich.',living:'Animiertes Wetterglas und dynamischer Himmel. Die Vorschau im Wetterglas-Reiter bleibt verfügbar.',livingplus:'Wie Lebendig, zusätzlich Reifbänder, Federwedel und Eisblumen in Wachstumsstufen, mehrstufiger Beschlag mit Laufspuren und Tauen zu Perlen. Benötigt mehr Rechenleistung.',auto:'Wählt Lebendig+ auf leistungsfähigen Geräten und wechselt bei zu niedriger Bildrate automatisch zu Lebendig.'};
 function engineDescription(c){const choice=c._weatherChoice||c._weatherEngine||'living';return ENGINE_TEXT[choice]+(choice==='auto'?' Aktuell: '+({living:'Lebendig',livingplus:'Lebendig+',classic:'Starr'})[c._weatherEngine||'living']+'.':'');}
 function weatherEngineContent(c){const mode=c._weatherChoice||c._weatherEngine||'living';const opts=[['classic','Starr','Classic Weather'],['living','Lebendig','Living Weather'],['livingplus','Lebendig+','Living+ Weather'],['auto','Automatisch','nach Geräteleistung']];return `<div class="aie-engine-section"><b>Wetterdarstellung</b><div class="aie-engine-switch" role="group" aria-label="Wetterdarstellung">${opts.map(([id,label,sub])=>`<button type="button" data-aie-engine="${id}" aria-pressed="${mode===id}"><strong>${label}</strong><small>${sub}</small></button>`).join('')}</div><p data-aie-engine-description>${engineDescription(c)}</p><small>Nur Darstellung · Speicherung pro Browser und Karte · AIE und Wetterjournal bleiben unverändert.</small></div>`;}
-function general(c,asset){return `<div class="info-section">${weatherEngineContent(c)}<div class="aie-setting"><span>Wetter-Icon-Größe</span><div class="aie-size-options">${WEATHER_SIZES.map(v=>`<button data-aie-weather-size="${v}" aria-pressed="${v===weatherIconSize(c)}">${WEATHER_SIZE_LABELS[v]}</button>`).join('')}</div><small>Langdruck auf ein Wetter-Icon wechselt alle Wetter-Icons.</small></div>${menuHome(asset)}`;}
+// V3.6.6: Gläserne Instrumente (operator): glass tiles so the sky effects glide on behind every instrument.
+function glassInstrumentsSetting(c){const on=glassInstrumentsOn(c);return `<div class="aie-setting aie-glass-instruments"><span>Gläserne Instrumente</span><div class="aie-size-options" role="group" aria-label="Gläserne Instrumente">${[['off','Aus'],['on','An']].map(([v,l])=>`<button type="button" data-aie-glass-instruments="${v}" aria-pressed="${(v==='on')===on}">${l}</button>`).join('')}</div><small>Instrumente aus Glas: Sterne, Sternschnuppen, Polarlichter und Wolken ziehen hinter allen Kacheln weiter. Wirkt mit Lebendig und Lebendig+; Speicherung pro Browser und Karte.</small></div>`;}
+function general(c,asset){return `<div class="info-section">${weatherEngineContent(c)}${glassInstrumentsSetting(c)}<div class="aie-setting"><span>Wetter-Icon-Größe</span><div class="aie-size-options">${WEATHER_SIZES.map(v=>`<button data-aie-weather-size="${v}" aria-pressed="${v===weatherIconSize(c)}">${WEATHER_SIZE_LABELS[v]}</button>`).join('')}</div><small>Langdruck auf ein Wetter-Icon wechselt alle Wetter-Icons.</small></div>${menuHome(asset)}`;}
 function recognitionContent(c){const preset=st(c,'input_select.wsp_aie_sensitivity')||'Normal',row=(label,id,html)=>`<div class="pf-row"><label class="pf-label" for="${id}">${label}</label><div class="pf-control">${html}</div></div>`,compact=(id,label)=>toggle(c,id,label).replace('class="aie-setting"','class="pf-row"').replace('<span>','<span class="pf-label">');return `<section class="premium-form" data-form="aie"><b>Atmospheric Intelligence Engine</b>${compact('input_boolean.wsp_aie_pause','AIE aktiv')}${compact('input_boolean.wsp_aie_effects_off','AIE steuert Wettereffekte')}<b class="pf-heading">Kommunikation · Heartbeat</b>${row('Heartbeat-Warnung (s)','aie-heartbeat-warn',`<input id="aie-heartbeat-warn" type="number" min="30" max="1800" step="10" data-aie-heartbeat="warn" value="${ESC(st(c,'input_number.wsp_heartbeat_warn')||120)}">`)}${row('Heartbeat Offline (s)','aie-heartbeat-offline',`<input id="aie-heartbeat-offline" type="number" min="60" max="3600" step="10" data-aie-heartbeat="offline" value="${ESC(st(c,'input_number.wsp_heartbeat_offline')||300)}">`)}<div class="pf-actions"><button data-aie-heartbeat-save>Heartbeat speichern</button></div><b class="pf-heading">Empfindlichkeit</b>${row('Empfindlichkeitsprofil','aie-sensitivity',`<select id="aie-sensitivity" data-aie-sensitivity>${['Normal','Gering','Hoch'].map(v=>`<option ${v===preset?'selected':''}>${v}</option>`).join('')}</select>`)}<div class="pf-actions"><button data-aie-save="sensitivity">Empfindlichkeit speichern</button></div><p>Diese Einstellungen gelten für die Wetterauswertung. Icon-Präferenzen werden getrennt pro Karte und HA-Benutzer in diesem Browser gespeichert.</p>${parameterContent(c)}<div class="pf-actions"><button data-aie-config-section="lightning">Gewittererkennung</button><button data-aie-config-section="parameters">Erweiterte Helfer und Effektwerte</button></div></section>`;}
 
 function managementContent(){return `<section class="me-group"><h3>Sicherung & Verwaltung</h3><div class="aie-menu-nav"><button data-aie-config-section="yaml">Import / Export</button><button data-aie-config-section="backup">Sicherung / Wiederherstellung</button><button data-aie-config-action="reinitialize">Quellen neu initialisieren …</button><button class="aie-action" data-aie-reset="all">Werkseinstellungen …</button></div><p>Quellenentwurf und Wiederherstellung ändern den produktiven Stand erst nach Bestätigung. Werkseinstellungen besitzen eine separate Sicherheitsabfrage.</p></section>`;}
@@ -209,7 +304,7 @@ function parameterContent(c){let preset=st(c,'input_select.wsp_aie_sensitivity')
 function effectContent(c){let over=parse(st(c,'input_text.wsp_aie_effects'));return `<div class="info-section">${c._coverageMarkup()}<section class="premium-form" data-form="effects"><b>Wettereffekte zuordnen</b><p>Automatisch verwendet die bestehende AIE-Zuordnung. Der globale Effekte-Schalter bleibt maßgeblich; die Visualisierung bestätigt keine Wetterlage.</p>${Object.entries(EFFECT_GROUPS).map(([k,l])=>`<div class="pf-row"><label class="pf-label" for="aie-effect-${k}">${l}</label><div class="pf-control"><select id="aie-effect-${k}" data-aie-effect="${k}">${Object.entries(EFFECT_LABELS).map(([id,label])=>`<option value="${id}" ${(over[k]||'auto')===id?'selected':''}>${label}</option>`).join('')}</select></div></div>`).join('')}<div class="pf-actions"><button class="aie-action" data-aie-save="effects">Effekte speichern</button></div></section></div>`;}
 
 function iconContent(c,asset,target='temperature'){const opts={...INSTRUMENTS,...Object.fromEntries(STATES.map(k=>[k,L(k)]))};if(!Object.hasOwn(opts,target))target='temperature';return iconLibrary(c,asset,target,opts);}
-function lightningDetails(c){const v=aieLightning(c),s=v.snapshot;if(!v.managed)return '';const status={disabled:'Deaktiviert',invalid_config:'Konfiguration ungültig',unavailable:'Quelle nicht verfügbar',ready:'Empfangsbereit',invalid_distance:'Entfernung ungültig',invalid_counter:'Zähler ungültig',no_event:'Zugeordnet · derzeit keine Blitzdaten'}[s.source_status]||'Nicht eingerichtet';return '<div class="info-section"><b>Externe Blitzerkennung</b><div class="aie-readings">'+[['Quelle',status],['Blitzaktivität',s.active===true?'Blitz im Radius':'Keine bestätigte Aktivität'],['Lokaler Kontext',s.context?.reason||'Keine Kontextangabe'],['Radius',s.radius_km==null?'—':fmt(s.radius_km)+' km'],['Nachlauf',s.timeout_minutes==null?'—':fmt(s.timeout_minutes)+' min'],['Letzte relevante Meldung',v.stamp?fmtTime(c,v.stamp*1000):'—'],['Entfernung der relevanten Meldung',s.last_near_km==null?'—':fmt(s.last_near_km)+' km'],['Azimut (optional)',s.last_near_azimuth==null?'—':fmt(s.last_near_azimuth)+'°']].map(([k,x])=>'<div><span>'+ESC(k)+'</span><b>'+ESC(x)+'</b></div>').join('')+'</div><p class="aie-quality">Nur Darstellungskriterien, keine Gewitterwarnung. Keine Meldung bedeutet nicht Gewitterfreiheit.</p></div>';}
+function lightningDetails(c){const v=aieLightning(c),s=v.snapshot;if(!v.managed)return '';const status={disabled:'Deaktiviert',invalid_config:'Konfiguration ungültig',unavailable:'Quelle vorübergehend nicht verfügbar',missing:'Entität fehlt in HA',ready:'Empfangsbereit',invalid_distance:'Entfernung ungültig',invalid_counter:'Zähler ungültig',no_event:'Bereit – wartet auf Blitzdaten'}[s.source_status]||'Nicht eingerichtet';return '<div class="info-section"><b>Externe Blitzerkennung</b><div class="aie-readings">'+[['Quelle',status],['Blitzaktivität',s.active===true?'Blitz im Radius':'Keine bestätigte Aktivität'],['Lokaler Kontext',s.context?.reason||'Keine Kontextangabe'],['Radius',s.radius_km==null?'—':fmt(s.radius_km)+' km'],['Nachlauf',s.timeout_minutes==null?'—':fmt(s.timeout_minutes)+' min'],['Letzte relevante Meldung',v.stamp?fmtTime(c,v.stamp*1000):'—'],['Entfernung der relevanten Meldung',s.last_near_km==null?'—':fmt(s.last_near_km)+' km'],['Azimut (optional)',s.last_near_azimuth==null?'—':fmt(s.last_near_azimuth)+'°']].map(([k,x])=>'<div><span>'+ESC(k)+'</span><b>'+ESC(x)+'</b></div>').join('')+'</div><p class="aie-quality">Nur Darstellungskriterien, keine Gewitterwarnung. Keine Meldung bedeutet nicht Gewitterfreiheit.</p></div>';}
 function sourcesContent(c,asset){return sensorOverview(c,asset)+lightningDetails(c);}
 function currentContent(c,asset,detail){let list=candidates(c),k=list[0];if(detail&&list.includes(detail))list=[detail,...list.filter(v=>v!==detail)];return `<div class="aie-current-cards">${list.slice(0,6).map(v=>`<div><img src="${src(c,asset,v)}" alt=""><b data-live-weather-label="${v}">${ESC(liveLabel(c,v))}</b><small>${ESC(WEATHER_DETAILS[v]||type(v))}</small></div>`).join('')}</div><div class="info-section"><b>Aktueller Hauptzustand: <span data-aie-current-label>${ESC(liveLabel(c,k))}</span></b><p>${ESC(explanation(detail||k))}</p>${list.some(v=>solarKinds.has(v))?solarDetail(c):''}${readings(c)}</div>`}
 function analysisContent(c){return `<div class="info-section"><b>Warum dieser Zustand?</b>${candidates(c).map(k=>`<p><b data-live-weather-label="${k}">${ESC(liveLabel(c,k))}</b> · ${ESC(WEATHER_DETAILS[k]||type(k))}<br>${ESC(explanation(k))}</p>`).join('')}${candidates(c).some(k=>solarKinds.has(k))?solarDetail(c):''}${readings(c)}<p>Die Zustände sind lokal abgeleitete Indizien. Die WS90 misst keine Sichtweite, Bodentemperatur oder Niederschlagsphase.</p></div>`}
@@ -223,6 +318,7 @@ function updateIcons(c,asset){aieUpdate(c,asset);for(const n of c.shadowRoot.que
 async function savePref(c,asset,fn){writeIconPreferences(c,fn);updateIcons(c,asset);}
 export async function aieClick(c,b,asset){const d=b.dataset,root=c.shadowRoot,m=root.querySelector('.menu');if(skyEffectsClick(c,b))return true;try{
  if(d.aieHeartbeatSave!==undefined){const warn=Number(m.querySelector('[data-aie-heartbeat=warn]').value),offline=Number(m.querySelector('[data-aie-heartbeat=offline]').value);if(!Number.isFinite(warn)||!Number.isFinite(offline)||warn<30||warn>1800||offline<60||offline<warn+10||offline>3600)throw Error('Offline muss über Warnung liegen; gültige Bereiche beachten.');if(!await centralHelperGroup(c,{heartbeat_warn:warn,heartbeat_offline:offline})){await service(c,'input_number.wsp_heartbeat_warn','set_value',{value:warn});await service(c,'input_number.wsp_heartbeat_offline','set_value',{value:offline});}feedback(c,'Heartbeat-Schwellen gespeichert.');return true;}
+ if(d.aieGlassInstruments){setGlassInstruments(c,d.aieGlassInstruments==='on');for(const n of m.querySelectorAll('[data-aie-glass-instruments]'))n.setAttribute('aria-pressed',String((n.dataset.aieGlassInstruments==='on')===glassInstrumentsOn(c)));feedback(c,'Gläserne Instrumente '+(glassInstrumentsOn(c)?'an':'aus')+'.');return true;}
  if(d.aieWeatherSize){setWeatherIconSize(c,asset,d.aieWeatherSize);for(const n of m.querySelectorAll('[data-aie-weather-size]'))n.setAttribute('aria-pressed',String(n.dataset.aieWeatherSize===weatherIconSize(c)));feedback(c,'Wetter-Icon-Größe gespeichert.');return true;}
  if(d.aieOpen!==undefined){if(c._weatherPressUntil>Date.now()){c._weatherPressUntil=0;return true;}const main=b.classList.contains('aie-primary')&&d.aieOpen===aieState(c);aieDialog(c,asset,main?'journal':'current',d.aieOpen);return true;}
  if(d.diagGear!==undefined){aieDialog(c,asset,'settings');return true;}

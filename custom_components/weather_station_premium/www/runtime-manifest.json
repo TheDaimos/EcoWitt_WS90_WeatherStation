@@ -13,8 +13,8 @@
       "sha256": "165e6c2666f0c3f068fe4b67989bb5daab0830816d6dd891270da41451439a85"
     },
     "aie.js": {
-      "bytes": 64619,
-      "sha256": "35c1acc10b80bc8e46dc99d4e664cd0660eaa9b9236143960586dcd0c55b7a08"
+      "bytes": 75424,
+      "sha256": "cd276b9c61d028e961eedba62d3241bddb7d1e84d3ac4c70fd0640e348d98a8a"
     },
     "assets/aie-01-barometer-analog-hpa.webp": {
       "bytes": 85832,
@@ -720,6 +720,14 @@
       "bytes": 199442,
       "sha256": "42e3cfede59be63db8dc52030abddd38c15385825b9415c9bb78cc0d6026f977"
     },
+    "assets/astronomy/emblems/moon-emblem.webp": {
+      "bytes": 71920,
+      "sha256": "c97720404ac1c3402edcd4b393b0c7ed3c927b29a12b849e70295ba3d1cde1c8"
+    },
+    "assets/astronomy/emblems/sun-emblem.webp": {
+      "bytes": 98456,
+      "sha256": "6b6482db08a9164e92df06fa847d8108f6f103b1ba8e9e31b98df83e9e88d394"
+    },
     "assets/ck-logo.webp": {
       "bytes": 44912,
       "sha256": "06494891eab4ee0a56971dd7f505da083a2c4b004d87a8c780afae3ae69c3e51"
@@ -848,6 +856,10 @@
       "bytes": 234576,
       "sha256": "1ab221299a32c1658922297cef622e5e9ba314b55d8ade597aa580b99c54df6b"
     },
+    "assets/wsp-brand-lockup.webp": {
+      "bytes": 184050,
+      "sha256": "78ea6abb3f38f21717497f5585e2e00995fe8b283743758f2902fdccdaefdf8c"
+    },
     "assets/wsp-header-emblem.webp": {
       "bytes": 5444,
       "sha256": "c84ed7f40c05eae2ec7ce20c90487f962581689e6054b587d250443672de287f"
@@ -861,24 +873,24 @@
       "sha256": "ace5a822398797091fccc21137e76afb980a77e86a445087c9eaeee3fbda85ee"
     },
     "compass.js": {
-      "bytes": 15085,
-      "sha256": "691702d5f259819ac4b329e05002a8d89bb48ad76cf33c6cde8f79376dae7795"
+      "bytes": 28806,
+      "sha256": "03060915b8b7550ac7f4d2e4af52678261f765fc10ed5359212ff985a66c1c4a"
     },
     "configuration-center.js": {
-      "bytes": 49593,
-      "sha256": "228d2a730c523be1d2172356fff4863fc758c698c01dd9de988860e6e56cc6c9"
+      "bytes": 63073,
+      "sha256": "ec316d0710ce70881914cd7c7618cfbcfab9b8c2f8cc7a37f9a27181e5911854"
     },
     "configuration-model.js": {
-      "bytes": 24021,
-      "sha256": "e3cde2c5dedc4c7ed442e08b18cf461dcb890563ed700dc76c36850c05ac39b7"
+      "bytes": 24145,
+      "sha256": "864d63e7c516c15668b23b707061bcb03ae0d04a928faa350247bf9d27e7c619"
     },
     "diagnostics.js": {
       "bytes": 27944,
       "sha256": "f9c11f7cdfbf081ba17408274c0f37b8e2b0c0e57bc1322acf77172a69a89176"
     },
     "glass-window.js": {
-      "bytes": 15218,
-      "sha256": "b4e52e20f9f583b8aff87cf5c6361dc2b7dbf0546ed01a866ac3bffff4a28f82"
+      "bytes": 129329,
+      "sha256": "d02f81d46f31605286e94e2c16a55328887f4a6a02a26b8a875baca02ae02312"
     },
     "history.js": {
       "bytes": 7181,
@@ -913,12 +925,12 @@
       "sha256": "113375bcbedaa9909942b95e67508218c3220c6fb03bc986c1391cdf5a6955af"
     },
     "sensor-ui.js": {
-      "bytes": 5480,
-      "sha256": "14760d106a0d5e7a47f9f18009c0ad86f95eb252b8b53768d28dac03f8ba6cd4"
+      "bytes": 7106,
+      "sha256": "13c76a031beeba1a9fdf763d05804e60f1d5deceb5bf120e11aedeec0129b0a9"
     },
     "sensor-visibility.js": {
-      "bytes": 13657,
-      "sha256": "8129f5c633e0a1e2dd98e777cf3da5aa7a57cb7b9095de9374b7c9c95eacdbd5"
+      "bytes": 14088,
+      "sha256": "57e9471340148181893f25de3e78ad15c29724d4c7583a245b6c03eecbdb7dc5"
     },
     "sky-evidence.js": {
       "bytes": 948,
@@ -941,8 +953,8 @@
       "sha256": "e005f6070d5317f669b0febe9240ca108b18faa2d22df9b19cda616c65004646"
     },
     "weather-astro.js": {
-      "bytes": 53847,
-      "sha256": "d3a7663fca1364621bdac75cb4167f7adc082af00e07a4a90d938e1e42897a6d"
+      "bytes": 53848,
+      "sha256": "df462433d9778de4b7bbe4ef1e0809ef7733c45fad75bf78f23adca82552563a"
     },
     "weather-catalog.js": {
       "bytes": 4361,
@@ -953,27 +965,27 @@
       "sha256": "39694df79a669a6f36340ee376a6f8ed1fd1bce4ffb62ab9c649129632b69b53"
     },
     "weather-effects-extras.js": {
-      "bytes": 42690,
-      "sha256": "7c1c348c5c5524b645509f7ad4a9b7ade4f641757341f19ae30fec8eec2080cf"
+      "bytes": 42691,
+      "sha256": "2edbe256eecffc3d39d1c88c20ba185d8a375695dc9e370bfd01c15b6d8954b5"
     },
     "weather-effects-plus.js": {
-      "bytes": 16952,
-      "sha256": "611d3e315fc2130763c48b580efde46b1ae38e2de491358c64985fd870ef039b"
+      "bytes": 16953,
+      "sha256": "3e724c06d88c6936487f25b2f1c9cf56b72bb11f4acf9355212bd17150e2cecb"
     },
     "weather-effects.js": {
-      "bytes": 60288,
-      "sha256": "865ff9fad39833e68e78fdceab6b5bb940a101c484de47385ca66a449cfe863e"
+      "bytes": 60907,
+      "sha256": "54dc8954865be1e6658237909cc4a7e6ba3174092a5aa40db0dd43740bd7477f"
     },
     "weather-station-premium.js": {
-      "bytes": 177807,
-      "sha256": "fc5fbc252add50f2fb9d08f9ac2dcf62c87ad64342a0a6de7bd7a9b711fb8da5"
+      "bytes": 178306,
+      "sha256": "557ac0fa83e4c4934cae1bb7acf016aed79fb6c3385c87830e56f95937da3744"
     }
   },
-  "frontend_version": "3.5.6",
+  "frontend_version": "3.6.20",
   "golden_master_commit": "ba51dd16065685624babee04e18d0af2969af9d5",
   "meteorological_reference_version": "2.4.0",
   "release_channel": "final",
-  "source_commit": "cfd8936543d141c9834eda0f365f0b9d6ab98ef0",
-  "source_of_truth": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub@cfd8936543d141c9834eda0f365f0b9d6ab98ef0:frontend/",
+  "source_commit": "a21dc68b67102630f224307cdc67f9c0b5a88562",
+  "source_of_truth": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub@a21dc68b67102630f224307cdc67f9c0b5a88562:frontend/",
   "sunrise_context_version": "3.0.8"
 }
