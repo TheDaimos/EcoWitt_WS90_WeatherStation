@@ -200,6 +200,14 @@
         "reported": "Ja das tun sie",
         "scope": "Four temperature detail statistics displayed side by side in one row on tested device; asynchronous arrival scenario not separately reproduced.",
         "date": "2026-12-10"
+      },
+      "detail_chart_persistence": {
+        "status": "passed",
+        "version": "3.6.20 DEV",
+        "device": "iPad (conversation context)",
+        "reported": "Ja",
+        "scope": "Enlarged temperature history remains enlarged after page reload and reopening temperature detail.",
+        "date": "2026-12-10"
       }
     },
     "redistribution_review": null,
