@@ -1,0 +1,41 @@
+{
+  "version": "3.7.9",
+  "phase": "isolated-preparation",
+  "source": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+    "branch": "develop/v3.7",
+    "sha": "8916f923d03478a413a3aa9c306876241c445e2a",
+    "ci_run": 48871069027,
+    "attempt": 2,
+    "status": "in_progress",
+    "previous_attempt": "18 WebKit desktop layout failures reported by operator from Claude; full QA not yet green"
+  },
+  "destination": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation",
+    "base": "0013703eddbc4ffb2ee1a7c171ad201e1d9b56d3",
+    "branch": "release-preparation/v3.7.9",
+    "current_final": "3.6.20"
+  },
+  "authorization": {
+    "preparation": true,
+    "publication": true,
+    "basis": "Operator: Finalisierung abschließen; publication conditional on successful quality gates",
+    "device_acceptance": "not separately evidenced for exact V3.7.9",
+    "redistribution_review": "pending exact source review",
+    "release_notes": "draft"
+  },
+  "superseded": {
+    "version": "3.7.7",
+    "rehearsal_run": 48853799322,
+    "conclusion": "success",
+    "artifact": 16558624201,
+    "valid_for_new_release": false
+  },
+  "blockers": [
+    "DEV full QA pending",
+    "Exact V3.7.9 FINAL rehearsal and full regression",
+    "Device evidence and new module redistribution review",
+    "Verified archives before promotion and publish"
+  ],
+  "next_action": "Check DEV attempt 2 and exact source; independent read-only rehearsal; no main changes before gates."
+}
