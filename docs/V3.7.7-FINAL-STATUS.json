@@ -1,0 +1,70 @@
+{
+  "version": "3.7.7",
+  "phase": "isolated-preparation",
+  "source": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+    "branch": "develop/v3.7",
+    "sha": "406141d4edb9a44082f29e60f672595a80af09c4",
+    "ci_run": 48853153992,
+    "ci_status": "in_progress",
+    "ci_conclusion": null
+  },
+  "destination": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation",
+    "base": "0013703eddbc4ffb2ee1a7c171ad201e1d9b56d3",
+    "branch": "release-preparation/v3.7.7",
+    "current_final": "3.6.20"
+  },
+  "legal": [
+    {
+      "path": "LICENSE",
+      "source_blob": "0e3e7be4d0dbdad67f710eba5568b306d0aa4f77",
+      "final_blob": "0e3e7be4d0dbdad67f710eba5568b306d0aa4f77",
+      "match": true
+    },
+    {
+      "path": "LICENSE.md",
+      "source_blob": "0e3e7be4d0dbdad67f710eba5568b306d0aa4f77",
+      "final_blob": "0e3e7be4d0dbdad67f710eba5568b306d0aa4f77",
+      "match": true
+    },
+    {
+      "path": "AUTHORS.md",
+      "source_blob": "4030ce3d1dd57b7c36a0246f031ac63841a4dc81",
+      "final_blob": "4030ce3d1dd57b7c36a0246f031ac63841a4dc81",
+      "match": true
+    },
+    {
+      "path": "COPYRIGHT.md",
+      "source_blob": "e18745df59f3c38b73f4e44d2868d97dbe3e781a",
+      "final_blob": "e18745df59f3c38b73f4e44d2868d97dbe3e781a",
+      "match": true
+    },
+    {
+      "path": "BRANDING.md",
+      "source_blob": "ea0d30bd63427f84bfbfa03d5da4abd41e2075ac",
+      "final_blob": "ea0d30bd63427f84bfbfa03d5da4abd41e2075ac",
+      "match": true
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "source_blob": "4ef9913a6e2aebecbb2cf89171b472269e91b5f5",
+      "final_blob": "4ef9913a6e2aebecbb2cf89171b472269e91b5f5",
+      "match": true
+    }
+  ],
+  "authorization": {
+    "preparation": true,
+    "publication": false,
+    "device_acceptance": "pending exact version evidence",
+    "redistribution_review": "pending new fireworks code review",
+    "release_notes": "draft"
+  },
+  "blockers": [
+    "DEV full QA pending",
+    "Exact candidate QA and demo compatibility (portable demo excludes fireworks)",
+    "Real device acceptance and explicit publication authorization",
+    "PRE_MERGE and Golden readback"
+  ],
+  "next_action": "Read-only transfer and isolated candidate rehearsal; do not touch main, DEV, tags or release until gates are satisfied."
+}
