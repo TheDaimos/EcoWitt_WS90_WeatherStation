@@ -29,7 +29,7 @@ def png(raw):
     return list(struct.unpack(">II",raw[16:24]))
 def verify():
     root=Path.cwd()
-    check(os.environ.get("GITHUB_REPOSITORY")==DEST and os.environ.get("GITHUB_REF") in ("refs/heads/main","refs/heads/release-preparation/first-final"),"wrong repository/ref")
+    check(os.environ.get("GITHUB_REPOSITORY")==DEST and os.environ.get("GITHUB_REF") in ("refs/heads/main","refs/heads/release-preparation/v3.7.7"),"wrong repository/ref")
     dest=os.environ["GITHUB_SHA"]
     check(git(root,"rev-parse","HEAD").decode().strip()==dest,"destination SHA mismatch")
     req=json.loads((Path(sys.argv[2]) if len(sys.argv)>2 else root/".github/release-control/dry-run.json").read_text())
