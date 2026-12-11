@@ -1,0 +1,48 @@
+name: WSP V3.7.7 FINAL read-only rehearsal
+on:
+  push:
+    branches: [release-preparation/v3.7.7]
+    paths:
+      - '.github/release-tools/**'
+      - '.github/release-control/prepare.json'
+      - '.github/workflows/wsp-v377-rehearsal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wsp-v377-preparation-rehearsal
+  cancel-in-progress: false
+jobs:
+  rehearsal:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.7.7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm non-promotable request
+        run: |
+          python -c "import json; r=json.load(open('.github/release-control/prepare.json')); assert r['mode']=='rehearsal' and not r['operator_acceptance'] and not r['redistribution_review'] and not r['release_notes_approved'] and r['license_sha256'] is None"
+      - name: Transfer exact SHA and prepare candidate in isolated clone
+        run: python -B .github/release-tools/candidate.py prepare "$RUNNER_TEMP/wsp-candidate"
+      - name: Execute candidate checks and local promotion rehearsal
+        run: python -B .github/release-tools/candidate.py exercise "$RUNNER_TEMP/wsp-candidate"
+      - name: Verify repository remains untouched
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-V3.7.7-REHEARSAL-NOT-FOR-PROMOTION
+          path: ${{ runner.temp }}/wsp-candidate/evidence/
+          if-no-files-found: warn
+          retention-days: 30
