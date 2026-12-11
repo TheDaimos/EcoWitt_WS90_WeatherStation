@@ -1,14 +1,23 @@
 {
   "version": "3.7.9",
-  "phase": "isolated-preparation",
+  "phase": "blocked-dev-regression",
   "source": {
     "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
     "branch": "develop/v3.7",
     "sha": "8916f923d03478a413a3aa9c306876241c445e2a",
     "ci_run": 48871069027,
     "attempt": 2,
-    "status": "in_progress",
-    "previous_attempt": "18 WebKit desktop layout failures reported by operator from Claude; full QA not yet green"
+    "status": "completed",
+    "previous_attempt": "18 WebKit desktop layout failures reported by operator from Claude; full QA not yet green",
+    "conclusion": "failure",
+    "qa_artifact": 16578885303,
+    "qa_artifact_digest": "sha256:24c930d25eb68828cda0732e66725fb2cc0f469b737306f5e76d82c61589f1d2",
+    "attempt2_failures": {
+      "layout_return": 21,
+      "carousel_overlap": 3,
+      "total": 24,
+      "scope": "WebKit full layout suite; Chromium executed suites passed; subsequent suites not reached"
+    }
   },
   "destination": {
     "repository": "TheDaimos/EcoWitt_WS90_WeatherStation",
@@ -32,10 +41,20 @@
     "valid_for_new_release": false
   },
   "blockers": [
-    "DEV full QA pending",
-    "Exact V3.7.9 FINAL rehearsal and full regression",
+    "DEV full WebKit layout QA failed twice",
+    "Extended exact FINAL QA",
     "Device evidence and new module redistribution review",
-    "Verified archives before promotion and publish"
+    "Verified actual PRE_MERGE and Golden archives"
   ],
-  "next_action": "Check DEV attempt 2 and exact source; independent read-only rehearsal; no main changes before gates."
+  "next_action": "Claude owns DEV diagnosis; isolate reference comparison without product changes or weakened assertions. Re-pin after corrected full DEV QA.",
+  "rehearsal": {
+    "run": 48886310382,
+    "conclusion": "success",
+    "candidate": "0d95e73d85cf814add39f2ab010fc4a9113ffb13",
+    "artifact": 16572854282,
+    "artifact_digest": "sha256:804597bad329571a51df03f0b9d85f6fb134bc95c1c3ebf84f996a27178f98f9",
+    "install_sha256": "12f017800df03750624881873246f4830437e8b38af9dc9bba69c9b78f4c7c0a",
+    "ha_tests": 18,
+    "scope": "isolated baseline smoke, not full QA, not promotable"
+  }
 }
