@@ -1,0 +1,40 @@
+name: WSP V3.7.13 current FINAL safety archive
+on:
+  push:
+    branches: [release-preparation/v3.7.13]
+    paths: ['.github/workflows/wsp-v3713-baseline-archive.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Archive current published FINAL baseline without changing refs
+        run: |
+          python -B - <<'PY'
+          import sys, os, json
+          from pathlib import Path
+          sys.path.insert(0,'.github/release-tools')
+          from candidate import archive, check, git, write
+          base='0013703eddbc4ffb2ee1a7c171ad201e1d9b56d3'
+          root=Path.cwd()
+          check(git(root,'ls-remote','origin','refs/heads/main').decode().split()[0]==base,'main changed')
+          out=Path(os.environ['RUNNER_TEMP'])/'baseline-archive';out.mkdir()
+          a=archive(root,base,out,'PRE_FINALIZATION','3.7.13')
+          write(out/'BASELINE.json',{'status':'PASS','baseline':base,'archive':a,'scope':'published FINAL baseline before control changes; actual PRE_MERGE must match actual prepare base'})
+          print(json.dumps(a,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-V3.7.13-BASELINE-SAFETY-ARCHIVE
+          path: ${{ runner.temp }}/baseline-archive/
+          if-no-files-found: error
+          retention-days: 90
