@@ -1,0 +1,71 @@
+name: WSP V3.7.13 exact DEV QA in FINAL workspace
+on:
+  push:
+    branches: [release-preparation/v3.7.13]
+    paths: ['.github/workflows/wsp-v3713-dev-qa.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qa:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.7.13'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      WSP_QA: full
+      GITHUB_TOKEN: ${{ github.token }}
+      SOURCE_SHA: c550f19a05b1b34a32057b232a868121248a1636
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: TheDaimos/EcoWitt_WS90_WeatherStation_Pub
+          ref: c550f19a05b1b34a32057b232a868121248a1636
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Confirm exact source and current DEV head
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git ls-remote origin refs/heads/develop/v3.7 | cut -f1)" = "$SOURCE_SHA"
+          test "$(cat VERSION)" = '3.7.13 DEV'
+      - name: Install original HA and pinned browser harness
+        run: |
+          python -m pip install aiohttp playwright==1.65.3 Pillow==12.3.0 PyYAML==6.0.3 -r tests/integration/requirements.txt -r frontend/tests/requirements.txt
+          python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
+          python -m playwright install --with-deps chromium webkit
+          python -m pip freeze > "$RUNNER_TEMP/qa-environment.txt"
+      - name: Fetch pinned original DRA
+        run: python tools/fetch-v300-dra.py
+      - name: Execute unmodified full DEV QA
+        run: python -B tools/test-v350.py
+      - name: Build exact verified delivery
+        run: python -B tools/build-v350-delivery.py
+      - name: Confirm source still current
+        run: test "$(git ls-remote origin refs/heads/develop/v3.7 | cut -f1)" = "$SOURCE_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-V3.7.13-EXACT-DEV-QA
+          path: |
+            deliveries/V3.7.13/qa/
+            ${{ runner.temp }}/qa-environment.txt
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-V3.7.13-EXACT-DEV-DELIVERY
+          path: |
+            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-DEV.zip
+            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-DEV-Demo.html
+            deliveries/V3.7.13/Weather-Station-Premium-V3.7.13-Previews.zip
+            deliveries/V3.7.13/INSTALLATION.md
+            deliveries/V3.7.13/BEISPIEL.yaml
+            deliveries/V3.7.13/TESTS.md
+            deliveries/V3.7.13/SHA256SUMS.json
+          if-no-files-found: error
+          retention-days: 90
