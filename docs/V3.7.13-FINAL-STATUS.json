@@ -29,7 +29,9 @@
     "delta": "documentation + five test comment lines only",
     "playwright": "1.65.3",
     "webkit": 2388,
-    "chromium": 1255
+    "chromium": 1255,
+    "exact_qa_run": 49026999272,
+    "exact_qa_status": "in_progress"
   },
   "destination": {
     "branch": "release-preparation/v3.7.13",
@@ -44,13 +46,25 @@
   },
   "blockers": [
     "Exact full DEV QA",
-    "Exact extended FINAL QA",
     "Device evidence and rights review",
-    "PRE_MERGE and Golden independent verification"
+    "PRE_MERGE and Golden independent verification",
+    "Extended QA on exact candidate runtime"
   ],
   "previous_rehearsals": {
     "v379": 48886310382,
     "v377": 48853799322
   },
-  "no_dev_writes": true
+  "no_dev_writes": true,
+  "rehearsal": {
+    "run": 49026972098,
+    "conclusion": "success",
+    "candidate": "6c6ece27c038c3fd1c03de9a6b7c22aa30b7014b",
+    "artifact": 16639256796,
+    "digest": "sha256:60d07b93ba06325bb907a25a3d2d21c283e9001230d29ca724028b0ed2dd9f82",
+    "install_sha256": "6edc3f48f1894462712e12249f4276b13c2e22fd691925edac135db9adeeb435",
+    "integration_files": 296,
+    "runtime_files": 258,
+    "ha_tests": 18,
+    "scope": "isolated, not promotable"
+  }
 }
