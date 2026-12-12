@@ -46,19 +46,14 @@
       "previous_version": "3.7.10",
       "previous_version_operator_report": "fully tested",
       "current_version": "3.7.13 DEV",
-      "confirmed_checklist": [
-        "One-Pager return layout",
-        "sun/moon field height",
-        "light phase label without flicker",
-        "general operation"
+      "operator_statement": "Der Rest funktioniert hervorragend, lediglich das Karussell und die Sprüche konnten nicht verproben werden.",
+      "confirmed": "All other requested device checks reported working very well, including One-Pager return, sky field height, light phase and general operation.",
+      "not_tested": [
+        "weather carousel",
+        "weather sayings/mottos"
       ],
-      "not_confirmed": [
-        "carousel repeated rotation/settling",
-        "weather words under relevant weather conditions"
-      ],
-      "operator_statement": "Wir haben gerade keine Wetterereignisse. Dokumentiere dies gerne eine Stillstand oder Ablehnung rechtenfertigt dies nicht",
-      "decision": "Absence of natural weather events is not a release blocker by itself; use simulated QA evidence, explicitly distinguish unobserved live weather from passed device checks. No blanket device acceptance or carousel pass inferred.",
-      "scope": "4 of 6 checklist controls selected; operator reports full 3.7.10 test; no actual natural weather event observed."
+      "natural_weather": "No relevant weather events currently observed.",
+      "decision": "Operator explicitly directs that absence of natural events must not stop or reject finalization. Treat as scoped device acceptance with two untested items, require automated coverage; do not claim those were tested on physical devices."
     },
     "redistribution_review": "six legal blobs unchanged; fireworks provenance review pending"
   },
@@ -66,7 +61,7 @@
     "Exact full DEV QA",
     "PRE_MERGE and Golden independent verification",
     "Extended QA on exact candidate runtime",
-    "Review remaining carousel evidence and fireworks redistribution provenance; natural weather occurrence not required"
+    "Automated carousel and weather words/motto coverage; fireworks redistribution provenance review"
   ],
   "previous_rehearsals": {
     "v379": 48886310382,
@@ -84,5 +79,15 @@
     "runtime_files": 258,
     "ha_tests": 18,
     "scope": "isolated, not promotable"
+  },
+  "dev_qa": {
+    "run": 49026999272,
+    "status": "in_progress",
+    "conclusion": null
+  },
+  "extended_qa": {
+    "run": 49028390280,
+    "status": "in_progress",
+    "conclusion": null
   }
 }
