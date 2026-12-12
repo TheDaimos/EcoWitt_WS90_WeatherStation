@@ -1,0 +1,56 @@
+{
+  "version": "3.7.13",
+  "phase": "isolated-qa",
+  "source": {
+    "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
+    "branch": "develop/v3.7",
+    "sha": "c550f19a05b1b34a32057b232a868121248a1636",
+    "previous_run": 49005855647,
+    "previous_sha": "4bd2c55d2eada45d63bb38b6ba9c61992df35b97",
+    "previous_conclusion": "failure",
+    "previous_failure": "DEV changed during publication",
+    "previous_browser_checks": {
+      "chromium": {
+        "effects": 129,
+        "browser": 184,
+        "layout": 271,
+        "instruments": 166,
+        "v37": 36
+      },
+      "webkit": {
+        "effects": 129,
+        "browser": 184,
+        "layout": 271,
+        "instruments": 165,
+        "v37": 36
+      }
+    },
+    "previous_ha_checks": 18,
+    "delta": "documentation + five test comment lines only",
+    "playwright": "1.65.3",
+    "webkit": 2388,
+    "chromium": 1255
+  },
+  "destination": {
+    "branch": "release-preparation/v3.7.13",
+    "base": "0013703eddbc4ffb2ee1a7c171ad201e1d9b56d3",
+    "current_final": "3.6.20"
+  },
+  "authorization": {
+    "preparation": true,
+    "publication_after_gates": true,
+    "device_acceptance": "pending exact-version evidence",
+    "redistribution_review": "six legal blobs unchanged; fireworks provenance review pending"
+  },
+  "blockers": [
+    "Exact full DEV QA",
+    "Exact extended FINAL QA",
+    "Device evidence and rights review",
+    "PRE_MERGE and Golden independent verification"
+  ],
+  "previous_rehearsals": {
+    "v379": 48886310382,
+    "v377": 48853799322
+  },
+  "no_dev_writes": true
+}
