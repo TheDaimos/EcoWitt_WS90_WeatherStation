@@ -1,6 +1,6 @@
 {
   "version": "3.7.13",
-  "phase": "isolated-qa",
+  "phase": "extended-final-qa",
   "source": {
     "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
     "branch": "develop/v3.7",
@@ -31,7 +31,8 @@
     "webkit": 2388,
     "chromium": 1255,
     "exact_qa_run": 49026999272,
-    "exact_qa_status": "in_progress"
+    "exact_qa_status": "completed",
+    "exact_qa_conclusion": "success"
   },
   "destination": {
     "branch": "release-preparation/v3.7.13",
@@ -58,7 +59,6 @@
     "redistribution_review": "six legal blobs unchanged; fireworks provenance review pending"
   },
   "blockers": [
-    "Exact full DEV QA",
     "PRE_MERGE and Golden independent verification",
     "Extended QA on exact candidate runtime",
     "Automated carousel and weather words/motto coverage; fireworks redistribution provenance review"
@@ -82,8 +82,34 @@
   },
   "dev_qa": {
     "run": 49026999272,
-    "status": "in_progress",
-    "conclusion": null
+    "status": "completed",
+    "conclusion": "success",
+    "groups": 27,
+    "ha": 18,
+    "words": 36,
+    "artifact": 16641920665,
+    "digest": "sha256:d6c9ff61f48b815bc539b2921c11b7884c5715ef0f2e747963ebad972701d816",
+    "delivery_artifact": 16642120233,
+    "delivery_digest": "sha256:3c4b82778c2d5c0bb7580ed2a41aeae30eaae77781be9afc59de81650515a16a",
+    "browser": {
+      "chromium": {
+        "effects": 129,
+        "browser": 184,
+        "layout": 271,
+        "instruments": 166,
+        "v37": 36
+      },
+      "webkit": {
+        "effects": 129,
+        "browser": 184,
+        "layout": 271,
+        "instruments": 165,
+        "v37": 36
+      }
+    },
+    "dra_remote": "passed",
+    "offline_demo": "passed",
+    "source_confirmed_current": true
   },
   "extended_qa": {
     "run": 49028390280,
