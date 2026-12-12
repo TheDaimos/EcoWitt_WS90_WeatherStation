@@ -1,0 +1,59 @@
+name: WSP V3.7.13 extended exact-install FINAL QA
+on:
+  push:
+    branches: [release-preparation/v3.7.13]
+    paths: ['.github/workflows/wsp-v3713-extended-qa.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'TheDaimos/EcoWitt_WS90_WeatherStation' && github.ref == 'refs/heads/release-preparation/v3.7.13'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch and verify exact rehearsal evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          r=os.environ['GITHUB_REPOSITORY']
+          j=json.loads(subprocess.check_output(['gh','api',f'repos/{r}/actions/runs/49026972098']))
+          assert j['head_sha']=='b7e9f4165be0c1da9958e1afd1061f2cb0d36922' and j['conclusion']=='success'
+          a=json.loads(subprocess.check_output(['gh','api',f'repos/{r}/actions/artifacts/16639256796']))
+          assert a['digest']=='sha256:60d07b93ba06325bb907a25a3d2d21c283e9001230d29ca724028b0ed2dd9f82' and not a['expired']
+          subprocess.run(['gh','run','download','49026972098','--repo',r,'--name','WSP-V3.7.13-REHEARSAL-NOT-FOR-PROMOTION','--dir',os.environ['RUNNER_TEMP']+'/rehearsal-evidence'],check=True)
+          q=json.load(open(os.environ['RUNNER_TEMP']+'/rehearsal-evidence/PREPARE.json'))
+          assert q['candidate_sha']=='6c6ece27c038c3fd1c03de9a6b7c22aa30b7014b'
+          assert q['install']['sha256']=='6edc3f48f1894462712e12249f4276b13c2e22fd691925edac135db9adeeb435'
+          PY
+      - name: Install pinned browser harness
+        run: |
+          git init "$RUNNER_TEMP/qa-requirements"
+          git -C "$RUNNER_TEMP/qa-requirements" fetch --no-tags --depth=1 https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub.git c550f19a05b1b34a32057b232a868121248a1636
+          test "$(git -C "$RUNNER_TEMP/qa-requirements" rev-parse FETCH_HEAD)" = c550f19a05b1b34a32057b232a868121248a1636
+          git -C "$RUNNER_TEMP/qa-requirements" show FETCH_HEAD:frontend/tests/requirements.txt > "$RUNNER_TEMP/browser-requirements.txt"
+          git -C "$RUNNER_TEMP/qa-requirements" show FETCH_HEAD:tests/integration/requirements.txt > "$RUNNER_TEMP/integration-requirements.txt"
+          python -m pip install aiohttp playwright==1.65.3 Pillow==12.3.0 PyYAML==6.0.3 -r "$RUNNER_TEMP/browser-requirements.txt" -r "$RUNNER_TEMP/integration-requirements.txt"
+          python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
+          python -m pip freeze
+          python -m playwright install --with-deps chromium webkit
+      - name: Test exact archived FINAL install
+        run: python -B .github/release-tools/extended-v3713-qa.py "$RUNNER_TEMP/extended-work" "$RUNNER_TEMP/rehearsal-evidence" "$RUNNER_TEMP/extended-results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WSP-V3.7.13-extended-FINAL-QA
+          path: ${{ runner.temp }}/extended-results/
+          if-no-files-found: warn
+          retention-days: 30
