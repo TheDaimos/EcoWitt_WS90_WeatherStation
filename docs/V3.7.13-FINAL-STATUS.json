@@ -41,14 +41,32 @@
   "authorization": {
     "preparation": true,
     "publication_after_gates": true,
-    "device_acceptance": "pending exact-version evidence",
+    "device_acceptance": {
+      "date": "2026-12-12",
+      "previous_version": "3.7.10",
+      "previous_version_operator_report": "fully tested",
+      "current_version": "3.7.13 DEV",
+      "confirmed_checklist": [
+        "One-Pager return layout",
+        "sun/moon field height",
+        "light phase label without flicker",
+        "general operation"
+      ],
+      "not_confirmed": [
+        "carousel repeated rotation/settling",
+        "weather words under relevant weather conditions"
+      ],
+      "operator_statement": "Wir haben gerade keine Wetterereignisse. Dokumentiere dies gerne eine Stillstand oder Ablehnung rechtenfertigt dies nicht",
+      "decision": "Absence of natural weather events is not a release blocker by itself; use simulated QA evidence, explicitly distinguish unobserved live weather from passed device checks. No blanket device acceptance or carousel pass inferred.",
+      "scope": "4 of 6 checklist controls selected; operator reports full 3.7.10 test; no actual natural weather event observed."
+    },
     "redistribution_review": "six legal blobs unchanged; fireworks provenance review pending"
   },
   "blockers": [
     "Exact full DEV QA",
-    "Device evidence and rights review",
     "PRE_MERGE and Golden independent verification",
-    "Extended QA on exact candidate runtime"
+    "Extended QA on exact candidate runtime",
+    "Review remaining carousel evidence and fireworks redistribution provenance; natural weather occurrence not required"
   ],
   "previous_rehearsals": {
     "v379": 48886310382,
