@@ -1,6 +1,6 @@
 {
   "version": "3.7.13",
-  "phase": "extended-final-qa",
+  "phase": "bounded-final-retest",
   "source": {
     "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
     "branch": "develop/v3.7",
@@ -60,8 +60,7 @@
   },
   "blockers": [
     "PRE_MERGE and Golden independent verification",
-    "Extended QA on exact candidate runtime",
-    "Automated carousel and weather words/motto coverage; fireworks redistribution provenance review"
+    "Single bounded WebKit instrument suite repeat; actual PRE_MERGE and Golden verification"
   ],
   "previous_rehearsals": {
     "v379": 48886310382,
@@ -113,7 +112,30 @@
   },
   "extended_qa": {
     "run": 49028390280,
-    "status": "in_progress",
-    "conclusion": null
+    "status": "completed",
+    "conclusion": "failure",
+    "groups_passed": 15,
+    "groups_total": 16,
+    "failed_group": "webkit-instruments",
+    "failed_check": "humidity-tap-cycle-master",
+    "observed": [
+      "digital",
+      "steel",
+      "steel",
+      "digital",
+      "steel"
+    ],
+    "decision": "Operator requested one bounded repeat of failed group only; all other 15 passing groups retained for unchanged archive. Original failure retained, no assertion or runtime modifications.",
+    "retest_commit": "6f85fe613b42a9561780885073b5699206f35034",
+    "retest": {
+      "id": 49036920986,
+      "status": "in_progress",
+      "conclusion": null
+    }
+  },
+  "baseline_archive": {
+    "run": 49033757194,
+    "conclusion": "success",
+    "scope": "additional baseline archive, not actual prepare PRE_MERGE"
   }
 }
