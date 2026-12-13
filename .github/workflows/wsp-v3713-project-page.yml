@@ -51,7 +51,11 @@ jobs:
           csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data:; connect-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'; worker-src \'self\' blob:">'
           html=html.replace('3.7.13 DEV','3.7.13 FINAL').replace('<meta charset="utf-8">','<meta charset="utf-8">'+csp)
           (target/'demo.html').write_text(html,encoding='utf-8')
-          (target/'tests').mkdir();(target/'tests/native-demo.js').write_bytes(source_file('tests/native-demo.js'))
+          (target/'tests').mkdir()
+          adapter=source_file('tests/native-demo.js').decode()
+          assert adapter.count('setup:{ready:true,complete:false}')==1
+          adapter=adapter.replace('setup:{ready:true,complete:false}','setup:{ready:true,complete:true}')
+          (target/'tests/native-demo.js').write_text(adapter,encoding='utf-8')
           (target/'DEMO-PROVENANCE.json').write_text(json.dumps({'version':'3.7.13 FINAL','release_sha':sha,'source_sha':src,'runtime_files':manifest['files'],'simulated':True},indent=2))
           print('PASS exact FINAL runtime',len(manifest['files']),'files; 12 fireworks modules')
           PY
@@ -101,7 +105,7 @@ jobs:
                   page=browser.new_page(viewport={'width':1440,'height':1000})
                   page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(base+'/') else route.abort())
                   page.goto(base+'/demos/v3.7.13/demo.html',wait_until='domcontentloaded')
-                  page.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.7.13 FINAL'",timeout=60000)
+                  page.wait_for_function("window.nativeDemo?.status().ready&&window.nativeDemo.status().setup_complete&&demoCard.frontendVersion==='3.7.13 FINAL'",timeout=60000)
                   card=page.locator('weather-station-premium')
                   if not card.locator('[data-diag-gear]').first.is_visible():card.locator('[data-system-toggle]').first.click()
                   card.locator('[data-diag-gear]').first.click()
@@ -129,7 +133,8 @@ jobs:
           git fetch origin main
           test "$(git rev-parse origin/main)" = 26ad6b4185b1356a6bfb686de175a311c4ef6855
           git checkout -b publish-site origin/main
-          git checkout HEAD@{1} -- docs/demos/v3.7.13 docs/index.html docs/script.js docs/DEMO-ARCHIVE.md
+          site_commit=$(git rev-parse ops/wsp-v3713-project-page)
+          git checkout "$site_commit" -- docs/demos/v3.7.13 docs/index.html docs/script.js docs/DEMO-ARCHIVE.md
           git diff --cached --name-only
           git diff --cached --name-only | python -c "import sys; p=sys.stdin.read().splitlines(); assert p and all(x.startswith('docs/demos/v3.7.13/') or x in ('docs/index.html','docs/script.js','docs/DEMO-ARCHIVE.md') for x in p)"
           git commit -m "site: publish V3.7.13 FINAL live demo and bilingual release information"
