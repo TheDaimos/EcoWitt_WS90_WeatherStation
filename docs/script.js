@@ -33,12 +33,14 @@
         "Verbesserungen an der Benutzeroberfläche (UI)",
         "User interface improvements",
         [
-          "Zwei Wetterzustände nebeneinander; ab drei Zuständen steht das frei drehbare Karussell zur Verfügung. Goldene Windrichtungsbeschriftungen, größere Klimawerte und zentrierte Statistiken verbessern die Lesbarkeit.",
-          "Kompakte Verfügbarkeitsanzeige auf kleinen Displays, stabile Logogröße, zentrierte Kacheln und blickdichtes Mondfenster."
+          "Zeigt die Wetterstation zwei Wetterzustände an, stehen diese direkt nebeneinander. Ab dem dritten lässt sich wie gewohnt durch das frei drehbare Wetterkarussell blättern.",
+          "Die Werte für das Außenklima sind größer, die kleinen Instrumente und Statistiken sind mittig ausgerichtet. Wo genügend Platz vorhanden ist, stehen die Statistikwerte in einer Zeile und lassen dem Verlauf mehr Raum. Goldene Windrichtungsbeschriftungen vervollständigen das einheitliche Erscheinungsbild.",
+          "Auch auf kleinen Displays bleibt die Übersicht ruhig: Die Verfügbarkeitsanzeige ist kompakter, das Logo behält seine Größe. Das Mondfenster lässt sich bei kräftigen Wettereffekten blickdicht einstellen, damit die Mondphasen gut zu erkennen bleiben."
         ],
         [
-          "Two weather states side by side; the freely rotating carousel is available from three states. Gold wind direction labels, larger climate readings and centered statistics improve readability.",
-          "Compact availability indicators on small displays, stable logo size, centered tiles and an opaque lunar window."
+          "When the station shows two weather conditions, they appear side by side. From the third condition onward, you can browse them in the familiar freely rotating weather carousel.",
+          "Outdoor climate readings are larger, and the smaller instruments and statistics are centered. Where space permits, the statistics share a single line, leaving more room for the chart. Gold wind direction labels complete the consistent design.",
+          "The layout remains tidy on smaller displays, with a more compact availability indicator and a logo that keeps its size. The lunar window can be made opaque to keep moon phases visible even during intense weather effects."
         ]
       ],
       [
@@ -46,12 +48,14 @@
         "Atmospheric Intelligence Engine & Wettersprache",
         "Atmospheric Intelligence Engine & weather wording",
         [
-          "Messwertgerechte Begriffe und ein optionaler täglicher Leitspruch. Risikohinweise haben Vorrang und erscheinen in Bernstein; keine amtlichen Warnungen.",
-          "Neue Zustände Sommertag, Schwüle, böiger Wind und erhöhter UV-Index; einheitliche Lichtphasen. „Möglich“ bleibt auf ausgewählte unsichere Zustände begrenzt."
+          "Wie fühlt sich das Wetter draußen an? Die AIE beschreibt die Wetterlage jetzt mit Begriffen, die sich stärker an den tatsächlichen Messwerten orientieren. Dazu gehören Sommertage, Schwüle, böiger Wind und ein erhöhter UV-Index. Wo die Messwerte keine eindeutige Aussage zulassen, bleibt die Beschreibung bewusst zurückhaltend.",
+          "Vom ersten Morgenlicht über den Sonnenaufgang bis zur einbrechenden Nacht werden die Übergänge des Tages verständlicher beschrieben.",
+          "Wer mag, kann sich von einem wechselnden Leitspruch durch den Tag begleiten lassen. Hinweise auf mögliche Wetterrisiken haben Vorrang und erscheinen in Bernstein. Sie ersetzen keine amtlichen Wetterwarnungen."
         ],
         [
-          "Measurement-aware wording and an optional daily motto. Amber risk hints take priority; they are not official warnings.",
-          "New summer day, humid, gusty wind and elevated UV states; consistent light phases. Uncertainty wording is limited to selected conditions."
+          "What does it feel like outside? The AIE now describes the weather in words more closely tied to the actual readings, including summer days, humid conditions, gusty winds and elevated UV levels. When the readings are inconclusive, the wording remains appropriately cautious.",
+          "From the first morning light through sunrise to nightfall, the changing phases of the day are described more naturally.",
+          "An optional changing motto adds a little variety to the day. Potential weather risks take priority and are highlighted in amber. These notices do not replace official weather warnings."
         ]
       ],
       [
@@ -59,10 +63,12 @@
         "Einrichtung, Sicherung & Wiederherstellung",
         "Setup, backup & restoration",
         [
-          "Sensorzuordnungen als Entwurf prüfen, gezielt zurücksetzen und aus vorhandener Sicherung wiederherstellen. Entitätsidentitäten und Messwertverläufe bleiben erhalten."
+          "Auch nach der ersten Einrichtung lässt sich der Assistent erneut öffnen. Sensoren können gezielt neu zugeordnet, zurückgesetzt oder aus einer vorhandenen Sicherung wiederhergestellt werden.",
+          "Änderungen lassen sich vor der Übernahme in Ruhe prüfen. Die bisherige Zuordnung wird gesichert, vorhandene Entitätsidentitäten und Messwertverläufe bleiben erhalten."
         ],
         [
-          "Review sensor mapping drafts, reset selectively and restore from available backups. Entity identities and measurement history are preserved."
+          "The setup wizard can be reopened at any time. Individual sensor mappings can be changed, reset or restored from an existing backup.",
+          "Review changes before applying them. The previous mapping is backed up, while existing entity identities and measurement history are preserved."
         ]
       ],
       [
@@ -70,27 +76,29 @@
         "Wetterglas & Himmelseffekte",
         "Weather glass & sky effects",
         [
-          "Vorschau mit aufklappbaren Kategorien Wetter, Himmel, Gimmicks, Silvester und Darstellung. Die Vorschau bleibt beim Scrollen sichtbar; Kategorien werden gespeichert.",
-          "Astronomische Hinweise und lockere Sprüche sind unabhängig schaltbar. Alle bestehenden Wettereffekte bleiben erhalten."
+          "Die Effektvorschau ist in die Bereiche Wetter, Himmel, Gimmicks, Silvester und Darstellung unterteilt. Jeder Bereich lässt sich einzeln öffnen. Während man durch die Einstellungen scrollt, bleibt das Vorschaubild sichtbar.",
+          "Geöffnete Bereiche bleiben beim nächsten Aufruf erhalten; kleine Info-Symbole erläutern die Einstellungen. Astronomische Hinweise und lockere Sprüche können unabhängig voneinander abgeschaltet werden. Die vertrauten Wetter- und Himmelseffekte bleiben erhalten."
         ],
         [
-          "Collapsible Weather, Sky, Gimmicks, New Year and Display categories. The preview stays visible while controls scroll; category states are remembered.",
-          "Astronomical hints and humorous sayings can be toggled independently. Existing weather effects are retained."
+          "The effect preview is organized into Weather, Sky, Gimmicks, New Year and Display. Each section opens separately, while the preview stays in view as you scroll through the settings.",
+          "Open sections are remembered for the next visit, with small information icons explaining the settings. Astronomical hints and humorous sayings can be turned off independently. The familiar weather and sky effects remain available."
         ]
       ],
       [
         "✺",
-        "Silvester – professionelle digitale Feuerwerksschau",
-        "New Year – professional digital fireworks show",
+        "Silvester – ein Feuerwerk zum Jahreswechsel",
+        "New Year – a fireworks celebration",
         [
-          "Acht Programme: Professional Grand Show, Classic New Year's Eve, Golden Elegance, Japanese Style, Silver & Ice, Grand Bombardement, Mega-Bombardement und Ambient New Year. Einzeleffekte, Finale und Mitternachtsvorschau.",
-          "Prozedurale Lichtspuren, Goldweiden, Brokatkronen, farbige Sterne, Glitzer und Rauch. Wind beeinflusst Funken und Rauch. Die stumme Animation folgt der Wetterglas-Abdeckung und respektiert das Mondfenster.",
-          "Saisonales Live-Feuerwerk steigert sich zum Jahreswechsel; ein zeitlich begrenzter Live-Test ermöglicht die Vorschau unabhängig vom Datum. Die Engine wird bedarfsgerecht geladen. Die modulare Web-Demo enthält die Feuerwerksmodule, die portable Einzeldatei nicht."
+          "Für Silvester wurde eine eigene Feuerwerks-Engine entwickelt, die sich an den physikalischen Gegebenheiten eines echten Feuerwerks orientiert. Schwerkraft, Luftwiderstand, Wind und die Bewegung einzelner Leuchtpartikel bilden die Grundlage für die eigens entwickelten visuellen Effekte.",
+          "Raketen steigen mit leuchtenden Schweifen in den Himmel. Aus den aufblühenden Feuerwerksfiguren entstehen goldene Weiden, Brokatkronen, farbige Sterne und glitzernde Funken, die langsam verglühen. Der Wind lässt Funken und Rauch abdriften. Die Animation bleibt bewusst lautlos und berücksichtigt die Schutzbereiche der Wetterstation sowie das Mondfenster.",
+          "Acht individuell gestaltete Programme stehen zur Auswahl: Professional Grand Show, Classic New Year's Eve, Golden Elegance, Japanese Style, Silver & Ice, Grand Bombardement, Mega-Bombardement und Ambient New Year. Vom einzelnen Feuerwerkseffekt bis zum großen Finale lassen sich die verschiedenen Szenen in der Vorschau ausprobieren.",
+          "Am Silvesterabend beginnt das Live-Feuerwerk noch vereinzelt, wird im Laufe der Nacht immer lebhafter und erreicht um Mitternacht seinen Höhepunkt. Wer nicht bis zum Jahreswechsel warten möchte, kann die Silvesternacht über einen zeitlich begrenzten Live-Test erleben oder die Feuerwerksschau direkt in der interaktiven Web-Demo ausprobieren."
         ],
         [
-          "Eight programmes: Professional Grand Show, Classic New Year's Eve, Golden Elegance, Japanese Style, Silver & Ice, Grand Bombardement, Mega-Bombardement and Ambient New Year. Single effects, finale and midnight preview.",
-          "Procedural light trails, golden willows, brocade crowns, colored stars, glitter and smoke. Wind affects sparks and smoke. The silent animation follows weather glass coverage and respects the lunar window.",
-          "Seasonal live fireworks build towards midnight; a time-limited live test enables preview regardless of date. The engine is loaded on demand. The modular web demo includes the fireworks modules; the portable single file does not."
+          "A dedicated fireworks engine was developed for New Year, inspired by the physical behavior of real fireworks. Gravity, air resistance, wind and the motion of individual luminous particles form the foundation of the custom visual effects.",
+          "Rockets rise into the sky with glowing trails. Bursts bloom into golden willows, brocade crowns, colorful stars and glittering sparks that gradually fade. Wind carries sparks and smoke away. The animation is deliberately silent and respects the station's protected areas and lunar window.",
+          "Choose from eight individually designed programmes: Professional Grand Show, Classic New Year's Eve, Golden Elegance, Japanese Style, Silver & Ice, Grand Bombardement, Mega-Bombardement and Ambient New Year. Explore everything from individual effects to a grand finale in the preview.",
+          "On New Year's Eve, live fireworks begin with occasional bursts, grow livelier as the night progresses and reach their peak at midnight. A time-limited live test lets you experience the celebrations before the actual date, or explore the fireworks directly in the interactive web demo."
         ]
       ],
       [
@@ -98,12 +106,25 @@
         "Performance & Stabilität",
         "Performance & stability",
         [
-          "Fester zweizeiliger Platz für Wetterbegriffe, zusätzliche WebKit-Breitenreserve, stabilere One-Pager-Füllhöhe und sauberes Entfernen abgeschlossener Karussellanimationen. Gewolltes Nachfedern bleibt unverändert.",
-          "27/27 DEV-Prüfgruppen und 18/18 HA-Tests bestanden. Erweiterte FINAL-QA 15/16; vereinzelte WebKit-Abweichungen in Instrumententests dokumentiert und zur Veröffentlichung akzeptiert. Positive Geräteabnahme mit nicht separat getesteten Wetterkarussell und Sprüchen."
+          "Wechselnde Wetterbegriffe verschieben die Kopfzeile nicht mehr: Für sie ist ein fester zweizeiliger Bereich vorgesehen. Auch die Rückkehr aus den Instrumentendetails wurde überarbeitet, damit der One-Pager seine vorgesehene Höhe behält. Abgeschlossene Karussellanimationen werden sauber entfernt; das vertraute Nachfedern bleibt erhalten.",
+          "Die Feuerwerks-Engine wird erst bei Bedarf geladen. Während die Effektvorschau geöffnet ist, pausiert das Live-Feuerwerk; außerhalb des Jahreswechsels bleibt die Engine ohne aktiven Test inaktiv."
         ],
         [
-          "Reserved two-line weather labels, extra WebKit width allowance, stable one-pager fill height and cleanup of completed carousel animations. Intended spring motion is unchanged.",
-          "27/27 DEV groups and 18/18 HA tests passed. Extended FINAL QA 15/16; intermittent WebKit instrument deviations documented and accepted for release. Positive device feedback with carousel and sayings not separately tested."
+          "Changing weather descriptions now have a reserved two-line area, keeping the header in place. Returning from instrument details has also been refined to preserve the one-pager's intended height. Completed carousel animations are cleaned up without changing the familiar spring motion.",
+          "The fireworks engine is loaded only when needed. Live fireworks pause while the effect preview is open, and the engine remains inactive outside the New Year period unless a test is running."
+        ]
+      ],
+      [
+        "✓",
+        "Qualitätssicherung",
+        "Quality assurance",
+        [
+          "Alle 27 DEV-Prüfgruppen, 18 native Home-Assistant-Tests und 36 Wetterwortprüfungen waren erfolgreich. In der erweiterten FINAL-Prüfung bestanden 15 von 16 Prüfgruppen. Die beobachteten Abweichungen bei Luftfeuchte-Tap, Böenbewegung und mobiler Höhe sind dokumentiert und wurden zur Veröffentlichung akzeptiert; sie gelten nicht als bestandene Prüfungen.",
+          "Die Rückmeldung von realen Geräten zur V3.7.13 ist positiv. Wetterkarussell und Sprüche konnten mangels passender natürlicher Wetterlage nicht separat geprüft werden. Die vollständigen Prüfdetails stehen in den Release Notes auf GitHub."
+        ],
+        [
+          "All 27 DEV test groups, 18 native Home Assistant tests and 36 weather wording checks passed. Extended FINAL testing passed 15 of 16 groups. The observed humidity tap, gust movement and mobile height deviations are documented and were accepted for release; they are not counted as passed checks.",
+          "Feedback on V3.7.13 from real devices was positive. The weather carousel and sayings were not tested separately because suitable natural weather conditions were unavailable. See the full release notes on GitHub for testing details."
         ]
       ],
       [
