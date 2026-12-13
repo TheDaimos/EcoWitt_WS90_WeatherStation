@@ -1,0 +1,136 @@
+name: WSP V3.7.13 FINAL modular demo and project page
+on:
+  push:
+    branches: [ops/wsp-v3713-project-page]
+    paths: ['.github/workflows/wsp-v3713-project-page.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Assemble exact published FINAL runtime and isolated demo adapter
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/release.json"
+          python - <<'PY'
+          import json,os,subprocess,hashlib,shutil
+          from pathlib import Path
+          root=Path.cwd(); t=Path(os.environ['RUNNER_TEMP'])
+          rel=json.loads((t/'release.json').read_text())
+          sha='26ad6b4185b1356a6bfb686de175a311c4ef6855'
+          src='c550f19a05b1b34a32057b232a868121248a1636'
+          assert rel['tag_name']=='v3.7.13' and rel['target_commitish']==sha and not rel['draft'] and not rel['prerelease'] and len(rel['assets'])==9
+          assert subprocess.check_output(['git','rev-parse','v3.7.13^{commit}']).decode().strip()==sha
+          manifest=json.loads(subprocess.check_output(['git','show',sha+':custom_components/weather_station_premium/www/runtime-manifest.json']))
+          assert manifest['source_commit']==src and manifest['release_channel']=='final'
+          target=root/'docs/demos/v3.7.13';target.mkdir(parents=True,exist_ok=False)
+          prefix='custom_components/weather_station_premium/www/runtime/'
+          for name,expected in manifest['files'].items():
+              p=Path(name);assert not p.is_absolute() and '..' not in p.parts
+              data=subprocess.check_output(['git','show',sha+':'+prefix+name])
+              assert len(data)==expected['bytes'] and hashlib.sha256(data).hexdigest()==expected['sha256'],name
+              dest=target/p;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
+          assert len(list((target/'fireworks').glob('*.js')))==12
+          source=t/'source';subprocess.run(['git','init',str(source)],check=True)
+          subprocess.run(['git','-C',str(source),'fetch','--depth=1','https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub.git',src],check=True)
+          assert subprocess.check_output(['git','-C',str(source),'rev-parse','FETCH_HEAD']).decode().strip()==src
+          def source_file(name):return subprocess.check_output(['git','-C',str(source),'show',src+':frontend/'+name])
+          html=source_file('demo.html').decode()
+          assert '3.7.13 DEV' in html
+          csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data:; connect-src \'none\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'; worker-src \'self\' blob:">'
+          html=html.replace('3.7.13 DEV','3.7.13 FINAL').replace('<meta charset="utf-8">','<meta charset="utf-8">'+csp)
+          (target/'demo.html').write_text(html,encoding='utf-8')
+          (target/'tests').mkdir();(target/'tests/native-demo.js').write_bytes(source_file('tests/native-demo.js'))
+          (target/'DEMO-PROVENANCE.json').write_text(json.dumps({'version':'3.7.13 FINAL','release_sha':sha,'source_sha':src,'runtime_files':manifest['files'],'simulated':True},indent=2))
+          print('PASS exact FINAL runtime',len(manifest['files']),'files; 12 fireworks modules')
+          PY
+      - name: Verify FINAL-only selection, bilingual release notes and actual fireworks preview
+        run: |
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium webkit
+          python -m http.server 8765 --directory docs > "$RUNNER_TEMP/http.log" 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          versions=['3.7.13','3.6.20','3.5.6','3.0.17']
+          base='http://127.0.0.1:8765'
+          with sync_playwright() as p:
+              for engine in (p.chromium,p.webkit):
+                  browser=engine.launch()
+                  for width in (390,768,1440):
+                      page=browser.new_page(viewport={'width':width,'height':900})
+                      errors=[];page.on('pageerror',lambda e: errors.append(str(e)))
+                      page.goto(base+'/?lang=de')
+                      assert page.locator('#demo-version option').evaluate_all('(es)=>es.map(e=>e.value)')==versions
+                      assert page.locator('#demo-version').input_value()==versions[0]
+                      assert page.locator('#demo-mount iframe').count()==0
+                      for version in versions:
+                          page.select_option('#demo-version',version)
+                          page.locator('#release-notes-open').click()
+                          assert page.locator('#release-title').inner_text()=='V'+version+' FINAL'
+                          assert page.locator('#release-source').get_attribute('href').endswith('/v'+version)
+                          assert page.locator('.release-group').count()>=8
+                          assert page.locator('#release-notes').evaluate('(e)=>e.scrollWidth<=e.clientWidth+2')
+                          page.keyboard.press('Escape')
+                          assert page.locator('#demo-direct').get_attribute('href').endswith('v'+version+'/demo.html')
+                          assert page.request.get(base+'/demos/v'+version+'/demo.html').ok
+                      page.select_option('#demo-version',versions[0])
+                      page.locator('[data-set-lang=en]').click()
+                      page.locator('#release-notes-open').click()
+                      assert 'New Year' in page.locator('#release-content').inner_text()
+                      page.locator('#release-close').click()
+                      page.locator('#demo-toggle').click()
+                      frame=page.frame_locator('#demo-mount iframe')
+                      frame.locator('weather-station-premium').wait_for()
+                      page.locator('#demo-toggle').click()
+                      assert page.locator('#demo-mount iframe').count()==0
+                      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+                      assert not errors,errors
+                      page.close()
+                      print('PASS project page',engine.name,width)
+                  page=browser.new_page(viewport={'width':1440,'height':1000})
+                  page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(base+'/') else route.abort())
+                  page.goto(base+'/demos/v3.7.13/demo.html',wait_until='domcontentloaded')
+                  page.wait_for_function("window.nativeDemo?.status().ready&&demoCard.frontendVersion==='3.7.13 FINAL'",timeout=60000)
+                  card=page.locator('weather-station-premium')
+                  if not card.locator('[data-diag-gear]').first.is_visible():card.locator('[data-system-toggle]').first.click()
+                  card.locator('[data-diag-gear]').first.click()
+                  card.locator('[data-aie-tab=preview]').first.click()
+                  page.wait_for_function('demoCard._effectsPreview')
+                  for i in range(3):
+                      for j in range(card.locator('[data-wgp-acc-toggle][aria-expanded=false]').count()):
+                          t=card.locator('[data-wgp-acc-toggle][aria-expanded=false]').first
+                          if t.is_visible():t.click()
+                  card.locator('[data-wgp-fw=grand]').first.click()
+                  page.wait_for_function("!!demoCard.shadowRoot.querySelector('.wgp-stage .wgp-fw-canvas')",timeout=30000)
+                  assert card.locator('[data-wgp-fw=grand].on').count()==1
+                  page.wait_for_timeout(1200)
+                  card.locator('[data-wgp-fw-cmd=stop]').first.click()
+                  page.close();browser.close()
+                  print('PASS actual modular FINAL fireworks',engine.name)
+          PY
+      - name: Publish only verified documentation files, preserving release and all older demos
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/demos/v3.7.13
+          git commit -m "site: exact published V3.7.13 modular FINAL demo"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = 26ad6b4185b1356a6bfb686de175a311c4ef6855
+          git checkout -b publish-site origin/main
+          git checkout HEAD@{1} -- docs/demos/v3.7.13 docs/index.html docs/script.js docs/DEMO-ARCHIVE.md
+          git diff --cached --name-only
+          git diff --cached --name-only | python -c "import sys; p=sys.stdin.read().splitlines(); assert p and all(x.startswith('docs/demos/v3.7.13/') or x in ('docs/index.html','docs/script.js','docs/DEMO-ARCHIVE.md') for x in p)"
+          git commit -m "site: publish V3.7.13 FINAL live demo and bilingual release information"
+          git push origin HEAD:main
