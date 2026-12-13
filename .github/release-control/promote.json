@@ -1,0 +1,14 @@
+{
+  "action": "promote",
+  "authorize": true,
+  "version": "3.7.13",
+  "source_sha": "c550f19a05b1b34a32057b232a868121248a1636",
+  "base_sha": "9d777df1224501a8c2fec0fb5562449e75d31e54",
+  "candidate_sha": "26ad6b4185b1356a6bfb686de175a311c4ef6855",
+  "prepare_run": 49043947356,
+  "independent_premerge": {
+    "zip_sha256": "1bddcc3fe88c9ff0778b8a9c0b3be3e10be7e956f682ba7b227b3438dfee1c74",
+    "bundle_sha256": "4d1a4664de91986543e78d78dbba781dab2329de04d0e5d1aaba5f3f05df3d37",
+    "reference": "Independent GitHub runner readback run 49044647790, artifact 16646542309; ZIP CRC, bundle target and exact install parity verified. No external backup claimed."
+  }
+}
