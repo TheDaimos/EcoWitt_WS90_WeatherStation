@@ -1,6 +1,6 @@
 {
   "version": "3.7.13",
-  "phase": "release-disposition",
+  "phase": "authorized-prepare",
   "source": {
     "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
     "branch": "develop/v3.7",
@@ -56,11 +56,21 @@
       "natural_weather": "No relevant weather events currently observed.",
       "decision": "Operator explicitly directs that absence of natural events must not stop or reject finalization. Treat as scoped device acceptance with two untested items, require automated coverage; do not claim those were tested on physical devices."
     },
-    "redistribution_review": "six legal blobs unchanged; fireworks provenance review pending"
+    "redistribution_review": "six legal blobs unchanged; fireworks provenance review pending",
+    "residual_qa_disposition": {
+      "operator": "Finalisierung freigeben und fortsetzen",
+      "context": "Explicit release approval after disclosure of failed WebKit instrument suite and bounded repeat; no further loops or rollback of intended spring behavior.",
+      "accepted_residuals": [
+        "humidity-tap-cycle-master: initial failure not repeated",
+        "gust-flutter-moves-needle: no measured motion in repeat window",
+        "wind-layout-stable-one_pager-390: 4 px height delta in repeat"
+      ],
+      "classification": "Accepted release residuals; not passed assertions, not proven defects or proven environment noise.",
+      "source": "c550f19a05b1b34a32057b232a868121248a1636"
+    }
   },
   "blockers": [
-    "PRE_MERGE and Golden independent verification",
-    "Explicit disposition of two residual failed FINAL assertions; actual PRE_MERGE and Golden verification"
+    "Actual prepare, exact runtime parity, PRE_MERGE verification, promotion, post gates and Golden verification"
   ],
   "previous_rehearsals": {
     "v379": 48886310382,
