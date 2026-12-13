@@ -105,18 +105,19 @@ jobs:
                   page=browser.new_page(viewport={'width':1440,'height':1000})
                   page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(base+'/') else route.abort())
                   page.goto(base+'/demos/v3.7.13/demo.html',wait_until='domcontentloaded')
-                  page.wait_for_function("window.nativeDemo?.status().ready&&window.nativeDemo.status().setup_complete&&demoCard.frontendVersion==='3.7.13 FINAL'",timeout=60000)
+                  page.wait_for_function("() => window.nativeDemo?.status().ready && demoCard.frontendVersion==='3.7.13 FINAL'",timeout=60000)
                   card=page.locator('weather-station-premium')
+                  assert card.locator('dialog[data-aie-dialog=configuration][open]').count()==0
                   if not card.locator('[data-diag-gear]').first.is_visible():card.locator('[data-system-toggle]').first.click()
                   card.locator('[data-diag-gear]').first.click()
                   card.locator('[data-aie-tab=preview]').first.click()
-                  page.wait_for_function('demoCard._effectsPreview')
+                  page.wait_for_function('() => !!demoCard._effectsPreview')
                   for i in range(3):
                       for j in range(card.locator('[data-wgp-acc-toggle][aria-expanded=false]').count()):
                           t=card.locator('[data-wgp-acc-toggle][aria-expanded=false]').first
                           if t.is_visible():t.click()
                   card.locator('[data-wgp-fw=grand]').first.click()
-                  page.wait_for_function("!!demoCard.shadowRoot.querySelector('.wgp-stage .wgp-fw-canvas')",timeout=30000)
+                  page.wait_for_function("() => !!demoCard.shadowRoot.querySelector('.wgp-stage .wgp-fw-canvas')",timeout=30000)
                   assert card.locator('[data-wgp-fw=grand].on').count()==1
                   page.wait_for_timeout(1200)
                   card.locator('[data-wgp-fw-cmd=stop]').first.click()
