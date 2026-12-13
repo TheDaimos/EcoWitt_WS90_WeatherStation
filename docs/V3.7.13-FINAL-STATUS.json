@@ -1,6 +1,6 @@
 {
   "version": "3.7.13",
-  "phase": "bounded-final-retest",
+  "phase": "release-disposition",
   "source": {
     "repository": "TheDaimos/EcoWitt_WS90_WeatherStation_Pub",
     "branch": "develop/v3.7",
@@ -60,7 +60,7 @@
   },
   "blockers": [
     "PRE_MERGE and Golden independent verification",
-    "Single bounded WebKit instrument suite repeat; actual PRE_MERGE and Golden verification"
+    "Explicit disposition of two residual failed FINAL assertions; actual PRE_MERGE and Golden verification"
   ],
   "previous_rehearsals": {
     "v379": 48886310382,
@@ -128,9 +128,17 @@
     "decision": "Operator requested one bounded repeat of failed group only; all other 15 passing groups retained for unchanged archive. Original failure retained, no assertion or runtime modifications.",
     "retest_commit": "6f85fe613b42a9561780885073b5699206f35034",
     "retest": {
-      "id": 49036920986,
-      "status": "in_progress",
-      "conclusion": null
+      "run": 49036920986,
+      "status": "completed",
+      "conclusion": "failure",
+      "checks": 165,
+      "failed_checks": [
+        "gust-flutter-moves-needle",
+        "wind-layout-stable-one_pager-390"
+      ],
+      "original_failed_check_not_repeated": true,
+      "observed_height_delta_px": 4,
+      "decision": "No further repetitive test loop per operator instruction. Do not mark suite green; retain both results and successful full DEV QA. Release disposition required for residual intermittent checks."
     }
   },
   "baseline_archive": {
