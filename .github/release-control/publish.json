@@ -1,0 +1,15 @@
+{
+  "action": "publish",
+  "authorize": true,
+  "version": "3.7.13",
+  "source_sha": "c550f19a05b1b34a32057b232a868121248a1636",
+  "candidate_sha": "26ad6b4185b1356a6bfb686de175a311c4ef6855",
+  "prepare_run": 49043947356,
+  "promotion_run": 49045175717,
+  "promotion_control_sha": "0cbf651b0c55b2d1ab5aac2027ed3d54868cc238",
+  "independent_golden": {
+    "zip_sha256": "7a278d661e3a888be361a1bf1f34798fe057588d10d8987250e172b70a89e163",
+    "bundle_sha256": "9ae253c5e65008853402686d66fdc8fce4dbd998c71834c1b9b18cf08780d5d4",
+    "reference": "Independent GitHub runner readback 49086389473, artifact 16664263179; hashes, ZIP CRC, bundle target and exact install parity verified. No external storage claimed."
+  }
+}
