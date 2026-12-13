@@ -3,6 +3,14 @@
    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
+import {lightPhase} from './weather-words.js?v=3.7.13-final';
+import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.13-final';
+// V3.7.4 DEV (Claude): Silvester-Feuerwerk live – the engine module is only loaded when the New Year's Eve calendar asks
+// for fireworks (31.12. to the morning of 01.01.) or a live layer exists; otherwise this costs one date check per update.
+let fwLive=null;
+function syncFireworks(card){const on=card._wspFireworks||(()=>{try{if(localStorage.getItem('wsp.fireworks.live')==='0')return false;const o=JSON.parse(localStorage.getItem('wsp.fireworks.at')||'null'),run=o?Date.now()-(o.set||Date.now()):0;const d=o&&Number.isFinite(o.at)&&run<20*60000?new Date(o.at+run):new Date();return fireworksIntensity(d).value>0}catch{return false}})();
+ if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.13-final')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
+ if(!card._wspFwTimer){card._wspFwTimer=setInterval(()=>{if(!card.isConnected){clearInterval(card._wspFwTimer);card._wspFwTimer=null;card._wspFireworks?.destroy();card._wspFireworks=null;return}syncFireworks(card)},30000)}}
 const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
 const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
 export const glassWindowCSS=`
@@ -85,6 +93,8 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .sky-panel .skytitle .sky-emblem{width:var(--sky-emblem,56px);height:var(--sky-emblem,56px);flex:none;object-fit:contain;filter:drop-shadow(0 2px 4px #0009)}
 /* V3.6.4: Beaufort description engraved like the panel titles instead of the heavy sans gold. */
 .wind-module [data-beaufort] .beaufort-description.metal-gold{font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;font-weight:600;letter-spacing:.07em;background:linear-gradient(180deg,#fff0c8 0%,#f1d395 48%,#c9a463 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #3b2a1199)}
+/* V3.7.0: the wind direction (NNO, WSW …) wears the same aged-gold serif as „Windstill“/„Leiser Zug“ – capitals stay capitals. */
+.wind-cardinal.metal-gold{font-family:Georgia,'Times New Roman',serif;font-variant:normal;text-transform:uppercase;font-weight:600;letter-spacing:.07em;padding-right:.12em;margin-right:-.05em;background:linear-gradient(180deg,#fff0c8 0%,#f1d395 48%,#c9a463 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #3b2a1199)}
 /* V3.6.4: One-Pager compass about a third larger in every size step and fit mode; V3.6.13: another 25 % (values now on the left). */
 .overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=compact] .dial{max-width:115px}
 .overview[data-preset=one_pager] .wind-module.wind-module .windbody[data-size=premium] .dial{max-width:165px}
@@ -207,6 +217,25 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .humidity-module:has(.humidity-instrument[data-mode=spectrum]) .dual :is(.reading){display:flex!important;align-items:center;justify-content:center;min-height:30px;text-align:center;white-space:nowrap}
 .humidity-module .wsp-hum-cell .reading{font-size:26px;color:#7cc4ff}
 .humidity-module .wsp-short{display:none}
+/* V3.7.0 (operator): Climate – dew point and dew-point spread clearly readable, but below the main humidity value. */
+.overview[data-preset=climate] .humidity-module .dual .reading{font-size:min(30px,8.5cqw)!important;font-weight:var(--wsp-ref-weight,inherit);line-height:1.05;min-height:0!important;white-space:nowrap}
+.overview[data-preset=climate] .humidity-module .dual .reading small{font-size:var(--wsp-ref-unit,.5em)!important;margin-left:2px}
+/* …and in Digital the two values follow the same calm pattern as Edelstahl/Bronze: label above, value centred below. */
+.overview[data-preset=climate] .humidity-module:has(.humidity-instrument[data-mode=digital]) .dual{grid-template-columns:1fr 1fr!important;align-items:start;container-type:inline-size;container-name:wspdual;gap:6px}
+.overview[data-preset=climate] .humidity-module:has(.humidity-instrument[data-mode=digital]) .dual>div:not(.wsp-hum-cell),.overview[data-preset=climate] .humidity-module:has(.humidity-instrument[data-mode=digital]) .dual>div>button[data-open]{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;min-width:0;width:100%}
+.overview[data-preset=climate] .humidity-module:has(.humidity-instrument[data-mode=digital]) .dual .label{display:block;text-align:center;white-space:nowrap;margin:0 0 1px}
+.overview[data-preset=climate] .humidity-module:has(.humidity-instrument[data-mode=digital]) .dual .reading{display:flex!important;align-items:center;justify-content:center;text-align:center}
+/* V3.7.0: two weather states side by side – the titles take their natural width so the pair stays close together. */
+.shell>header>[data-aie-center][data-pair]>button .name{width:auto!important;max-width:none!important;white-space:nowrap}
+/* V3.7.0: small value tiles keep value and unit on one line (font steps down in JS when needed). */
+.view-summary .mini-metric .reading,.hero-metrics .mini-metric .reading{white-space:nowrap!important;overflow-wrap:normal!important;min-width:0;overflow:hidden}
+/* V3.7.0: AIE settings – "Gläserne Instrumente" and "Astronomische Hinweise" in two invisible columns when the dialog is
+   wide enough (stacked on phones); every setting: title, buttons, then its explanation centred underneath. */
+.menu[data-aie-dialog] .info-section:has(>.aie-setting-pair){container:wspaieset/inline-size}
+.menu[data-aie-dialog] .aie-setting-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;align-items:start}
+@container wspaieset (min-width:540px){.menu[data-aie-dialog] .aie-setting-pair{grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #8799aa22;margin:9px 0}.menu[data-aie-dialog] .aie-setting-pair>.aie-fun-sayings{grid-column:1/-1;justify-self:center;width:min(100%,calc(50% - 14px));border-top:1px solid #8799aa22;padding-top:10px;margin-top:4px}
+ .menu[data-aie-dialog] .aie-setting-pair>.aie-setting{height:100%;align-content:flex-start;border-bottom:0;margin:0}}
+.menu[data-aie-dialog] .aie-setting:has(.aie-size-options)>small{flex:0 0 100%;text-align:center;margin-top:2px}
 /* V3.6.16: wind values keep one stable width (reserved for "88,8 km/h · WSW"), so calm <-> wind, a longer value or another
    direction never resizes the compass and the card height (which made the whole view jump and the glass rebuild). */
 @container windmain (min-width:280px) and (max-width:360px){.overview:not([data-preset=one_pager]) .wind-module .windread[data-wsp-stable]{contain:inline-size;width:var(--wsp-wr)}}
@@ -214,8 +243,12 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .wind-module .windread[data-wsp-stable] [data-beaufort]>span:first-child{white-space:nowrap}
 /* V3.6.16: details — four statistics in one row (2 x 2 on very narrow cards); the saved row goes to the chart. A gold
    chevron above the right time label lets the chart also use the free area beside the current value (stored per browser). */
-.detail .panel>.statgrid[data-wsp-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.detail .panel>.statgrid[data-wsp-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.statgrid[data-wsp-cols=row]{grid-template-columns:repeat(var(--wsp-n,4),minmax(0,1fr))!important}
+.statgrid[data-wsp-cols=pair]{grid-template-columns:repeat(2,minmax(0,max-content))!important;justify-content:center;column-gap:clamp(28px,12%,72px)!important}
+.statgrid[data-wsp-cols]>div{align-items:center;text-align:center}
+.statgrid[data-wsp-cols]>div>*{max-width:100%}
+.overview .panel[data-wsp-ov-extra=fixed]>.chart{height:calc(var(--wsp-ov-h) + var(--wsp-ov-extra))!important;flex-basis:calc(var(--wsp-ov-h) + var(--wsp-ov-extra))!important}
+.overview .panel[data-wsp-ov-extra=grow]>.chart{min-height:calc(var(--wsp-ov-min) + var(--wsp-ov-extra))!important}
 .detail .panel>.chart{position:relative}
 .detail .panel[data-wsp-extra]>.chart{height:calc(var(--wsp-ch) + var(--wsp-extra,0px))!important}
 .detail .panel[data-wsp-chart=tall]>.value{position:relative;z-index:2;text-shadow:0 0 10px #0b1522,0 0 4px #0b1522,0 0 2px #0b1522}
@@ -357,6 +390,16 @@ export function syncPanelHeads(card){
  if(sky){const icon=ref.closest('.panel-header')?.querySelector('.instrument-icon,.medal'),w=icon?Math.round(icon.getBoundingClientRect().width):0,fit=root.querySelector('.overview[data-preset=one_pager]');
   const e=Math.max(22,Math.min(fit?30:80,w||56));sky.style.setProperty('--sky-emblem',e+'px');sky.style.setProperty('--sky-name',size);sky.style.setProperty('--sky-name-ls',ls);}
 }
+// V3.7.0 (operator): a lone/partial last row of small value tiles is centred instead of hanging left. Measured from the
+// real grid (columns, pitch) and applied with the independent `translate` property – layout and sizes stay untouched.
+function centerLastRow(card){const root=card.shadowRoot;for(const g of root?.querySelectorAll('.overview .view-summary,.overview .hero-metrics')||[]){
+  const kids=[...g.children].filter(k=>getComputedStyle(k).display!=='none'&&k.getClientRects().length);for(const k of g.children)if(k.style.translate&&!kids.includes(k))k.style.translate='';
+  // value + unit stay on one line ("1.033,1 hPa" no longer breaks into "hP / a"); too long → font steps down to 12 px
+  for(const r of g.querySelectorAll('.mini-metric .reading')){if(r.style.fontSize)r.style.fontSize='';if(r.scrollWidth>r.clientWidth+1){let fs=parseFloat(getComputedStyle(r).fontSize);while(fs>12&&r.scrollWidth>r.clientWidth+1){fs-=1;r.style.fontSize=fs+'px';}}}
+  if(kids.length<2)continue;const top=Math.round(kids[0].getBoundingClientRect().top),first=kids.filter(k=>Math.round(k.getBoundingClientRect().top)===top),cols=first.length,rem=kids.length%cols;
+  const pitch=cols>1?first[1].getBoundingClientRect().left-first[0].getBoundingClientRect().left:0,shift=rem&&cols>1?Math.round((cols-rem)/2*pitch*10)/10:0;
+  kids.forEach((k,i)=>{const v=shift&&i>=kids.length-rem?shift+'px 0':'';if(k.style.translate!==v)k.style.translate=v;});
+  if(!g._wspCenterRO&&typeof ResizeObserver==='function'){let q=false;g._wspCenterRO=new ResizeObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;if(g.isConnected)centerLastRow(card);});});g._wspCenterRO.observe(g);}}}
 // V3.6.16: reserve the wind value width once per layout (see CSS); the card's own fit then works inside it.
 function windStable(card){const root=card.shadowRoot;for(const read of root?.querySelectorAll('.wind-module .windread')||[]){const body=read.closest('.windbody'),live=read.querySelector('[data-live=wind_speed]');if(!body||!live)continue;
   const key=[Math.round(body.getBoundingClientRect().width),body.dataset.size,root.querySelector('.overview')?.dataset.preset,live.querySelector('small')?.textContent].join('|');if(read._wspStableKey===key)continue;
@@ -369,6 +412,13 @@ function windStable(card){const root=card.shadowRoot;for(const read of root?.que
 const CHART_CHEV=`<svg viewBox="0 0 24 40" aria-hidden="true"><defs><linearGradient id="wspChartGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ce"/><stop offset=".3" stop-color="#e9cf96"/><stop offset=".55" stop-color="#8f6a3c"/><stop offset=".78" stop-color="#f3dcb0"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs><path d="M7 4 L19 20 L7 36" fill="none" stroke="url(#wspChartGold)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 4 L19 20 L7 36" fill="none" stroke="#fff5cd" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.6 -.6)"/></svg>`;
 function chartKey(card){return 'wsp.detail.chart:'+(card._config?.storage_key||card._config?.title||'card');}
 function chartTall(card){try{return localStorage.getItem(chartKey(card))==='tall'}catch{return false}}
+// V3.7.0 (operator): every statistics block (overview and detail) is centred: all values in ONE row when every column fits
+// its widest label/value, otherwise a compact centred 2 x 2. Decided from the block's real width, not from the device.
+function statCells(g){return [...g.children].filter(x=>getComputedStyle(x).display!=='none');}
+function layoutStats(g){const cells=statCells(g);if(!cells.length)return null;const w=g.getBoundingClientRect().width;if(!w)return null;
+  let need=0;for(const c of cells)for(const t of c.children){const r=document.createRange();r.selectNodeContents(t);need=Math.max(need,Math.ceil(r.getBoundingClientRect().width));}
+  const gap=10,n=cells.length,want=n<=4&&n*(need+12)+(n-1)*gap<=w?'row':n>1?'pair':'row';
+  if(g.dataset.wspCols!==want)g.dataset.wspCols=want;g.style.setProperty('--wsp-n',String(n));return {cells,n,want};}
 // V3.6.16: detail tiles — chart height = original + saved statistics row (+ value height when expanded).
 function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?.querySelectorAll('.detail .panel')||[]){const chart=pan.querySelector(':scope>.chart'),val=pan.querySelector(':scope>.value');if(!chart)continue;
   if((!pan._wspChartBase||pan._wspChartBase.chart!==chart)&&!chart.getBoundingClientRect().height){if((pan._wspRetry=(pan._wspRetry||0)+1)<=20)requestAnimationFrame(()=>syncDetailChart(card));continue;}
@@ -381,8 +431,7 @@ function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?
   if(pan._wspMO){const watch=[pan.querySelector(':scope>.statgrid'),chart].filter(Boolean);if(!pan._wspWatch||pan._wspWatch.length!==watch.length||pan._wspWatch.some((x,i)=>x!==watch[i])){pan._wspMO.disconnect();for(const x of watch)pan._wspMO.observe(x,x===chart?{childList:true}:{childList:true,subtree:true,characterData:true});pan._wspWatch=watch;}}
   const g=pan.querySelector(':scope>.statgrid'),cells=g?[...g.children].filter(x=>getComputedStyle(x).display!=='none'):[]/* V3.6.19: computed style, not offsetParent (layout-dependent; null under WebKit here in CI run 48411239999) */;let extra=0;
   if(g&&!g.getBoundingClientRect().width&&(pan._wspRetry=(pan._wspRetry||0)+1)<=20){requestAnimationFrame(()=>syncDetailChart(card));continue;}
-  if(g){const want=cells.length===4?(g.getBoundingClientRect().width>=290?'4':'2'):'';if((g.dataset.wspCols||'')!==want){if(want)g.dataset.wspCols=want;else delete g.dataset.wspCols;}}
-  if(cells.length===4){const rows=new Set(cells.map(x=>Math.round(x.getBoundingClientRect().top))).size,w=g.getBoundingClientRect().width,cols=Math.max(1,Math.floor((w+8)/(95+8))),before=Math.ceil(4/cols),rowH=cells[0].getBoundingClientRect().height+parseFloat(getComputedStyle(g).rowGap||'5');extra=Math.max(0,(before-rows)*rowH);}
+  if(g&&cells.length){layoutStats(g);const rows=new Set(cells.map(x=>Math.round(x.getBoundingClientRect().top))).size,w=g.getBoundingClientRect().width,cols=Math.max(1,Math.floor((w+8)/(95+8))),before=Math.ceil(cells.length/cols),rowH=cells[0].getBoundingClientRect().height+parseFloat(getComputedStyle(g).rowGap||'5');extra=Math.max(0,(before-rows)*rowH);}
   pan.style.setProperty('--wsp-extra',Math.round(extra)+'px');if(!pan.hasAttribute('data-wsp-extra'))pan.setAttribute('data-wsp-extra','');
   if(val)pan.style.setProperty('--wsp-vh',Math.round(val.getBoundingClientRect().height)+'px');
   // DOM order, not measured heights (WebKit may not have laid the panel out yet): the chart must follow the value,
@@ -399,8 +448,45 @@ function syncDetailChart(card){const root=card.shadowRoot;for(const pan of root?
   if(btn){const top=Math.round(chart.offsetTop+chart.offsetHeight-50)+'px',left=Math.round(chart.offsetLeft+chart.offsetWidth-32)+'px';if(btn.style.top!==top)btn.style.top=top;if(btn.style.left!==left)btn.style.left=left;const t=tall?'Verlauf wieder unter den Wert setzen':'Verlauf neben den Wert vergrößern';btn.setAttribute('aria-label',t);btn.title=t;btn.setAttribute('aria-pressed',String(tall));}}
  if(root&&!root._wspChartBound){root._wspChartBound=true;root.addEventListener('click',e=>{const b=e.target.closest?.('.wsp-chart-size');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
   try{localStorage.setItem(chartKey(card),chartTall(card)?'normal':'tall')}catch{}syncDetailChart(card);},true);}}
+// V3.7.0: overview tiles — same centred statistics; a saved row goes to the chart (fixed charts: height, growing charts:
+// min-height), measured against the card's own CSS with our extra removed, cached per layout.
+function syncOverviewStats(card){const root=card.shadowRoot;for(const pan of root?.querySelectorAll('.overview .panel')||[]){const g=pan.querySelector(':scope>.statgrid'),chart=pan.querySelector(':scope>.chart');
+  if(!g||getComputedStyle(g).display==='none'||!g.getClientRects().length){if(pan.hasAttribute('data-wsp-ov-extra'))pan.removeAttribute('data-wsp-ov-extra');continue;}
+  if(!pan._wspOvMO&&typeof MutationObserver==='function'){let q=false;pan._wspOvMO=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;if(pan.isConnected)syncOverviewStats(card);});});pan._wspOvMO.observe(g,{childList:true,subtree:true,characterData:true});}
+  const res=layoutStats(g);if(!res||!chart)continue;const cells=res.cells,rows=new Set(cells.map(x=>Math.round(x.getBoundingClientRect().top))).size,before=Math.ceil(cells.length/2);
+  const rowH=cells[0].getBoundingClientRect().height+parseFloat(getComputedStyle(g).rowGap||'5'),extra=Math.max(0,Math.round((before-rows)*rowH));
+  const key=[Math.round(pan.getBoundingClientRect().width),root.querySelector('.overview')?.dataset.preset,root.querySelector('.overview')?.dataset.density,extra].join('|');
+  if(pan._wspOvKey===key)continue;pan._wspOvKey=key;pan.removeAttribute('data-wsp-ov-extra');
+  const cs=getComputedStyle(chart),grow=parseFloat(cs.flexGrow)>0;pan.style.setProperty('--wsp-ov-h',Math.round(chart.getBoundingClientRect().height)+'px');pan.style.setProperty('--wsp-ov-min',(parseFloat(cs.minHeight)||0)+'px');pan.style.setProperty('--wsp-ov-extra',extra+'px');
+  if(extra)pan.setAttribute('data-wsp-ov-extra',grow?'grow':'fixed');}}
+// V3.7.2: the astronomy line names the same light phase as the weather icons ("Abenddämmerung", "Einbrechende Nacht" …);
+// the technical twilight term, the solar altitude and the measured light stay available in the tooltip.
+function syncSolarPhase(card){const el=card.shadowRoot?.querySelector('[data-solar-phase]');if(!el)return;
+ // the card may rewrite this line after our pass (sky render in a later frame): follow every rewrite before the next paint.
+ // V3.7.12: microtask instead of the next animation frame – the technical label never shows for a frame, and frozen or
+ // throttled frames (WebKit, background tabs) no longer leave it standing. Equal content ends the exchange.
+ if(!el._wspPhaseMO&&typeof MutationObserver==='function'){let q=false;el._wspPhaseMO=new MutationObserver(()=>{if(q)return;q=true;queueMicrotask(()=>{q=false;if(el.isConnected)syncSolarPhase(card);});});el._wspPhaseMO.observe(el,{childList:true,subtree:true,characterData:true});}
+if(!el.innerHTML){el.removeAttribute('title');return;}
+ const lp=lightPhase(card);if(!lp)return;const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const html=' · <b>'+esc(lp.text)+'</b>',title=lp.tech+(lp.measured?' · '+lp.measured:'');if(el.innerHTML!==html)el.innerHTML=html;if(el.title!==title){el.title=title;el.setAttribute('aria-description',title);}}
+// V3.7.2 (operator): the astronomy badge floats instead of taking its own layout row – on the iPad below the gear, on
+// phones smaller (≈ -30 %) at the left end of the motto row (the motto moves aside, never underneath). Desktop unchanged.
+// A gentle hover (±2 px) unless reduced motion; positions are computed from the real layout, so it never covers names.
+function floatSkyBadge(card){const root=card.shadowRoot,hd=root?.querySelector('.shell>header'),bd=hd?.querySelector('.wsp-sky-badge');if(!hd||!bd)return;
+ const H=hd.getBoundingClientRect(),hw=H.width,mode=hw<=720?'phone':hw<=1200?'gear':'';const center=hd.querySelector('[data-aie-center]'),motto=center?.querySelector(':scope>.wsp-motto');
+ if(bd.dataset.wspFloat!==mode){if(mode)bd.dataset.wspFloat=mode;else delete bd.dataset.wspFloat;}
+ if(!mode||bd.hidden){for(const k of ['left','top'])bd.style.removeProperty(k);if(motto)delete motto.dataset.reserve;return;}
+ const w=bd.getBoundingClientRect().width,h=bd.getBoundingClientRect().height;let x,y;
+ if(mode==='gear'){const g=hd.querySelector('[data-diag-gear]')?.getBoundingClientRect();if(!g)return;x=Math.min(g.left+g.width/2-w/2,g.right-w)-H.left;y=g.bottom+10-H.top;if(y+h>H.height-2)y=Math.max(0,H.height-h-2);}
+ else{const c=center?.getBoundingClientRect(),m=motto?.getBoundingClientRect();if(!c)return;x=c.left-H.left+12;y=(m?m.top+m.height/2:c.top+12)-h/2-H.top;
+  // the motto stays centred on the full width; it only keeps clear of the badge on both sides (symmetric reserve)
+  if(motto){const r=String(Math.ceil(w+12+10));if(motto.dataset.reserve!==r)motto.dataset.reserve=r;}}
+ const L=Math.round(x)+'px',T=Math.round(y)+'px';if(bd.style.left!==L)bd.style.left=L;if(bd.style.top!==T)bd.style.top=T;}
+// the motto keeps one line: if a long saying does not fit its row (e.g. next to the badge), its type steps down (≥ 11 px)
+function fitMotto(card){const m=card.shadowRoot?.querySelector('[data-aie-center]>.wsp-motto'),sp=m?.firstElementChild;if(!sp)return;sp.style.removeProperty('font-size');if(!sp.textContent)return;
+ const avail=m.clientWidth-2*(Number(m.dataset.reserve)||0)-8,need=sp.scrollWidth;if(need>avail&&avail>0){const fs=parseFloat(getComputedStyle(sp).fontSize);sp.style.fontSize=Math.max(11,Math.floor(fs*avail/need*10)/10)+'px';}}
 export function bindLunarDrag(card){
- const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);for(const f of [windStable,syncDetailChart])try{f(card)}catch(e){card._wspSyncError=f.name+': '+(e?.message||e);}if(!btn)return;
+ const root=card.shadowRoot,btn=root?.querySelector('.sky-panel [data-lunar-toggle]');syncGlassInstruments(card);keepEszett(root);goldChevronLinks(root);nightStatus(card);syncHumidity(card);for(const f of [windStable,syncOverviewStats,syncDetailChart,centerLastRow,syncSolarPhase,floatSkyBadge,fitMotto,syncFireworks])try{f(card)}catch(e){card._wspSyncError=f.name+': '+(e?.message||e);}if(!btn)return;
  syncLunarUp(card);syncPanelHeads(card);
  if(!root._lunarDragBound){root._lunarDragBound=true;let drag=null;
   root.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-lunar-toggle]');if(!t||e.button!==0)return;const start=parseFloat(t.style.getPropertyValue('--lunar-shift'))||0;drag={t,x:e.clientX,y:e.clientY,start,armed:false,id:e.pointerId};});
@@ -435,7 +521,23 @@ export const lunarGlassCSS=`.moon-cycle>.wsp-glass-toggle{position:absolute;righ
 .moon-cycle>.wsp-glass-toggle img{width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1px 2px #000c);transition:transform .15s,filter .15s}
 .moon-cycle>.wsp-glass-toggle:hover img{filter:drop-shadow(0 0 5px #f4c368aa) brightness(1.12)}
 .moon-cycle>.wsp-glass-toggle:active img{transform:scale(.9)}
-.moon-cycle>.wsp-glass-toggle:focus-visible{outline:2px solid #e9cf96;outline-offset:1px}`;
+.moon-cycle>.wsp-glass-toggle:focus-visible{outline:2px solid #e9cf96;outline-offset:1px}
+/* V3.7.6/3.7.7 (operator): availability always right-aligned. Wide drawers (landscape, tablet, desktop) keep '● 16/16 verfügbar';
+   narrow drawers (phone portrait) switch to the short form '16/16 ✓'. The word stays for screen readers and tests. */
+[data-system-controls] .system-drawer .status-row{justify-content:flex-end}
+.status-row>[data-status]{margin-left:auto;white-space:nowrap}.status-row>[data-status] .status-ok{display:none;width:14px;height:14px;margin-left:7px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.6l3.6 3.6L13.6 4' fill='none' stroke='%2379cb96' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px #79cb96aa)}
+@container station (max-width:620px){.system-drawer .status-row>[data-status] .status-word{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}.system-drawer .status-row>[data-status] .status-dot-ok{display:none}.system-drawer .status-row>[data-status] .status-ok{display:inline-block}.system-drawer .status-row{column-gap:4px}.system-drawer .diag-meters{gap:2px!important}.system-drawer .diag-meters>.diag-button{padding-inline:1px!important}.system-drawer .status-row>[data-status]{padding-inline:9px!important}.system-drawer .status-row>[data-status] .status-ok{width:12px;height:12px;margin-left:5px}}
+/* V3.7.6 (operator): on mobile every small value tile is laid out like Ambient – icon above, label and value centered. */
+@container(max-width:479px){.shell .overview[data-preset] .mini-metric{grid-template-columns:1fr;justify-items:center;text-align:center}.shell .overview[data-preset] .mini-metric ha-icon{grid-row:auto;margin:auto}}
+/* V3.7.6 (operator): the main tabs of the settings dialog sit centered like the other buttons; auto margins keep the first tab reachable when the row scrolls. */
+.menu.menu[data-aie-dialog] .menubox .aie-primary-nav>button:first-child{margin-left:auto!important}.menu.menu[data-aie-dialog] .menubox .aie-primary-nav>button:last-child{margin-right:auto!important}
+/* V3.7.6 (operator): eye off = solid pane. The window becomes opaque deep blue; rim, glints and sheen stay, blur and see-through go. */
+.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle[data-glass-clear]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:0 0 1px rgba(255,255,255,.7),0 0 6px rgba(226,236,255,.38),0 0 20px rgba(172,198,255,.3),0 22px 48px rgba(0,0,0,.58),
+  inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.1),inset -1px 0 0 rgba(255,255,255,.07),inset 0 0 36px rgba(160,186,255,.09),inset 0 0 0 3000px rgba(12,19,34,.93)!important}
+/* WebKit 2405: keep each fitted grid item at its allocated row height after SVG replacement. */
+.overview[data-preset=one_pager][data-one-fit=true]>.sky-panel,
+.overview[data-preset=one_pager][data-one-fit=true]>.grid>.panel{height:100%}`;
 function lunarGlassOn(){try{return localStorage.getItem(LUNAR_GLASS_KEY)!=='off'}catch{return true}}
 export function bindLunarGlass(card){
  const root=card.shadowRoot,cycle=root?.querySelector('.sky-panel .moon-cycle');if(!cycle)return;

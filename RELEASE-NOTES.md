@@ -1,33 +1,56 @@
-# Weather Station Premium · V3.6.20 FINAL
-Originalentwicklung und ursprünglicher Urheber: Christian Köhler.
-Lokale Wetterdaten. Intelligente Auswertung. Präzise Instrumente.
+# V3.7.13 FINAL – Release Notes
+## Wetter erleben – noch persönlicher
 
-Gepinnter Quellstand: `a21dc68b67102630f224307cdc67f9c0b5a88562`.
+### Verbesserungen an der Benutzeroberfläche (UI)
+- Zwei Wetterzustände stehen übersichtlich nebeneinander; ab drei Zuständen steht das Karussell zur Verfügung.
+- Statistikwerte werden zentriert und nutzen bei ausreichendem Platz eine gemeinsame Zeile. Der Verlauf erhält dadurch mehr Raum.
+- Größere Außenklima-Werte, zentrierte kleine Kacheln und einheitliche goldene Windrichtungsbeschriftungen verbessern die Lesbarkeit.
+- Die mobile Ansicht erhielt kompakte Verfügbarkeitsangaben, eine stabile Logogröße und einheitlich angeordnete Messwerte. Auf größeren Displays bleibt die ausführliche Verfügbarkeitsanzeige erhalten.
+- Das Mondfenster kann blickdicht dargestellt werden, damit die Mondphasen auch bei intensiven Wettereffekten gut erkennbar bleiben.
 
-## Highlights gegenüber V3.5.6
-- Einrichtungsassistent: technische Diagnose, priorisierte Wetterstationsauswahl, sichtbare Geräteauswahl, korrekte Zuordnungsherkunft, lesbare Auswahllisten, semantische Innenklima-Filter und automatisch berechneter Innentaupunkt mit manueller Alternative.
-- Blitzortung: Zählereinheit ↯, gemeinsame standortbezogene Zuordnung mit manueller Einzeländerung, korrekter Bereitschaftsstatus bei noch unbekannter Entfernung/Azimut. Keine amtliche Warnfunktion.
-- Kompass: eisblaue Spitze bei schwachem Wind, Bernstein-Stufe, Richtungsschwankungen mit nachglühendem Streubogen, Böen-Flattern und zeitstabile Federbewegung.
-- Wetterkarussell: frei drehbar mit sanftem Einrasten, auch wenn alle Zustände sichtbar sind; korrigierter Schwung und stabilisiertes Verhalten bei zwei Zuständen.
-- Premium-Instrumente: Gold-Lockup, Sonne-/Mond-Embleme, einheitliche goldene Chevrons, Glas-Instrumente optional, Außenklima-Spektrum in Edelstahl und Bronze mit wählbaren Platin-Markern, kompaktere Kacheln und verbesserte Historienansichten.
-- Wind-Kachel und Wetterglas stabilisieren kleine Layoutänderungen; Detailstatistik kompakter, Verlauf optional vergrößerbar; WebKit-Chevron-Fix bei initial noch nicht vermessener Ansicht.
-- Mondfenster im Master öffnet nach oben, sofern Platz vorhanden. Bestehende Wetter-/Astronomieeffekte bleiben erhalten.
+### Wetterintelligenz & verständliche Sprache
+- Wetterbegriffe folgen der Eindeutigkeit der Messwerte: Die Wortwahl richtet sich nach Messwerten und Sicherheit der Erkennung.
+- Neue Zustände für Sommertage, Schwüle, böigen Wind und erhöhten UV-Index ergänzen die Auswertung.
+- Ein optionaler Leitspruch bringt Abwechslung in den Alltag. Risikohinweise haben Vorrang und erscheinen in Bernstein; sie ersetzen keine amtlichen Warnungen.
+- Sonnenaufgang, Dämmerung, erstes Morgenlicht und einbrechende Nacht werden einheitlich und verständlich dargestellt.
 
-## Installation und Aktualisierung
-HACS Custom Repository https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation, Kategorie Integration. Vor Update HA-Backup inkl. Datenbank. Freigegebene Version installieren, HA neu starten. Bestehende Integration und Zuordnungen behalten; kein PKG, keine manuelle Ressourcenregistrierung, kein Löschen der Registry/Recorder. Home Assistant 2026.9.0 ist die geprüfte Mindestbasis des nativen Testharness. Reale PROD-Aktualisierung und Downgrade wurden nicht separat abgenommen.
+### Wetter- und Himmelseffekte
+- Die Effektvorschau wurde neu geordnet: Wetter, Himmel, Gimmicks, Silvester und Darstellung sind einzeln aufklappbar. Das Vorschaubild bleibt sichtbar, während die Einstellungen gescrollt werden.
+- Die geöffneten Kategorien bleiben gespeichert; Erklärungen sind über dezente Info-Symbole erreichbar.
+- Bestehende Wetterglas- und Astronomieeffekte werden übernommen. Astronomische Hinweise und lockere Sprüche können unabhängig voneinander abgeschaltet werden.
 
-## Grenzen und Qualitätssicherung
-- DWD/SWIS/SWSMOS: Machbarkeitsprüfung; keine aktive Datenanbindung in diesem Release.
-- Regionale Wetterdaten sind keine lokale Messung; AIE-Risikohinweise keine amtlichen Warnungen.
-- [DEV-CI 48436385334](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/actions/runs/48436385334): 24/24 Gruppen, Preservation-Gate, HA 16/16, Chromium 777 und WebKit 776 Einzelprüfungen, Node und Offline-Demo bestanden. [Transfer 48490765616](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/actions/runs/48490765616) und [isolierte Kandidatenprüfung 48490771640](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/actions/runs/48490771640) bestanden.
-- [Erweiterte FINAL-QA 48537200011](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/actions/runs/48537200011): 13/13 Gruppen, 1.553/1.553 Browserprüfungen, Offline-Demo in beiden Engines bestanden. Frühere WebKit-Auffälligkeiten (48491410342, 48505696171) transparent dokumentiert; A/B-Diagnose 48530841150 zeigte denselben sporadischen Sonnenlabel-Fehler auch im Original-DEV, FINAL 3/3 bestanden. Nach Angleichung der Testumgebung vollständiger Lauf erfolgreich; Einzelursache nicht abschließend bewiesen. Keine Produktcodeänderung.
-- Betreiber bestätigt fehlerfreien Betrieb der installierten V3.6.20 DEV und gezielte reale Geräte-Testliste 9/9 (iPad/Android). Simulierte Tests und reale Geräteabnahme bleiben getrennt. Master-Luftfeuchteprüfung ist nicht gleichbedeutend mit synthetischem Clean-DOM-Klick.
-- Gemeinschaftslizenz, Urheber- und Drittanbieterhinweise unverändert; Neue Marken- und Astronomie-Embleme sind in den Quellarchiven als vom Projektinhaber bereitgestellte Originale dokumentiert. HACS Custom Repository ist nicht offizieller Standardkatalog.
+### Silvester – eine Feuerwerksschau
+- Acht Feuerwerksprogramme, Einzeleffekte, ein Finale und eine beschleunigte Mitternachtsdramaturgie stehen in der installierten Effektvorschau zur Auswahl.
+- Das saisonale Live-Feuerwerk beginnt zurückhaltend, steigert sich zur Nacht und erreicht um Mitternacht seinen Höhepunkt. Wind beeinflusst Rauch und Funken.
+- Die Darstellung erstreckt sich über die Wetterstation und respektiert die eingestellten Schutzbereiche und das Mondfenster. Außerhalb des Jahreswechsels bleibt die Feuerwerksengine inaktiv.
+- Ein zeitlich begrenzter Live-Test ermöglicht es, die Silvesternacht unabhängig vom tatsächlichen Datum auszuprobieren. Keine Toneffekte.
+- **Demo-Grenze:** Die portable Einzeldatei unterstützt kein Feuerwerk; die modulare Web-Demo wird separat bereitgestellt und geprüft.
 
-## Stabilisierung V3.6.18–V3.6.20
-- Chevron zum Vergrößern des Verlaufs bleibt bei asynchronem Datenempfang und Zeitraumwechsel bestehen; getrennt vom neu gezeichneten Verlaufsmarkup.
-- Detailstatistik berücksichtigt sichtbare Zellen anhand des berechneten Stils; reagiert selbstständig auf verspätete Verlaufs- und Statistikdaten. Einzeilige Darstellung bei ausreichend Platz, auch unter WebKit.
-- Karussell-Ruheprüfung misst nach dem Stillstand; Kriterien bleiben unverändert. Neue Regressionen für Verlauf-Neuzeichnung und verspätete Statistikdaten bestanden im vollständigen DEV-CI. Betreiber bestätigte Chevron-Sichtbarkeit/Bedienbarkeit, einzeilige Statistik und Verlaufspersistenz auf dem iPad sowie Karussell auf Android. Eine separate zeitgesteuerte Reproduktion verspäteter Daten auf echten Geräten ist nicht belegt.
+### Einrichtung, Sicherung & Wiederherstellung
+- Der Einrichtungsassistent kann erneut durchlaufen werden. Sensorzuordnungen lassen sich gezielt zurücksetzen oder aus einer vorhandenen Sicherung wiederherstellen.
+- Änderungen werden zuerst als prüfbarer Entwurf angezeigt und erst nach Bestätigung übernommen. Der vorherige Zuordnungsstand wird dabei gesichert; Messwertverläufe und Entitätsidentitäten bleiben erhalten.
 
-## Lizenz und Support
-Die unveränderte Gemeinschaftslizenz regelt private, berufliche und kommerzielle Nutzung. [Projekt und Demos](https://thedaimos.github.io/project-hub/) · [Support](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/issues)
+### Performance & Stabilität
+- Mobile Darstellung und Einstellungsmenü wurden überarbeitet; fehlende Bestandteile der portablen Demo wurden ergänzt.
+- Die Feuerwerksengine wird bedarfsgerecht geladen; während der Effektvorschau pausiert das Live-Feuerwerk.
+
+### Stabilisierung der Darstellung
+- Wetterbegriffe erhalten einen festen zweizeiligen Platz, sodass wechselnde Tageswörter die Kopfzeile nicht verschieben. WebKit erhält eine zusätzliche Reserve für die Textbreite.
+- Das Wort „möglich“ wird gezielt nur bei unklaren Messwerten in ausgewählten Wetterlagen eingesetzt; die Anzahl gleichzeitiger solcher Hinweise ist begrenzt. Bei sehr hoher Feuchte und geringem Taupunktabstand wird mindestens eine neblige Lage beschrieben.
+- One-Pager-Instrumente und Himmelsfeld behalten nach der Rückkehr aus einer Detailansicht die vorgesehene Höhe. Abgeschlossene Karussellanimationen werden sauber entfernt.
+
+## Qualitätssicherung / Quality assurance
+
+- DEV: 27/27 Prüfgruppen, 18/18 HA-Tests, 36/36 Wetterwortprüfungen, beide Browser und Offline-Demo erfolgreich (Run 49026999272).
+- FINAL: 15/16 Prüfgruppen bestanden (Run 49028390280). Einmalige Wiederholung (49036920986): ursprüngliche Luftfeuchte-Tap-Abweichung nicht erneut aufgetreten; stattdessen fehlende gemessene Böenbewegung im Messfenster und 4 px Höhenabweichung bei 390 px. Diese drei Beobachtungen bleiben dokumentiert, sind nicht als bestandene Prüfungen ausgewiesen und wurden vom Betreiber nach Offenlegung zur Veröffentlichung akzeptiert. Kein Eingriff in gewolltes Nachfedern, keine Änderung von Zeitgrenzen.
+- Geräteabnahme: V3.7.10 vollständig getestet; V3.7.13 positiv mit Wetterkarussell und Sprüchen mangels geeigneter natürlicher Wetterlage nicht separat verprobt.
+- Originalentwicklung und ursprünglicher Urheber: Christian Köhler. Bestehende Gemeinschaftslizenz und Rechte Dritter unverändert.
+
+## English – What's new
+- Two weather states side by side, carousel from three states onward; improved statistics, charts, climate values, mobile availability indicators and stable header. An opaque lunar window improves legibility.
+- Measurement-aware weather wording, new summer-day, humid, gusty and UV states, optional daily mottos and prioritized amber risk messages. Consistent twilight and light-phase labels. Risk hints do not replace official warnings.
+- Grouped effect preview with persistent categories and a fixed visible preview. Optional astronomical hints and humorous sayings.
+- Silent seasonal fireworks with eight programmes, single effects, finale and simulated midnight. Live rendering follows the card's weather-glass coverage and wind inputs. Lazy loading and suspension of live fireworks during preview. The portable single-file demo does not include fireworks; a modular web demo requires separate deployment and verification.
+- Setup wizard supports reviewable draft changes, reset and restoration of sensor mappings with preservation of entity identities and history.
+- Stable two-line weather labels, WebKit width reserve, grid fill and completed FLIP cleanup improve layout stability. Intended spring dynamics remain unchanged.
+- QA: all 27 DEV groups passed, including 18 native HA tests and 36 weather-word checks. Extended FINAL QA passed 15/16 groups. The bounded repeat did not reproduce the humidity tap failure, but reported no measured gust flutter and a 4 px mobile height deviation. These are disclosed and accepted release residuals, not passed checks. Physical-device feedback is positive except weather carousel and sayings not separately tested under current weather conditions.

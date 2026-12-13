@@ -16,6 +16,10 @@ export function controlMarkup(card,asset,diagnosticMarkup){
 export function toggleControls(card,open=!card._systemOpen){
  card._systemOpen=!!open;
  const root=card.shadowRoot,wrap=root.querySelector('[data-system-controls]');if(!wrap)return;
+ // V3.7.6 (operator): the brand lockup keeps the size of the closed menu. Opening moves the diagnostics into the drawer,
+ // which widens the brand cell on mobile; the closed width is measured before that and held until the menu closes again.
+ const stack=root.querySelector('.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack');
+ if(stack){if(card._systemOpen&&wrap.dataset.open!=='true'){const w=stack.getBoundingClientRect().width;if(w>0)stack.style.maxWidth=w+'px';}else if(!card._systemOpen)stack.style.removeProperty('max-width');}
  const drawer=wrap.querySelector('.system-drawer'),button=wrap.querySelector('[data-system-toggle]');
  wrap.dataset.open=String(card._systemOpen);drawer.inert=!card._systemOpen;
  button.setAttribute('aria-expanded',String(card._systemOpen));
