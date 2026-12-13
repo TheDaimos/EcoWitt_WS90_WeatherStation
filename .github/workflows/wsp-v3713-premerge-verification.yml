@@ -1,0 +1,44 @@
+name: WSP V3.7.13 independent PRE-MERGE verification
+on:
+  push:
+    branches: [release-preparation/v3.7.13]
+    paths: ['.github/workflows/wsp-v3713-premerge-verification.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read back exact prepare archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49043947356 --repo "$GITHUB_REPOSITORY" --name WSP-FINAL-candidate-evidence --dir "$RUNNER_TEMP/prepare"
+          cd "$RUNNER_TEMP/prepare"
+          echo '1bddcc3fe88c9ff0778b8a9c0b3be3e10be7e956f682ba7b227b3438dfee1c74  PRE_MERGE-9d777df12245.zip' | sha256sum -c
+          echo '4d1a4664de91986543e78d78dbba781dab2329de04d0e5d1aaba5f3f05df3d37  PRE_MERGE-9d777df12245.bundle' | sha256sum -c
+          echo '6edc3f48f1894462712e12249f4276b13c2e22fd691925edac135db9adeeb435  Weather-Station-Premium-3.7.13-INSTALL.zip' | sha256sum -c
+          git -C "$GITHUB_WORKSPACE" bundle verify "$PWD/PRE_MERGE-9d777df12245.bundle"
+          test "$(git bundle list-heads PRE_MERGE-9d777df12245.bundle | cut -d' ' -f1)" = 9d777df1224501a8c2fec0fb5562449e75d31e54
+          python - <<'PY'
+          import json,zipfile
+          q=json.load(open('PREPARE.json'))
+          assert q['candidate_sha']=='26ad6b4185b1356a6bfb686de175a311c4ef6855'
+          assert q['base_sha']=='9d777df1224501a8c2fec0fb5562449e75d31e54'
+          assert q['mode']=='prepare' and q['license_approved']
+          assert zipfile.ZipFile(q['premerge']['zip']).testzip() is None
+          assert zipfile.ZipFile(q['install']['name']).testzip() is None
+          print('PASS independent PRE-MERGE readback and exact install parity')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WSP-V3.7.13-INDEPENDENT-PRE-MERGE
+          path: |
+            ${{ runner.temp }}/prepare/PRE_MERGE-*
+            ${{ runner.temp }}/prepare/PREPARE.json
+          retention-days: 90
