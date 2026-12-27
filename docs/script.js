@@ -19,6 +19,54 @@
 
 (() => {
   const versions = Object.freeze({
+  "3.8.65": {
+  "date": "2026-12-27",
+  "headline": [
+    "Deine Wetterstation wächst über sich hinaus.",
+    "Your weather station goes further."
+  ],
+  "de": "Weather Station PRO: regionale Wetterlage, DWD-/OPERA-Radar und amtliche Wetterwarnungen mit optionalem WeatherRouter.",
+  "en": "Weather Station PRO: regional weather, DWD/OPERA radar and official warnings with optional WeatherRouter.",
+  "groups": [
+    [
+      "◈",
+      "Weather Station PRO",
+      "Weather Station PRO",
+      [
+        "Optionaler WeatherRouter erweitert die eigene Wetterstation um regionale Messwerte und Fachkarten.",
+        "Standardansichten und lokale Sensorik bleiben ohne WeatherRouter verfügbar."
+      ],
+      [
+        "Optional WeatherRouter adds regional observations and specialist maps.",
+        "Standard views and local sensors remain available without WeatherRouter."
+      ]
+    ],
+    [
+      "↗",
+      "Radar & Warnungen",
+      "Radar & warnings",
+      [
+        "DWD-Radar und ergänzende OPERA-Abdeckung mit separater Quellenangabe.",
+        "Amtliche Warnungen im eigenen Warnungscenter; fehlende Daten sind keine Entwarnung."
+      ],
+      [
+        "DWD radar and complementary OPERA coverage with separate attribution.",
+        "Official warnings in a dedicated centre; missing data is not an all-clear."
+      ]
+    ],
+    [
+      "◇",
+      "Oberfläche & Einrichtung",
+      "Interface & setup",
+      [
+        "Responsive Fachkarten und kompakter Warnungsbereich. Willkommensfenster mit WeatherRouter-Links; die gewohnte Über-Ansicht und der Footer bleiben erhalten."
+      ],
+      [
+        "Responsive specialist views and compact warning area. Welcome screen includes WeatherRouter links; familiar About view and footer remain."
+      ]
+    ]
+  ]
+},
   "3.7.13": {
     "date": "2026-12-13",
     "headline": [
@@ -749,7 +797,7 @@
   const selector=document.getElementById("demo-version"), button=document.getElementById("demo-toggle"), mount=document.getElementById("demo-mount"), direct=document.getElementById("demo-direct"), title=document.getElementById("demo-version-title"), description=document.getElementById("demo-version-description");
   if(!selector || !button || !mount || !direct || !title || !description)return;
   const labels={de:["Demo starten","Demo schließen"],en:["Start demo","Close demo"]};
-  function active(){return versions[selector.value] || versions["3.7.13"];}
+  function active(){return versions[selector.value] || versions["3.8.65"];}
   function setOpen(open){
     if(open){const frame=document.createElement("iframe");frame.className="demo-iframe";frame.title="Weather Station Premium V"+selector.value+" "+(active().channel||"FINAL")+" – Simulation";frame.src=active().url;frame.referrerPolicy="no-referrer";mount.replaceChildren(frame);mount.hidden=false;}
     else{mount.replaceChildren();mount.hidden=true;}
@@ -782,3 +830,5 @@
   new MutationObserver(()=>{if(dialog.open)renderNotes();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   updateVersion();
 })();
+
+document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => { const status=document.getElementById('copy-status'); try { await navigator.clipboard.writeText(button.dataset.copy); status.textContent='✓ '+button.dataset.copy; } catch { status.textContent=button.dataset.copy; } }));
