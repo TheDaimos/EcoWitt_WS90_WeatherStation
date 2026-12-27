@@ -65,28 +65,24 @@ jobs:
           existing="$(git ls-remote origin refs/tags/$tag | cut -f1)"
           if [ -z "$existing" ]; then git tag "$tag" 7dc47edeb68227c785b660ea9b16217c623b0633; git push origin refs/tags/$tag; else test "$existing" = 7dc47edeb68227c785b660ea9b16217c623b0633; fi
           test "$(git ls-remote origin refs/tags/$tag | cut -f1)" = 7dc47edeb68227c785b660ea9b16217c623b0633
-          # GitHub's tag lookup does not reliably return draft releases. Use the authenticated list, then the release ID.
-          release_id="$(gh api --paginate repos/$GITHUB_REPOSITORY/releases?per_page=100 --jq '.[] | select(.tag_name == "v3.8.65") | .id')"
-          if [ -z "$release_id" ]; then
-            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --target 7dc47edeb68227c785b660ea9b16217c623b0633 --title 'Weather Station Premium V3.8.65 FINAL' --notes-file RELEASE-NOTES.md
-            release_id="$(gh api --paginate repos/$GITHUB_REPOSITORY/releases?per_page=100 --jq '.[] | select(.tag_name == "v3.8.65") | .id')"
-          fi
-          test -n "$release_id"
-          echo "Draft release ID: $release_id"
+          # Resume the authenticated draft created by this release task, strictly by ID.
+          release_id=499087345
           test "$(gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq '.draft')" = true
-          gh api --method PATCH repos/$GITHUB_REPOSITORY/releases/$release_id -f target_commitish=7dc47edeb68227c785b660ea9b16217c623b0633 --jq '{id,tag_name,draft,target_commitish}'
+          test "$(gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq '.name')" = 'Weather Station Premium V3.8.65 FINAL'
           test "$(gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq '.target_commitish')" = 7dc47edeb68227c785b660ea9b16217c623b0633
+          upload_url="$(gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq '.upload_url | split("{")[0]')"
+          test "$upload_url" = "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets"
           for f in "$out"/*; do
             name="$(basename "$f")"; digest="sha256:$(sha256sum "$f" | cut -d' ' -f1)"
             remote="$(gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq ".assets[] | select(.name == \"$name\") | .digest")"
             if [ -z "$remote" ]; then
-              gh release upload "$tag" "$f" --repo "$GITHUB_REPOSITORY"
+              curl --fail-with-body --silent --show-error --retry 2 -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary @"$f" "$upload_url?name=$name" | python -c 'import json,sys; j=json.load(sys.stdin); print(j["name"], j["digest"])'
               remote="$(gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq ".assets[] | select(.name == \"$name\") | .digest")"
             fi
             test "$remote" = "$digest"
           done
-          gh api --method PATCH repos/$GITHUB_REPOSITORY/releases/$release_id -F draft=false -f make_latest=true --jq '{id,tag_name,draft,html_url}'
-          test "$(gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq '.draft == false and .prerelease == false')" = true
+          gh api --method PATCH repos/$GITHUB_REPOSITORY/releases/$release_id -F draft=false -f make_latest=true -f tag_name=v3.8.65 -f target_commitish=7dc47edeb68227c785b660ea9b16217c623b0633 --jq '{id,tag_name,draft,html_url}'
+          test "$(gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq '.draft == false and .prerelease == false and .tag_name == "v3.8.65"')" = true
           gh api repos/$GITHUB_REPOSITORY/releases/$release_id --jq '{html_url,tag_name,draft,prerelease,assets:[.assets[]|{name,size,digest}]}'
   site:
     needs: publish
