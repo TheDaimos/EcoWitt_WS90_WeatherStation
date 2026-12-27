@@ -1,0 +1,29 @@
+name: WSP 3.8 FINAL exact-SHA HACS and Hassfest validation
+on:
+  push:
+    branches: [ops/reusable-final-pipeline]
+    paths: ['.github/workflows/wsp-38-final-validation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-repository-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7dc47edeb68227c785b660ea9b16217c623b0633
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = 7dc47edeb68227c785b660ea9b16217c623b0633
+          echo 'b4ff50b4b8e34b3d4438873aeb35f32d64fa0c4c9ffc75bdd0869da85d2996c2  LICENSE' | sha256sum -c
+          cmp LICENSE LICENSE.md
+          cmp LICENSE custom_components/weather_station_premium/LICENSE
+          cmp LICENSE custom_components/weather_station_premium/LICENSE.md
+      - uses: home-assistant/actions/hassfest@master
+      - uses: hacs/action@main
+        env:
+          REPOSITORY_REF: 7dc47edeb68227c785b660ea9b16217c623b0633
+        with:
+          category: integration
+          ignore: license
