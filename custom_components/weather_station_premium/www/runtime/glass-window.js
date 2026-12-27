@@ -3,13 +3,13 @@
    light hot-spots, frosted translucent pane (backdrop blur), inner bevel, diagonal reflections, corner star
    glints and a one-time sheen sweep when the window opens. Layout and content stay exactly as they are;
    only material, frame and light are added. Reusable for other windows via the class .wsp-glass. */
-import {lightPhase} from './weather-words.js?v=3.7.13-final';
-import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.13-final';
+import {lightPhase} from './weather-words.js?v=3.7.13';
+import {fireworksIntensity} from './fireworks/calendar.js?v=3.7.13';
 // V3.7.4 DEV (Claude): Silvester-Feuerwerk live – the engine module is only loaded when the New Year's Eve calendar asks
 // for fireworks (31.12. to the morning of 01.01.) or a live layer exists; otherwise this costs one date check per update.
 let fwLive=null;
 function syncFireworks(card){const on=card._wspFireworks||(()=>{try{if(localStorage.getItem('wsp.fireworks.live')==='0')return false;const o=JSON.parse(localStorage.getItem('wsp.fireworks.at')||'null'),run=o?Date.now()-(o.set||Date.now()):0;const d=o&&Number.isFinite(o.at)&&run<20*60000?new Date(o.at+run):new Date();return fireworksIntensity(d).value>0}catch{return false}})();
- if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.13-final')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
+ if(!on)return;(fwLive||=import('./fireworks/live.js?v=3.7.13')).then(m=>m.syncLive(card)).catch(e=>{card._wspSyncError='syncFireworks: '+(e?.message||e)});
  if(!card._wspFwTimer){card._wspFwTimer=setInterval(()=>{if(!card.isConnected){clearInterval(card._wspFwTimer);card._wspFwTimer=null;card._wspFireworks?.destroy();card._wspFireworks=null;return}syncFireworks(card)},30000)}}
 const S=':is(.overview[data-preset] .sky-panel .lunar-dock>.moon-cycle.moon-cycle,.wsp-glass.wsp-glass)';
 const RIM='conic-gradient(from 200deg at 50% 50%,#fff,rgba(196,214,244,.62) 9%,rgba(128,148,184,.42) 20%,rgba(232,240,255,.9) 31%,rgba(146,166,202,.46) 43%,rgba(120,140,176,.38) 56%,rgba(246,250,255,.98) 69%,rgba(150,170,206,.46) 81%,#fff)';
@@ -112,8 +112,8 @@ export const lunarDragCSS=`.sky-panel .lunar-toggle[data-lunar-toggle]{translate
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=compact]{--fit-dial:74px}
 .overview[data-preset=one_pager][data-one-fit=true] .wind-module.wind-module .windbody[data-size=maximized]{--fit-dial:118px}
 /* V3.6.5: the operator's gold brand lockup replaces the typeset wordmark, emblem line and edition (kept for screen readers). */
-.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack>.wsp-brand-lockup-img{display:block;width:100%;max-width:214px;height:auto;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
-.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-stack:has(>.wsp-brand-lockup-img)>:is(.wsp-wordmark,.wsp-emblem-line,.wsp-edition){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}/* V3.6.6 Gläserne Instrumente (operator option, Wetterdarstellung): every instrument tile becomes the lunar window's
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-signature>.wsp-brand-stack>.wsp-brand-lockup-img{display:block;width:100%;max-width:214px;height:auto;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+.shell>header>.aie-brand.wsp-brand-lockup>.wsp-brand-signature>.wsp-brand-stack:has(>.wsp-brand-lockup-img)>:is(.wsp-wordmark,.wsp-emblem-line,.wsp-edition){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}/* V3.6.6 Gläserne Instrumente (operator option, Wetterdarstellung): every instrument tile becomes the lunar window's
    glass, more open, so the sky layer behind the tiles (stars, shooting stars, meteors, aurora, clouds) stays visible and
    glides on behind the instruments instead of ending at the tile edge. Off = the original opaque tiles, unchanged. */
 .shell[data-glass-instruments=on] :is(section.panel,.view-hero,.detail-panel,.detail-card){
@@ -542,9 +542,9 @@ function lunarGlassOn(){try{return localStorage.getItem(LUNAR_GLASS_KEY)!=='off'
 export function bindLunarGlass(card){
  const root=card.shadowRoot,cycle=root?.querySelector('.sky-panel .moon-cycle');if(!cycle)return;
  let btn=cycle.querySelector(':scope>.wsp-glass-toggle');
- if(!btn){const ref=cycle.querySelector('img')?.getAttribute('src')||'';if(!ref)return;btn=document.createElement('button');btn.type='button';btn.className='wsp-glass-toggle';btn.dataset.lunarGlass='';btn.innerHTML='<img alt="">';btn.dataset.base=ref.replace(/[^/]*$/,'');cycle.append(btn);}
+ if(!btn){btn=document.createElement('button');btn.type='button';btn.className='wsp-glass-toggle';btn.dataset.lunarGlass='';btn.innerHTML='<img alt="">';cycle.append(btn);}
  if(!root._lunarGlassBound){root._lunarGlassBound=true;root.addEventListener('click',e=>{const t=e.target.closest?.('[data-lunar-glass]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();try{localStorage.setItem(LUNAR_GLASS_KEY,lunarGlassOn()?'off':'on')}catch{}bindLunarGlass(card);card._coverageMask?.invalidate?.();},true);}
- const on=lunarGlassOn(),src=btn.dataset.base+(on?'sensor-eye-open.png':'sensor-eye-closed.png'),label='Wettereffekte auf dem Mondfenster: '+(on?'an':'aus');
+ const on=lunarGlassOn(),src=card._asset(on?'sensor-eye-open':'sensor-eye-closed'),label='Wettereffekte auf dem Mondfenster: '+(on?'an':'aus');
  const img=btn.firstElementChild;if(img.getAttribute('src')!==src)img.setAttribute('src',src);
  if(btn.getAttribute('aria-label')!==label){btn.setAttribute('aria-label',label);btn.title=label+(on?' · antippen für klare Ansicht':' · antippen für Wetterglas');btn.setAttribute('aria-pressed',String(!on));}
  if(on===cycle.hasAttribute('data-glass-clear'))cycle.toggleAttribute('data-glass-clear',!on);

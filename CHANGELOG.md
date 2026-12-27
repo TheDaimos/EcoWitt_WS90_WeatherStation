@@ -19,3 +19,8 @@
 
 - Native Weather Station Premium integration and approved runtime artwork.
 - Source commit: c550f19a05b1b34a32057b232a868121248a1636.
+
+## 3.8.65 FINAL
+
+- Optional WeatherRouter PRO features, DWD weather and warning centre, radar and responsive specialist views.
+- Source commit: 182ba4aa8644131087314b0762e0c19b178b14a3.

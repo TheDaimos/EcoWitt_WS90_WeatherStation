@@ -1,4 +1,4 @@
-# Weather Station Premium · 3.7.13 FINAL
+# Weather Station Premium · 3.8.65 FINAL
 
 **Originalentwicklung und ursprünglicher Urheber: Christian Köhler**
 
@@ -20,6 +20,12 @@ Weather Station Premium verbindet Wetterstationen wie die Ecowitt WS90 und frei 
 - Zentrale Sensorzuordnung über den Einrichtungsassistenten, unabhängig vom Hersteller.
 - Optionale Seitenleiste und frei platzierbare Dashboard-Karte.
 - Lokale Verarbeitung ohne zusätzliches WSP-Cloudkonto. Die Datenanbindung der verwendeten Sensoren hängt von deren eigener Integration ab.
+
+## Neu in Version 3.8: Weather Station PRO
+
+Mit der optionalen, separat installierten Integration [WeatherRouter](https://github.com/TheDaimos/weather-router-pub) erweitert Weather Station Premium seine eigenen Sensoren um regionale DWD-Messwerte, Niederschlagsradar (DWD und ergänzend OPERA), amtliche Wetterwarnungen und Straßenwetter. Erweiterte Ansichten erscheinen automatisch bei erkanntem kompatiblem WeatherRouter. Ohne WeatherRouter funktioniert Weather Station Premium weiterhin eigenständig.
+
+Amtliche Warnungen, Messwerte, modellierte Wetterlagen und Vorhersagen werden unterschieden. Fehlende Daten sind keine Entwarnung. Die Kartenansichten zeigen Quellen und Datenstatus. WeatherRouter verwaltet die externen Daten; Weather Station Premium benötigt keine zusätzliche externe Wetterdaten-Speicherung für diesen Zweck.
 
 ## Installation über HACS
 
@@ -67,6 +73,6 @@ Vor einem Update ein HA-Backup erstellen. Die Integration über HACS aktualisier
 
 [Projektseite & Live-Demos](https://thedaimos.github.io/project-hub/) · [Fehler melden](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/issues)
 
-[Release Notes](RELEASE-NOTES.md) · [Versionshistorie](CHANGELOG.md) · [Quellstand](release-source.json) · [Vollständiger Quellcode](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/tree/c550f19a05b1b34a32057b232a868121248a1636) · [Lizenz](LICENSE) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
+[Release Notes](RELEASE-NOTES.md) · [Versionshistorie](CHANGELOG.md) · [Quellstand](release-source.json) · [Vollständiger Quellcode](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation_Pub/tree/182ba4aa8644131087314b0762e0c19b178b14a3) · [Lizenz](LICENSE) · [Rechte Dritter](THIRD_PARTY_NOTICES.md)
 
 Kostenlose private Nutzung nach der mitgelieferten Gemeinschaftslizenz. Berufliche und kommerzielle Nutzung unterliegt den dort festgelegten Genehmigungsbedingungen. Die Einbindung als HACS-Custom-Repository ist von einer Aufnahme in den HACS-Standardkatalog zu unterscheiden.
