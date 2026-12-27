@@ -627,7 +627,7 @@ jobs:
       - name: Install native Home Assistant and real browser harness
         if: always()
         run: |
-          python -m pip install aiohttp playwright==1.65.3 -r source/tests/integration/requirements.txt -r source/frontend/tests/requirements.txt
+          python -m pip install habluetooth==7.3.0 aiohttp playwright==1.65.3 -r source/tests/integration/requirements.txt -r source/frontend/tests/requirements.txt
           python -m pip install --no-deps --force-reinstall homeassistant==2026.9.0
           python -m playwright install --with-deps chromium webkit
       - name: Unit and native HA QA
@@ -635,7 +635,8 @@ jobs:
         run: |
           set -o pipefail
           cd source
-          python -m pytest -q tests --junitxml=../evidence/ha-junit.xml | tee ../evidence/ha.log
+          python -m pytest -q tests/integration --junitxml=../evidence/ha-junit.xml | tee ../evidence/ha.log
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -p pytest_asyncio.plugin -q --confcutdir=tests/unit tests/unit --junitxml=../evidence/unit-junit.xml | tee ../evidence/unit.log
       - name: Chromium and WebKit candidate smoke
         if: always()
         run: python -B candidate/.github/release-tools/browser-smoke.py "$PWD/source" 3.8.65 "$PWD/evidence/browser-results.json"
