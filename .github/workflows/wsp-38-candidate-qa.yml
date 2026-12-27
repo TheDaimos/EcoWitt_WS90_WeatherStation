@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: wsp-38-readonly-candidate
+  cancel-in-progress: true
 jobs:
   exact-candidate:
     runs-on: ubuntu-latest
@@ -33,6 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
+          git -C source fetch --no-tags --depth=1 origin 7b24756548d144e8ee22dd8150dec1f8f3541e86
           base64 -d > evidence/qa-reconciliation.patch <<'EOF'
           ZGlmZiAtLWdpdCBhL1RISVJEX1BBUlRZX05PVElDRVMubWQgYi9USElSRF9QQVJUWV9OT1RJQ0VTLm1kCmluZGV4IDgxMmE5ZjUu
           LjEzOWIwNTQgMTAwNjQ0Ci0tLSBhL1RISVJEX1BBUlRZX05PVElDRVMubWQKKysrIGIvVEhJUkRfUEFSVFlfTk9USUNFUy5tZApA
