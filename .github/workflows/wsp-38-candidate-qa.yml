@@ -611,8 +611,24 @@ jobs:
           bmRfdmVyc2lvbiddPT0nMy4wLjMnIiwiYXR0cmlidXRlc1snYmFja2VuZF92ZXJzaW9uJ109PSczLjguNjUnIiwxKSwoImxlbihy
           ZXN1bHRbJ2RhdGFfc2NoZW1hJ10uc2NoZW1hKT09NjIiLCJsZW4ocmVzdWx0WydkYXRhX3NjaGVtYSddLnNjaGVtYSk9PTY0Iiwy
           KSwoImxlbihlbnRyeS5vcHRpb25zWydiYWNrdXAnXVsnc291cmNlcyddKT09MzEiLCJsZW4oZW50cnkub3B0aW9uc1snYmFja3Vw
-          J11bJ3NvdXJjZXMnXSk9PTMyIiwxKV06CiBhc3NlcnQgcy5jb3VudChhKT09bjtzPXMucmVwbGFjZShhLHopCnAud3JpdGVfdGV4
-          dChzKQo=
+          J11bJ3NvdXJjZXMnXSk9PTMyIiwxKV06CiBhc3NlcnQgcy5jb3VudChhKT09bjtzPXMucmVwbGFjZShhLHopCgojIFYzLjggYWRk
+          cyBlaWdodCBkb2N1bWVudGVkIFBSTyBlbnRpdGllcyBhbmQgb25lIG9wdGlvbnMgc3RlcC4gS2VlcCB0aGUKIyBjb21wbGV0ZSBy
+          ZWdpc3RyYXRpb24gYXNzZXJ0aW9uLCBhbmQgdmVyaWZ5IGV4YWN0IG9sZCArIG5ldyBjYXRhbG9nIGlkZW50aXRpZXMuCmltcG9y
+          dCBqc29uLHN1YnByb2Nlc3MKY2F0YWxvZz0nY3VzdG9tX2NvbXBvbmVudHMvd2VhdGhlcl9zdGF0aW9uX3ByZW1pdW0vY2F0YWxv
+          Zy5qc29uJwpjdXJyZW50PWpzb24ubG9hZHMoKHIvY2F0YWxvZykucmVhZF90ZXh0KCkpWydlbnRpdGllcyddCm9sZD1qc29uLmxv
+          YWRzKHN1YnByb2Nlc3MuY2hlY2tfb3V0cHV0KFsnZ2l0JywnLUMnLHN0cihmKSwnc2hvdycsJ0hFQUQ6JytjYXRhbG9nXSkpWydl
+          bnRpdGllcyddCmFkZGVkPXsnYmluYXJ5X3NlbnNvci53ZXR0ZXJzdGF0aW9uX3JlZ2VuX25hZWhlcnRfc2ljaCcsJ3NlbnNvci53
+          ZXR0ZXJzdGF0aW9uX2dlZmFocicsJ3NlbnNvci53ZXR0ZXJzdGF0aW9uX3Byb2dub3NlX2Fid2VpY2h1bmcnLCdzZW5zb3Iud2V0
+          dGVyc3RhdGlvbl9yZWdlbl9hbmt1bmZ0Jywnc2Vuc29yLndldHRlcnN0YXRpb25fZmFocmJhaG56dXN0YW5kJywnc2Vuc29yLndl
+          dHRlcnN0YXRpb25fZmFocmJhaG50ZW1wZXJhdHVyJywnc2Vuc29yLndldHRlcnN0YXRpb25fZ2xhZXR0ZV9wcm9nbm9zZScsJ2Jp
+          bmFyeV9zZW5zb3Iud2V0dGVyc3RhdGlvbl9nbGFldHRlX21vZWdsaWNoJ30KYXNzZXJ0IGxlbihvbGQpPT0zMiBhbmQgbGVuKGN1
+          cnJlbnQpPT00MCBhbmQgc2V0KGN1cnJlbnQpPT1zZXQob2xkKXxhZGRlZAphc3NlcnQgYWxsKGN1cnJlbnRba109PXYgZm9yIGss
+          diBpbiBvbGQuaXRlbXMoKSkKYT0iYXNzZXJ0IGxlbihzZXQoRU5USVRJRVMpJmVudHJ5LnJ1bnRpbWVfZGF0YS5yZWdpc3RlcmVk
+          KT09MzIiCmFzc2VydCBzLmNvdW50KGEpPT0xCnM9cy5yZXBsYWNlKGEsImFzc2VydCBsZW4oRU5USVRJRVMpPT00MCBhbmQgc2V0
+          KEVOVElUSUVTKTw9ZW50cnkucnVudGltZV9kYXRhLnJlZ2lzdGVyZWQiKQphPSJbJ3dpemFyZCcsJ3N0YXRpb24nLCdzb3VyY2Vz
+          JywncGFyYW1ldGVycycsJ2Rpc3BsYXknLCdzeXN0ZW0nLCdyZWluaXRpYWxpemUnLCdyZXN0b3JlJ10iCmFzc2VydCBzLmNvdW50
+          KGEpPT0xCnM9cy5yZXBsYWNlKGEsIlsnd2l6YXJkJywnc3RhdGlvbicsJ3NvdXJjZXMnLCdwYXJhbWV0ZXJzJywncHJvJywnZGlz
+          cGxheScsJ3N5c3RlbScsJ3JlaW5pdGlhbGl6ZScsJ3Jlc3RvcmUnXSIpCnAud3JpdGVfdGV4dChzKQo=
           EOF
           git -C source apply --check ../evidence/qa-reconciliation.patch
           git -C source apply ../evidence/qa-reconciliation.patch
