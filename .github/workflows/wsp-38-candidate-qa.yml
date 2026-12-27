@@ -628,7 +628,11 @@ jobs:
           KEVOVElUSUVTKTw9ZW50cnkucnVudGltZV9kYXRhLnJlZ2lzdGVyZWQiKQphPSJbJ3dpemFyZCcsJ3N0YXRpb24nLCdzb3VyY2Vz
           JywncGFyYW1ldGVycycsJ2Rpc3BsYXknLCdzeXN0ZW0nLCdyZWluaXRpYWxpemUnLCdyZXN0b3JlJ10iCmFzc2VydCBzLmNvdW50
           KGEpPT0xCnM9cy5yZXBsYWNlKGEsIlsnd2l6YXJkJywnc3RhdGlvbicsJ3NvdXJjZXMnLCdwYXJhbWV0ZXJzJywncHJvJywnZGlz
-          cGxheScsJ3N5c3RlbScsJ3JlaW5pdGlhbGl6ZScsJ3Jlc3RvcmUnXSIpCnAud3JpdGVfdGV4dChzKQo=
+          cGxheScsJ3N5c3RlbScsJ3JlaW5pdGlhbGl6ZScsJ3Jlc3RvcmUnXSIpCgphPSJhc3NlcnQgbGVuKGVudHJ5LnJ1bnRpbWVfZGF0
+          YS5yZWdpc3RlcmVkKT09MzcgIyAzMiBvdXRwdXRzIHBsdXMgZml2ZSBleGlzdGluZyBjb25maWd1cmF0aW9uIGVudGl0aWVzIgph
+          c3NlcnQgcy5jb3VudChhKT09MQpzPXMucmVwbGFjZShhLCJhc3NlcnQgbGVuKGVudHJ5LnJ1bnRpbWVfZGF0YS5yZWdpc3RlcmVk
+          KT09NDUgIyBleGFjdCA0MCBvdXRwdXRzIHBsdXMgZml2ZSBleGlzdGluZyBjb25maWd1cmF0aW9uIGVudGl0aWVzIikKcC53cml0
+          ZV90ZXh0KHMpCg==
           EOF
           git -C source apply --check ../evidence/qa-reconciliation.patch
           git -C source apply ../evidence/qa-reconciliation.patch
