@@ -696,7 +696,8 @@ jobs:
               for p in Path(d).rglob('*'):
                   if p.suffix in ('.mjs','.js','.py','.json','.html') and p.is_file():
                       s=p.read_text()
-                      if '3.8.65' in s: p.write_text(s.replace('3.8.65','3.8.66'))
+                      t=s.replace('3.8.65','3.8.66').replace(r'3\.8\.65',r'3\.8\.66')
+                      if t!=s: p.write_text(t)
           PYTHON
       - name: Full JS regression on actual candidate ESM
         run: |
