@@ -1258,7 +1258,7 @@
     },
     "pro-diagnostics.js": {
       "bytes": 187206,
-      "sha256": "f17431c0200ea981a50007247632ffcc19a41db17eac474db44ca33e621f36c2"
+      "sha256": "0925632abf7db0a5e2e85b7820ca33357a9ec5ea71946f9a458162e9a53104f1"
     },
     "pro-mode.js": {
       "bytes": 9033,
@@ -1374,7 +1374,7 @@
     },
     "weather-station-premium.js": {
       "bytes": 192611,
-      "sha256": "bb0771044b17c0c05e0d0757191b8fcde4514788de3cca0d20126ab98995a2ae"
+      "sha256": "4076927e2a9f949d12d05990fe489fac633589c5a4143f894ba3078e2b91337d"
     },
     "weather-words.js": {
       "bytes": 29544,
@@ -1385,7 +1385,7 @@
       "sha256": "f6a734b51aa277d7a3812d9c76558914ed5d46001b7ba663355c671b63c1714d"
     }
   },
-  "frontend_version": "3.8.65",
+  "frontend_version": "3.8.66",
   "golden_master_commit": "ba51dd16065685624babee04e18d0af2969af9d5",
   "meteorological_reference_version": "2.4.0",
   "release_channel": "final",

@@ -1,5 +1,7 @@
 {
+  "filename": "weather_station_premium.zip",
   "hide_default_branch": true,
   "homeassistant": "2026.9.0",
-  "name": "Weather Station Premium"
+  "name": "Weather Station Premium",
+  "zip_release": true
 }

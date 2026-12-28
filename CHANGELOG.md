@@ -24,3 +24,8 @@
 
 - Optional WeatherRouter PRO features, DWD weather and warning centre, radar and responsive specialist views.
 - Source commit: 182ba4aa8644131087314b0762e0c19b178b14a3.
+
+## 3.8.66 FINAL
+
+- HACS/Marketplace: install from dedicated integration-root ZIP; avoid full repository archive and per-file fallback.
+- Runtime and artwork unchanged apart from version/cache identity; based on 3.8.65 FINAL.

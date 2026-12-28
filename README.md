@@ -1,4 +1,4 @@
-# Weather Station Premium · 3.8.65 FINAL
+# Weather Station Premium · 3.8.66 FINAL
 
 **Originalentwicklung und ursprünglicher Urheber: Christian Köhler**
 
@@ -26,6 +26,10 @@ Weather Station Premium verbindet Wetterstationen wie die Ecowitt WS90 und frei 
 Mit der optionalen, separat installierten Integration [WeatherRouter](https://github.com/TheDaimos/weather-router-pub) erweitert Weather Station Premium seine eigenen Sensoren um regionale DWD-Messwerte, Niederschlagsradar (DWD und ergänzend OPERA), amtliche Wetterwarnungen und Straßenwetter. Erweiterte Ansichten erscheinen automatisch bei erkanntem kompatiblem WeatherRouter. Ohne WeatherRouter funktioniert Weather Station Premium weiterhin eigenständig.
 
 Amtliche Warnungen, Messwerte, modellierte Wetterlagen und Vorhersagen werden unterschieden. Fehlende Daten sind keine Entwarnung. Die Kartenansichten zeigen Quellen und Datenstatus. WeatherRouter verwaltet die externen Daten; Weather Station Premium benötigt keine zusätzliche externe Wetterdaten-Speicherung für diesen Zweck.
+
+## Wartungsrelease 3.8.66
+
+Dieses Release korrigiert ausschließlich den HACS-/Marketplace-Installationsweg. Für die automatische Installation ist das eigenständige Release-Asset `weather_station_premium.zip` vorgesehen; das manuelle INSTALL-ZIP bleibt separat verfügbar. Wetterlogik und Grafiken entsprechen unverändert 3.8.65 FINAL.
 
 ## Installation über HACS
 

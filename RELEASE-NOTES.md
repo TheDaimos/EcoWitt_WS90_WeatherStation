@@ -1,16 +1,7 @@
-# Weather Station Premium 3.8.65 – FINAL
+# Weather Station Premium 3.8.66 FINAL – Marketplace-Wartungsrelease
 
-## Weather Station PRO · powered by WeatherRouter
-
-- Die Wetterstation bleibt ohne Zusatzerweiterung vollständig eigenständig. Mit installiertem kompatiblem WeatherRouter wird der PRO-Modus automatisch angeboten.
-- Regionale DWD-Referenzmessungen neben eigenen Messwerten, Straßenwetter, Glätte, regionale Gefahren und Warnungscenter.
-- Niederschlagsradar mit DWD als primärer Quelle und OPERA als belegter Ergänzung; präzise sowie weiche Darstellung, saubere Quellenangaben unter der Karte.
-- Amtliche Warnungen mit Originaltext, Gültigkeit, Gebietszuordnung und getrenntem Quellenstatus. Keine vermeintliche Entwarnung bei unvollständiger Datenlage.
-- Responsive Fachkarten, kompakter Kopfbereich, bestehende Premium-Grafiken, Willkommensfenster mit optionalem WeatherRouter und kopierbarer Repository-Adresse.
-- AIE, lokale Instrumente, ursprüngliche Mondgrafiken, About-Ansicht und Footer bleiben erhalten.
-
-Die Premium Map Engine ist ausdrücklich nicht Bestandteil von Version 3.8. Kompatibilitätsziel: WeatherRouter 1.0.7 FINAL. Die praktische Abnahme wurde vom Betreiber bestätigt (27.12.2026). Die SHA-gebundene Kandidaten-CI (Run 52039836771) bestand die JavaScript-, Python-, Home-Assistant- und Browser-Prüfungen. Der vollständige 4×-Nachweis für sämtliche Altgrafiken bleibt offen; vorhandene Grafiken wurden unverändert übernommen. Weitere Verfeinerungen sind für 3.9 vorgesehen. Keine Aussage über flächendeckend sichere Vorhersagen.
-
-## English
-
-Optional WeatherRouter enables PRO features: regional DWD measurements, precipitation radar, official warning centre and road-weather views. Weather Station Premium remains independently usable. Official alerts, observations and modelled conditions are distinct. Missing data is not an all-clear. Responsive specialist views and the version-family welcome screen improve navigation. Premium Map Engine is not included in this release.
+- HACS/Marketplace erhält ein eigenes ZIP mit der Integration direkt im Archivstamm. Das große Repository mit historischen Live-Demos muss nicht mehr heruntergeladen werden.
+- Das separat angebotene INSTALL-ZIP mit `custom_components/weather_station_premium/` bleibt für die manuelle Installation vorgesehen.
+- Basis ist die praktisch abgenommene V3.8.65 FINAL (7dc47edeb68227c785b660ea9b16217c623b0633). Keine Änderungen an Wetterlogik, Instrumenten, Grafiken, AIE, WeatherRouter-Vertrag oder Premium Map Engine. Nur Versions-/Cache-Kennzeichen und Paketierung.
+- Home Assistant: mindestens 2026.9.0. HACS: benutzerdefiniertes Repository, Kategorie Integration; keine Aufnahme in den Standardkatalog behauptet.
+- Englische Kurzfassung: Maintenance release, fixing the HACS/Marketplace download path by providing a dedicated integration-root release ZIP. No weather or UI behavior changes.

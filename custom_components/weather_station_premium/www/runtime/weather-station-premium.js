@@ -9,7 +9,7 @@ import {lunarRefinementCSS} from './lunar-refinement.js?v=3.0.7';
 import {glassWindowCSS,lunarDragCSS,bindLunarDrag,lunarGlassCSS,bindLunarGlass} from './glass-window.js?v=3.8.62';
 import {skyBadgeMarkup,skyBadgeCSS,updateSkyBadge} from './weather-astro.js?v=3.8.62';
 import {mountPremiumDropdowns} from './premium-dropdown.js?v=3.0.11';
-/* Weather Station Premium 3.8.65 FINAL — Home Assistant Lovelace */
+/* Weather Station Premium 3.8.66 FINAL — Home Assistant Lovelace */
 import {SpringCompass,compassSVG} from './compass.js?v=2.4.0';
 import {WeatherGlass,weatherMode,atmosphereMode,previewMarkup,mountPreview} from './weather-effects.js?v=3.8.62';
 import {WeatherGlass as LegacyWeatherGlass} from './weather-effects-classic.js?v=3.7.13';
@@ -34,7 +34,7 @@ import {premiumButtonCSS} from './premium-buttons.js?v=2.4.0';
 import {skyInterpretation} from './sky-evidence.js?v=2.4.0';
 import {configurationCSS,configurationClick,updateConfigurationLive,nativeSetupMaybe,configurationDismiss} from './configuration-center.js?v=3.0.11';
 import {effectiveCardConfig,helperOverlay,configurationState,dewSourceEntity,proSettings} from './configuration-model.js?v=3.0.11';
-const TAG='weather-station-premium',VERSION='3.8.65',asset=(n,q='high')=>graphicAsset(n,q);
+const TAG='weather-station-premium',VERSION='3.8.66',asset=(n,q='high')=>graphicAsset(n,q);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
 const norm=v=>((v%360)+360)%360,cardinal=v=>Number.isFinite(v)?['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(norm(v)/22.5)%16]:'—';
