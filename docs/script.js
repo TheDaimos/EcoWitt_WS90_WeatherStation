@@ -19,6 +19,30 @@
 
 (() => {
   const versions = Object.freeze({
+  "3.8.66": {
+  "date": "2026-12-28",
+  "headline": [
+    "Zuverlässiger installieren und aktualisieren.",
+    "More reliable installation and updates."
+  ],
+  "de": "Wartungsrelease: HACS-/Marketplace-Installation über eigenes ZIP. Der Funktionsumfang von 3.8 bleibt unverändert.",
+  "en": "Maintenance release: dedicated HACS/Marketplace installation ZIP. All 3.8 features remain unchanged.",
+  "groups": [
+    [
+      "◈",
+      "Installation & Updates",
+      "Installation & updates",
+      [
+        "Eigenes Release-ZIP für HACS/Marketplace. Kein Download der historischen Live-Demos erforderlich.",
+        "Keine Änderungen an Wetterlogik, Grafiken und PRO-Ansichten."
+      ],
+      [
+        "Dedicated release ZIP for HACS/Marketplace, without downloading historical live demos.",
+        "No changes to weather logic, artwork or PRO views."
+      ]
+    ]
+  ]
+},
   "3.8.65": {
   "date": "2026-12-27",
   "headline": [
@@ -797,7 +821,7 @@
   const selector=document.getElementById("demo-version"), button=document.getElementById("demo-toggle"), mount=document.getElementById("demo-mount"), direct=document.getElementById("demo-direct"), title=document.getElementById("demo-version-title"), description=document.getElementById("demo-version-description");
   if(!selector || !button || !mount || !direct || !title || !description)return;
   const labels={de:["Demo starten","Demo schließen"],en:["Start demo","Close demo"]};
-  function active(){return versions[selector.value] || versions["3.8.65"];}
+  function active(){return versions[selector.value] || versions["3.8.66"];}
   function setOpen(open){
     if(open){const frame=document.createElement("iframe");frame.className="demo-iframe";frame.title="Weather Station Premium V"+selector.value+" "+(active().channel||"FINAL")+" – Simulation";frame.src=active().url;frame.referrerPolicy="no-referrer";mount.replaceChildren(frame);mount.hidden=false;}
     else{mount.replaceChildren();mount.hidden=true;}

@@ -1,0 +1,1393 @@
+{
+  "status": "released",
+  "version": "3.8.66 FINAL",
+  "release_sha": "512cbfbf74960f2209dfdbe6c1518e0d569969f0",
+  "source_sha": "182ba4aa8644131087314b0762e0c19b178b14a3",
+  "runtime_files": {
+    "AIE-assets.json": {
+      "bytes": 14437,
+      "sha256": "5143133f2d2d63ef7bb9a7e403065f832843c30233ebac7cc8198e0578c21d7e"
+    },
+    "AIE-settings.json": {
+      "bytes": 4199,
+      "sha256": "1c88d7dd39687d913dd354b7b25ba1603320d38f8f658e1f0ed0534299b87b3f"
+    },
+    "about.js": {
+      "bytes": 38653,
+      "sha256": "165e6c2666f0c3f068fe4b67989bb5daab0830816d6dd891270da41451439a85"
+    },
+    "aie.js": {
+      "bytes": 85277,
+      "sha256": "1d75c0c4aa538a3ed74f90df61628f6d4ee6b8e3d817478c623049da1a0decbd"
+    },
+    "assets/aie-01-barometer-analog-hpa.webp": {
+      "bytes": 85832,
+      "sha256": "e35e973c3dee8cd20bc9f8cbce576c994b9799ed63ff7ee805f37b8ca68dd6c0"
+    },
+    "assets/aie-01-bodennebel-sonnenaufgang.webp": {
+      "bytes": 80702,
+      "sha256": "ff3a0d9de844ea7e66f50a2d62293a6481185d9c2573cb3ecb01b6d64ada514d"
+    },
+    "assets/aie-01-sonne-helligkeitsregler.webp": {
+      "bytes": 92080,
+      "sha256": "d504f2796b5445f7d9e66f2d04fc53b6abf0ecd2e2cb221c259931d256ec589b"
+    },
+    "assets/aie-01-tropfen-nebel.webp": {
+      "bytes": 63088,
+      "sha256": "6df3dc3dbb792243917477eb6428df6783cb654e5fc54037ea656ee6d96fe314"
+    },
+    "assets/aie-01-waerme.webp": {
+      "bytes": 79144,
+      "sha256": "1704d22d717a8408d3b409bbe87abeb67941a4673c9ffde7a2c190fddc70d260"
+    },
+    "assets/aie-01-winterlandschaft.webp": {
+      "bytes": 101326,
+      "sha256": "ce11c73649848b91347356c5f6f81a90cf9d134b90520f702be8987a5513e3b4"
+    },
+    "assets/aie-02-glatteis.webp": {
+      "bytes": 95500,
+      "sha256": "bc44cb56ce6a56e72ff3d48a3cc9953de69c289786d189cfc8416bf47e706f64"
+    },
+    "assets/aie-02-gluehbirne.webp": {
+      "bytes": 93454,
+      "sha256": "3ca3d581683931632432eca0687927b2efd45d0df1ee6c8772513742bcd6760e"
+    },
+    "assets/aie-02-kaelte.webp": {
+      "bytes": 102596,
+      "sha256": "8acb664ef800de5427d90679e2b5be85ce0d7e93c0205988294cc002d9a5a168"
+    },
+    "assets/aie-02-schneefall-intensitaet.webp": {
+      "bytes": 89604,
+      "sha256": "ad2a6fa6a1397ab7b985258f19553583bfe4934227c3b6c64ada522a42c7d067"
+    },
+    "assets/aie-02-sonnenstrahlen-durch-wolken.webp": {
+      "bytes": 77906,
+      "sha256": "b184bbd4743a3fe34e014957eb2b692d4e132f1bb885116fa9290a0c8845cc48"
+    },
+    "assets/aie-02-tropfen-prozent.webp": {
+      "bytes": 69724,
+      "sha256": "9d97de397d70b1f2d1ac064f2f16eb4760629b87fa8eebf017b57c7cc980dcca"
+    },
+    "assets/aie-02-wetterfronten.webp": {
+      "bytes": 64900,
+      "sha256": "9da7a8262103f29cf5f6ad27b586de2282592db107f40d00b60690304c0dda11"
+    },
+    "assets/aie-03-hygrometer.webp": {
+      "bytes": 68298,
+      "sha256": "1024c04ed7f35e4fb5e7c3dd0f4bb98e094717c0754500fb4915f3530cd614fc"
+    },
+    "assets/aie-03-nebel-strassenverkehr.webp": {
+      "bytes": 77130,
+      "sha256": "0459f2229dbae962b0d2e2e41b6327d714b97e6b4c9dfb65aef57574161b8109"
+    },
+    "assets/aie-03-quecksilberbarometer-wettertrend.webp": {
+      "bytes": 76166,
+      "sha256": "f54c774fd174cc3ef54ea2ed7e8d4595fca4619986b87c5ef3def65dd4d48368"
+    },
+    "assets/aie-03-schnee-glaettewarnung.webp": {
+      "bytes": 101946,
+      "sha256": "09076c8534bdaf392d23c1173641abf6a85f19e527a8b2676048ae5388c71b6c"
+    },
+    "assets/aie-03-sonneneinstrahlung-solarpanel.webp": {
+      "bytes": 82936,
+      "sha256": "4444cb92a8cbea6b71996c1dd808270b4e7b4e55d50b01744aaf4ae77d2684fe"
+    },
+    "assets/aie-03-temperaturtrend.webp": {
+      "bytes": 83352,
+      "sha256": "cb976f2f8e1b031670dded34aefbb34a16621283f6c9f3d651b7a999a6614371"
+    },
+    "assets/aie-04-helligkeitsskala.webp": {
+      "bytes": 94212,
+      "sha256": "8bbbd81e17acc3690c68c7dd09fb01d94191e309121899130c78e26f16f7fbc1"
+    },
+    "assets/aie-04-hpa-trenddiagramm.webp": {
+      "bytes": 69370,
+      "sha256": "169e5a8c5e2d68ace1730960bb4ed5e05935fe7330ef711d56f6768e1567aeba"
+    },
+    "assets/aie-04-lux-anzeige.webp": {
+      "bytes": 79004,
+      "sha256": "fe47e6ef0c76d85ab1c959fd7e151a0f9d0d9027247303ae996621a2bc0f048b"
+    },
+    "assets/aie-04-schneehoehe.webp": {
+      "bytes": 88440,
+      "sha256": "de1756831072866d126110630d0b18a5009bc003ab2bfc2aefc1c41e09b161cf"
+    },
+    "assets/aie-04-tau-kondensation.webp": {
+      "bytes": 83290,
+      "sha256": "2eadff719db17a1d0fa8337f6ec91a98d1d074ed8d90af83862f1e3b64382a56"
+    },
+    "assets/aie-04-temperatur-extreme.webp": {
+      "bytes": 90368,
+      "sha256": "65de749f955b8b4a2169b3ce2ef4ea5b3817fdb9cd2f6cc617b72f257cb62c12"
+    },
+    "assets/aie-04-wolke-tropfen.webp": {
+      "bytes": 67156,
+      "sha256": "7a87fbf57453bd75f13012fd684b3bbf6aa881c98af915a512ad5b10c329548f"
+    },
+    "assets/aie-05-feuchte-luftstroemung.webp": {
+      "bytes": 68280,
+      "sha256": "2f70d62f14c2ce6d4689239384c59cd0fa8596d5f9b35ecfa62572c0dcecc11e"
+    },
+    "assets/aie-05-gefrorener-see.webp": {
+      "bytes": 100034,
+      "sha256": "b71ec80b3a42b8b279f472617f28e5ca2c3bd0b33783f5c8037415a72c46d416"
+    },
+    "assets/aie-05-schneefallwahrscheinlichkeit.webp": {
+      "bytes": 87740,
+      "sha256": "4b9b71677443fa9be25bd407efa28946eedfce7cbf7fda58d0e5d49019d8b737"
+    },
+    "assets/aie-05-tag-nacht.webp": {
+      "bytes": 96576,
+      "sha256": "08ef83976b94ce0088c3dc79834c9940c26f4b1d5376696f3a37e2b857a14deb"
+    },
+    "assets/aie-05-uv-schutz.webp": {
+      "bytes": 74808,
+      "sha256": "b59169970b78f669e85c2ce44c975748fda2c35adfe310a58cf983f656dc24d6"
+    },
+    "assets/aie-06-nebel-windsack.webp": {
+      "bytes": 69662,
+      "sha256": "21dd9000a6b81e6b53a13ee6701eb8e8f02a8d1aa5084f02b679c600a3234ba4"
+    },
+    "assets/aie-06-schnee-frost.webp": {
+      "bytes": 93814,
+      "sha256": "92cd80517d689d1fca102861e8772b34ac4324619870382bb39ca1a15e2fd66e"
+    },
+    "assets/aie-06-segmentanzeige-hpa-wetter.webp": {
+      "bytes": 76666,
+      "sha256": "4d9b60bc634c874d1b4c5e19ddd264b7e71e25aabd0fe12085e45a4b1c40f688"
+    },
+    "assets/aie-06-sonnenintensitaet-balken.webp": {
+      "bytes": 71224,
+      "sha256": "59dbd34aa3a10186fae0d186e27eefa53c1511c0b96ffaa594d75ce6f2dc3f46"
+    },
+    "assets/aie-06-tauperle.webp": {
+      "bytes": 65618,
+      "sha256": "3dacb1a33f73c27e59388a49b50eb170f21fa117e59a4a14458faf0323b6bf35"
+    },
+    "assets/aie-06-temperaturanzeige.webp": {
+      "bytes": 85382,
+      "sha256": "1b49beba12f7f2d3ccda23ec230c78e95e3e1493a5ad6691cd27a177b9c1f641"
+    },
+    "assets/aie-07-vorherige-auswahl-04-solarstrahlung-watt-pro-quadratmeter.webp": {
+      "bytes": 82700,
+      "sha256": "47bafb4e6a0a9f7081508170bb4f8d909d4f9069e01927a3be6e645c410d0cf4"
+    },
+    "assets/aie-v308-01-platin-silber-berglandschaft-2048.webp": {
+      "bytes": 250162,
+      "sha256": "ce24cbd19b9daf05550e4da1f385ea5aa40c969ed888dd0afd345d30d9fef020"
+    },
+    "assets/aie-v308-02-platin-silber-regennasse-blaetter-2048.webp": {
+      "bytes": 234946,
+      "sha256": "4dfb64c8ca7d6c688267345ebe1ce138350ef161aac473275d22d7ae00d92df7"
+    },
+    "assets/aie-v308-03-platin-silber-aufspritzendes-regenwasser-2048.webp": {
+      "bytes": 268112,
+      "sha256": "d3f44f6bdbff3b21969bc66120f7fb3b1beb90b8b0eed8a0e11ea596b3708565"
+    },
+    "assets/aie-v308-04-platin-silber-hausdach-2048.webp": {
+      "bytes": 268806,
+      "sha256": "5c93e664bf3c60ec7f801465b04f821380cd4be504105cc55720a3969d382c60"
+    },
+    "assets/aie-v308-05-bronze-gold-berglandschaft-2048.webp": {
+      "bytes": 248504,
+      "sha256": "5211eaf0e8b9efd86e685e22cc44a378c71db3aa980d36eb85d78536c8f34b1d"
+    },
+    "assets/aie-v308-06-bronze-gold-regennasse-blaetter-2048.webp": {
+      "bytes": 235820,
+      "sha256": "5ed615c50ac89f8e3f89cb5badb1d3f17b5f828e78ab1511460020a32a1f885d"
+    },
+    "assets/aie-v308-07-bronze-gold-aufspritzendes-regenwasser-2048.webp": {
+      "bytes": 273608,
+      "sha256": "66311984856320a9b0f09c1b95ef1fdef7bfbcdb29c7960c42775c870a620bfe"
+    },
+    "assets/aie-v308-08-bronze-gold-hausdach-2048.webp": {
+      "bytes": 274214,
+      "sha256": "27a5fe20d2d2464d82cf962f4af2770247d15c67426732761d8c03dd889bd25d"
+    },
+    "assets/aie-v308-eisglasiertes-geast-im-bronzekreis-1.webp": {
+      "bytes": 310686,
+      "sha256": "739ae382a11f11065c79db354b6bf353fdd59d60c7252219962556a02d514882"
+    },
+    "assets/aie-v308-eisregen-im-bronzenen-rahmen-3.webp": {
+      "bytes": 316992,
+      "sha256": "df56b36f19f92a75cf8b0c9ac9342c6f9a1d5d3f0baf7bb76959caf83f7c5052"
+    },
+    "assets/aie-v308-eisregen-im-silbernen-rahmen-2.webp": {
+      "bytes": 370368,
+      "sha256": "4c21a47b88e496c8219699358fcb2ac822b47eb200aefc3c2e184eb94897d389"
+    },
+    "assets/aie-v308-glanzendes-gewitter-wettermedaillon-1.webp": {
+      "bytes": 356176,
+      "sha256": "2543e3f840f9c00c55c4738983c86abdf528242d115d056a838a5dee9bbd1a35"
+    },
+    "assets/aie-v308-goldener-sturmregen-im-kreis-5.webp": {
+      "bytes": 338472,
+      "sha256": "59ee1ca997c93424583669dfb035f5578a9be93db21f36ced5004bea1d560a44"
+    },
+    "assets/aie-v308-goldener-sturmregen-mit-wasserreflexionen-6.webp": {
+      "bytes": 367648,
+      "sha256": "c3f5e993e3d0cd187f26f825e578ab1d83f8df39d083012581733aed27debd02"
+    },
+    "assets/aie-v308-polierter-silberrahmen-mit-gewitterwolken-3.webp": {
+      "bytes": 313060,
+      "sha256": "d4b0cd503a77f0041f01b747a395a690278cf684f1ac3544f56492ca018c7885"
+    },
+    "assets/aie-v308-silberner-rahmen-mit-gewitterlandschaft-4.webp": {
+      "bytes": 342312,
+      "sha256": "150986bc791ecf192c74239b19091b5a66c397adda16fdab40cdfd2f8b782c96"
+    },
+    "assets/aie-v308-sturmischer-regen-uber-spiegelndem-wasser-2.webp": {
+      "bytes": 341800,
+      "sha256": "d33e947068ad4edb5a6042b299443157157b8c2dee450dc0447afbcbf3b0412a"
+    },
+    "assets/aie-v309-black_ice_no_snow_01.webp": {
+      "bytes": 332696,
+      "sha256": "d8d38112a15ea2f86a174a0814e97937def5fb41a81ea4f61a29d1eaa77a0277"
+    },
+    "assets/aie-v309-black_ice_no_snow_02.webp": {
+      "bytes": 329272,
+      "sha256": "cbe95b62a7b184d6f1a20a58fadabd0a2bf4ff8c8f76ca1be79b9f18ae98c6cb"
+    },
+    "assets/aie-v309-black_ice_no_snow_03.webp": {
+      "bytes": 377580,
+      "sha256": "c5a7d945e9d29b9e4607eec42acf1ed5bec480d751ecfc250414b4bd2e8ae26f"
+    },
+    "assets/aie-v309-black_ice_no_snow_04.webp": {
+      "bytes": 397358,
+      "sha256": "4740b873f0632169ee631b88d03242a98aed4c487f9e7ce46512b672d6ba9f0e"
+    },
+    "assets/aie-v309-black_ice_no_snow_05.webp": {
+      "bytes": 348314,
+      "sha256": "1ea2ab132fa21cd36fca1d6720d0e50146965122afaedddd7b94f3543ad78d84"
+    },
+    "assets/aie-v309-black_ice_no_snow_06.webp": {
+      "bytes": 337686,
+      "sha256": "544addaaa5785b59b66f5a3861a1754192a52b3368c70a16726557ea1bd631a7"
+    },
+    "assets/aie-v309-black_ice_no_snow_07.webp": {
+      "bytes": 482194,
+      "sha256": "6a2055c68e968ff04ef2e971b2f19d660b1b315168f386bf8ebf25e4d8c23dd5"
+    },
+    "assets/aie-v309-black_ice_no_snow_08.webp": {
+      "bytes": 510054,
+      "sha256": "75fbbe86125e069a266b6112e1b127503536472d24efc004eede218abc247f44"
+    },
+    "assets/aie-v309-black_ice_no_snow_09.webp": {
+      "bytes": 406998,
+      "sha256": "f94bca3f0951724efb5c8165840ab2225fd7ef28bc59cc524598493129464ee3"
+    },
+    "assets/aie-v309-black_ice_no_snow_10.webp": {
+      "bytes": 317006,
+      "sha256": "f1203dfd483af73899db339a310605a085e86e784885d17fc2baa8579fb31a5d"
+    },
+    "assets/aie-v309-black_ice_no_snow_11.webp": {
+      "bytes": 409706,
+      "sha256": "0490520fec178ac3de8b8aab7f9d43aaae0ad3b13d5abe039032888c41716961"
+    },
+    "assets/aie-v309-black_ice_no_snow_12.webp": {
+      "bytes": 362278,
+      "sha256": "e4b46b250b033ea2dbaf7e1295be476bb1b0c4a7cf5c0c60177a86c01c27e75a"
+    },
+    "assets/aie-v309-clear_day_01.webp": {
+      "bytes": 362610,
+      "sha256": "e9f60345443c983f006b8149e7537564023994f79566ddd0caebb8cfe81811a3"
+    },
+    "assets/aie-v309-clear_day_02.webp": {
+      "bytes": 355352,
+      "sha256": "46c46d2a671d75e5bc9fe869c5ffed840191e89f39e7bbe871dbd44761e66911"
+    },
+    "assets/aie-v309-clear_day_03.webp": {
+      "bytes": 400902,
+      "sha256": "0d8d4abe45b1901f2569ede112d03dc0d1cae473c1bfba8f8c9864772b99ab46"
+    },
+    "assets/aie-v309-clear_day_04.webp": {
+      "bytes": 364990,
+      "sha256": "fd1d9599af544ef372e5bafe892a30ffb60a6f0dc8d1b5cc39efed73288e45c6"
+    },
+    "assets/aie-v309-clear_day_05.webp": {
+      "bytes": 383182,
+      "sha256": "778e5f7e2a2d799243100f8dba39e5dc669e82ba87a7fe71f0d56eed4e3aef8d"
+    },
+    "assets/aie-v309-clear_day_06.webp": {
+      "bytes": 340994,
+      "sha256": "abb219c85e35cafa9a7b8c6bce5ab208661dc7427634da13d7d919bdbdf06b67"
+    },
+    "assets/aie-v309-clear_day_07.webp": {
+      "bytes": 371746,
+      "sha256": "fc1880bfdfe6b56aaa00b63eb5232d5c6244dac7735bc53964153e6d9ffbafe8"
+    },
+    "assets/aie-v309-clear_day_08.webp": {
+      "bytes": 342938,
+      "sha256": "2b5915c02de22585da61d38b8e04d0486fe07c202d6eecc04f79fcd668f26736"
+    },
+    "assets/aie-v309-flash_ice_01.webp": {
+      "bytes": 455548,
+      "sha256": "3c4796784fa3e5aa78df11cfe0851e861f14d2440c0279a1cca04e673c375bf7"
+    },
+    "assets/aie-v309-flash_ice_02.webp": {
+      "bytes": 413134,
+      "sha256": "fcbddfce26e8d997d4d6d3aaff0b0ccb57a396f0efdded48cfd42b814bc4265d"
+    },
+    "assets/aie-v309-flash_ice_03.webp": {
+      "bytes": 431868,
+      "sha256": "8fc6343ddd6ced951b72c83cdf739315109727ab1d268e6fbea7ae25ce4639de"
+    },
+    "assets/aie-v309-flash_ice_04.webp": {
+      "bytes": 566570,
+      "sha256": "850b46a794c8bd4909adb8a9115e886ece7437b138e6a2180d988a52e0c7b0ba"
+    },
+    "assets/aie-v309-flash_ice_05.webp": {
+      "bytes": 608756,
+      "sha256": "5aebae17c072cd25feb6a10eacc0421dde30ffb5157480341ca70b01d6541e4a"
+    },
+    "assets/aie-v309-flash_ice_06.webp": {
+      "bytes": 386604,
+      "sha256": "1b05dd72d493197c5e1c760bd132830620fdd2cd44560d5a7c1e6154efaeba9e"
+    },
+    "assets/aie-v309-flash_ice_07.webp": {
+      "bytes": 655028,
+      "sha256": "84c268dde9b44fc807b03107b0fa74c490ab3da328c1f287c31998d067a0938d"
+    },
+    "assets/aie-v309-flash_ice_08.webp": {
+      "bytes": 371780,
+      "sha256": "6c9c1398dd481bef838982dc71c9392d677a7749499249680fca6c39bad2c911"
+    },
+    "assets/aie-v309-flash_ice_09.webp": {
+      "bytes": 427256,
+      "sha256": "5b58b395e923a68e0f19e9ba1f9247f94013253b0bb72d0d1202b03f077b8714"
+    },
+    "assets/aie-v309-flash_ice_10.webp": {
+      "bytes": 419172,
+      "sha256": "a959b69eb71ee253960ab8586cc0472baa3728b5a4ecf3e0c9fea944277516d4"
+    },
+    "assets/aie-v309-flash_ice_11.webp": {
+      "bytes": 595714,
+      "sha256": "cda7a605efc06836c52a4a6f1dfdcc516e87f721f86d52e5e6196004c142579f"
+    },
+    "assets/aie-v309-flash_ice_12.webp": {
+      "bytes": 386026,
+      "sha256": "5205cb4c31fdbc3c1d57e5633ed820a63a5e8c7bf1f5350117e6e31fc1b5aadd"
+    },
+    "assets/aie-v309-flash_ice_13.webp": {
+      "bytes": 438764,
+      "sha256": "542346be156ff9239c73693ce7a159c2e16319854b3b055871ec695437b3eaba"
+    },
+    "assets/aie-v309-flash_ice_14.webp": {
+      "bytes": 587090,
+      "sha256": "ac2af7cf1c927ab43f3952bfb53414b75cae791bd0f0d30f71148d85b4bd4f1d"
+    },
+    "assets/aie-v309-flash_ice_15.webp": {
+      "bytes": 388674,
+      "sha256": "5c89520b07f04d246b5fa1468ed52144a8e10f33aba4f4692ebd77b00f283eaa"
+    },
+    "assets/aie-v309-freezing_rain_01.webp": {
+      "bytes": 397458,
+      "sha256": "8e3291d53365bb1bf164bb2edae8135626153c2c7924032c362a77411570fd01"
+    },
+    "assets/aie-v309-freezing_rain_02.webp": {
+      "bytes": 419610,
+      "sha256": "ef9c7ede512889b631a3bc173876e413220e07cb443e76d6c3f22e4f191ab48d"
+    },
+    "assets/aie-v309-freezing_rain_03.webp": {
+      "bytes": 423224,
+      "sha256": "56d473a5ff8238c5ed273dc4109b770f2180d341308426c4b7a9e2234e9d613d"
+    },
+    "assets/aie-v309-freezing_rain_04.webp": {
+      "bytes": 384480,
+      "sha256": "1ebe42da861b87668f642bcfba3b0915b2fec91662640978530f82f6bbddbaa2"
+    },
+    "assets/aie-v309-freezing_rain_05.webp": {
+      "bytes": 469030,
+      "sha256": "05895eafa840eb28a47b1a0c834b9ab038eefa3bbf53fb4302a475b5f45be9ef"
+    },
+    "assets/aie-v309-freezing_rain_06.webp": {
+      "bytes": 397620,
+      "sha256": "0f3d60b1a259aa0d451bf4314a2d19ec7b64e335934969d331c290455a756f8f"
+    },
+    "assets/aie-v309-freezing_rain_07.webp": {
+      "bytes": 313360,
+      "sha256": "7a1d6275ed1b315bd6a4a9da5b57391245a0942066177e05ea272e0554814819"
+    },
+    "assets/aie-v309-freezing_rain_08.webp": {
+      "bytes": 454470,
+      "sha256": "d90bb78acafe1e5c71cdedd2017c2c8c6402f2043dc20306597564b911214cb6"
+    },
+    "assets/aie-v309-freezing_rain_09.webp": {
+      "bytes": 386064,
+      "sha256": "c88d8ba8cd51d24f6f0f6d387d84ac7675c8579dcf2d649b0eb964dc9de318e7"
+    },
+    "assets/aie-v309-freezing_rain_10.webp": {
+      "bytes": 306624,
+      "sha256": "e76ef93ed5b0c897cf6b91ad6aae1a17e49f8fb1b0388cacd961ca61dfd344ad"
+    },
+    "assets/aie-v309-freezing_rain_11.webp": {
+      "bytes": 291612,
+      "sha256": "931354b0f007f63d13f22bff807bd51b57278fc596f9ba7cf201f05c89a3d03a"
+    },
+    "assets/aie-v309-freezing_rain_12.webp": {
+      "bytes": 445648,
+      "sha256": "2c6f4f74af5d00a64cbdd761c90c42668ac9dbad1adc29c92a670d05951f60b6"
+    },
+    "assets/aie-v309-freezing_rain_13.webp": {
+      "bytes": 320382,
+      "sha256": "f1618f479648e077d8c1987518f8b82b16fd54297a727c4603d143147fd8c61a"
+    },
+    "assets/aie-v309-freezing_rain_14.webp": {
+      "bytes": 382038,
+      "sha256": "aa3c41510d3ff5cfec898a3429c85404276a85d6dcc35cf64c39f99034171187"
+    },
+    "assets/aie-v309-frost_01.webp": {
+      "bytes": 387756,
+      "sha256": "f4304fa6be6aef6f55aa0fa8ef052655e71a525bcbd674b10c30fa26e5e78aa8"
+    },
+    "assets/aie-v309-frost_02.webp": {
+      "bytes": 658702,
+      "sha256": "dcde81b6d0cffdd7eb035505f403e8dac78c11be5784e3a687e134c8086f1e1d"
+    },
+    "assets/aie-v309-frost_03.webp": {
+      "bytes": 382156,
+      "sha256": "2a5c46688dda8329e03af2dbcb812dc5f4304efbc4598803b8b21fabf6acd172"
+    },
+    "assets/aie-v309-frost_04.webp": {
+      "bytes": 463518,
+      "sha256": "3db423d4007bd63e0c0c664feb836a17b370a412e5bbb184db99241909fb2f50"
+    },
+    "assets/aie-v309-frost_05.webp": {
+      "bytes": 446270,
+      "sha256": "d59fcc0db3e5cf097d30127cef5d05d359a18938eb5db6eeb2616d46d1bcabf6"
+    },
+    "assets/aie-v309-frost_06.webp": {
+      "bytes": 389338,
+      "sha256": "681278055f7e453d3a2bfabc61fe6a84c5af5589e22bb7b5193452d627cab196"
+    },
+    "assets/aie-v309-frost_07.webp": {
+      "bytes": 636052,
+      "sha256": "b764b27e7075cce05f4c8b6a7ff8a95ec04cb09e16853e87add7e5343cb49687"
+    },
+    "assets/aie-v309-frost_08.webp": {
+      "bytes": 614952,
+      "sha256": "34b092d91e7b4df76cc3078da14dff90134b86053799d8be878a26f3a6e649d4"
+    },
+    "assets/aie-v309-frost_09.webp": {
+      "bytes": 404376,
+      "sha256": "2b3480313ea759c45dcae1542f58110250595ab47ac389c9557475e9fca9395d"
+    },
+    "assets/aie-v309-frost_10.webp": {
+      "bytes": 392048,
+      "sha256": "edcb345766e33502f333ac654331a9d59570f8af6d8fde10959689d257d4e987"
+    },
+    "assets/aie-v309-frost_11.webp": {
+      "bytes": 618536,
+      "sha256": "931d7195ea6bcb9ee55039ecffe92591b9a56e08d571182528ed0b940c1163a4"
+    },
+    "assets/aie-v309-frost_12.webp": {
+      "bytes": 396512,
+      "sha256": "3fa1bec6a79894a2a971e817b3e4f79d63e0160af8f52431b3dfb897d193e608"
+    },
+    "assets/aie-v309-frost_13.webp": {
+      "bytes": 694150,
+      "sha256": "dfcc78a8fa71c89524bea23138b0148dc09d0fecacb0a60c6b7576d364a34349"
+    },
+    "assets/aie-v309-frost_14.webp": {
+      "bytes": 432666,
+      "sha256": "53d924c0c9983603cef99c5353aa09d94b9bc3a6ede7de414bdcc7b12d794e03"
+    },
+    "assets/aie-v309-frost_15.webp": {
+      "bytes": 415310,
+      "sha256": "f96af6f364f87e0a9c9be1be7e82450c198181d5ade1b1104d831c3fb2fe4b8d"
+    },
+    "assets/aie-v309-frost_16.webp": {
+      "bytes": 422652,
+      "sha256": "6c31d7c697c6980741b4568e6bbdf5c2abd29fcd7cd4ededa4d6d6b17631a2fd"
+    },
+    "assets/aie-v309-frost_17.webp": {
+      "bytes": 540828,
+      "sha256": "ad1671e9aa6ad295627de39053a22ea6778a2d85467afc2f362230f7be094ef0"
+    },
+    "assets/aie-v309-frost_18.webp": {
+      "bytes": 544230,
+      "sha256": "c605085dec779d3fab9da4a3f166b1abbfcbf661721d27225e2fbef6f3a9f955"
+    },
+    "assets/aie-v309-mist_01.webp": {
+      "bytes": 222360,
+      "sha256": "cadb0b8c0e22a0b626d9aba86bb782045b3eb6608f3a27323a398e666decc2de"
+    },
+    "assets/aie-v309-mist_02.webp": {
+      "bytes": 332884,
+      "sha256": "5338a2f3746ffdc8cb9639a1734e480263bf45bd178702af5466bb1a79bee970"
+    },
+    "assets/aie-v309-mist_03.webp": {
+      "bytes": 212566,
+      "sha256": "9c0dcc7bfbb4b131deeef00acba3f368362f334379a275da64d0671a23b76de2"
+    },
+    "assets/aie-v309-mist_04.webp": {
+      "bytes": 206814,
+      "sha256": "b12019eedb33f3bd30fa11a4ec9a375bd3727c8ecd6caf19c441148ee20a131c"
+    },
+    "assets/aie-v309-mist_05.webp": {
+      "bytes": 220854,
+      "sha256": "4b3576f25a973c750aa82f615ca5b844045d05d8f5be19f9d45cb6085e961364"
+    },
+    "assets/aie-v309-mist_06.webp": {
+      "bytes": 235576,
+      "sha256": "f63bfb9de52928b03cc059b850f3d6bc1c4d8f02e09eee38e147320af86991d2"
+    },
+    "assets/aie-v309-mist_07.webp": {
+      "bytes": 285102,
+      "sha256": "d5bf7335fb8d15c447d48897bf588fda1010109e093193ca980b9022d6e63aef"
+    },
+    "assets/aie-v309-mist_11.webp": {
+      "bytes": 249466,
+      "sha256": "9c0b0adf31fd4081cda27b7891d0810680a730e3d06a48df83e75697aa9d415f"
+    },
+    "assets/aie-v309-mist_12.webp": {
+      "bytes": 237450,
+      "sha256": "ca95185a38307de852a6ba2c070368812963840ed3a982267eb113c9b8b7634b"
+    },
+    "assets/aie-v309-mist_13.webp": {
+      "bytes": 207928,
+      "sha256": "b61a18e9a01dc24f12d169402e1dfec884d4fac79d9dc190308f69dece3385bb"
+    },
+    "assets/aie-v309-mist_14.webp": {
+      "bytes": 263538,
+      "sha256": "b0bb9556388e15cdd67c7fe55c53c75248576a5269dcc8ed5c7b42aa411da4b1"
+    },
+    "assets/aie-v309-moderate_rain_01.webp": {
+      "bytes": 393166,
+      "sha256": "eafa87bd3408d82a1fbe4799be5ff109f56ca4850dbe7c7c2c3a034fb19a05e8"
+    },
+    "assets/aie-v309-moderate_rain_02.webp": {
+      "bytes": 323476,
+      "sha256": "42f308a6af5d2ee3065e35f7e5426c47e4cf16b92ab58457a59a5dc2b4034a7c"
+    },
+    "assets/aie-v309-moderate_rain_03.webp": {
+      "bytes": 365956,
+      "sha256": "7e3d819a00edf62d5bf69c2caae3f70ef66bc84f71e7d8ac0a818ddac0f6cc75"
+    },
+    "assets/aie-v309-moderate_rain_04.webp": {
+      "bytes": 375284,
+      "sha256": "f36b3b5c3f225d0543bf4432c1e54672dc86b872ea447a5fb369994417baeaff"
+    },
+    "assets/aie-v309-moderate_rain_05.webp": {
+      "bytes": 365568,
+      "sha256": "d5b920b4ed3c5aae06470e19832d13720ce5af6832774bfc4ada94727b2e7733"
+    },
+    "assets/aie-v309-moderate_rain_06.webp": {
+      "bytes": 374338,
+      "sha256": "96a3d56da90118c72dacb26dd35d62ae523f462a4b66fe3ffa6ba1e0f6b8b461"
+    },
+    "assets/aie-v309-moderate_rain_07.webp": {
+      "bytes": 337570,
+      "sha256": "598ebe60d84b0c95a0fcb2fe0edee6691826c51f777884e60dfaaf416eb97731"
+    },
+    "assets/aie-v309-moderate_rain_08.webp": {
+      "bytes": 337544,
+      "sha256": "fd82dc653c9fd1a2e15d1c166956b004126b17944d3c2abd1451717650a9be58"
+    },
+    "assets/aie-v309-moderate_rain_09.webp": {
+      "bytes": 371440,
+      "sha256": "78bde6757dbb5002f36f0e408284142364b999cec70acb61a92876963cde8d70"
+    },
+    "assets/aie-v309-moderate_rain_10.webp": {
+      "bytes": 335234,
+      "sha256": "ef4ff459318dae032a8f459edcd67048be1aecffff7dc2dd38415675257094ab"
+    },
+    "assets/aie-v309-moderate_rain_11.webp": {
+      "bytes": 288678,
+      "sha256": "3e39ccc8dcf539e33f5b2c60ce0b6eedd27e6b887c3197cbe3f262e6ad43f8c1"
+    },
+    "assets/aie-v309-moderate_rain_12.webp": {
+      "bytes": 315402,
+      "sha256": "911d22bfc04158d3c12f8efb50d47b7ab3c334f0b47a329011e68bcea8e02989"
+    },
+    "assets/aie-v309-moderate_rain_13.webp": {
+      "bytes": 353408,
+      "sha256": "dcbb602d984a8f7fb823ba904ccf1ed8aa4c5daf51de7f301e351b3938b48ef6"
+    },
+    "assets/aie-v309-overcast_01.webp": {
+      "bytes": 271236,
+      "sha256": "cd7d35679bdbee4d9f2fd83bf5559aac7884a4777a44f2f6f8c1229b8c77ae12"
+    },
+    "assets/aie-v309-overcast_02.webp": {
+      "bytes": 248038,
+      "sha256": "619913a9f8fee8c8014517443bfa44a8be3fb9c861d0d2853631f30cc38c3aa6"
+    },
+    "assets/aie-v309-overcast_03.webp": {
+      "bytes": 188234,
+      "sha256": "ce51f8583bfdd3e8d7c7d7d5f30ce9926eceb6f94a8d3b388800e317a6563053"
+    },
+    "assets/aie-v309-overcast_04.webp": {
+      "bytes": 178662,
+      "sha256": "380f817734b4f1487345c2ca969cffe7e38cd17c2d5fbaf126a3856cc527e98c"
+    },
+    "assets/aie-v309-overcast_05.webp": {
+      "bytes": 188100,
+      "sha256": "e48e93dd0a10701d4eae700aa5ac97cb48aacc8f73c2d3e428ab56fdd820b720"
+    },
+    "assets/aie-v309-overcast_06.webp": {
+      "bytes": 215730,
+      "sha256": "06a87495785147e6173f58999aebe492aa146eafd3d3579635b5d6de7641e29a"
+    },
+    "assets/aie-v309-overcast_07.webp": {
+      "bytes": 197030,
+      "sha256": "c8c00200a0df99476aba76d5020d7be56c5316b82ca279c1fcae27fca8996b3e"
+    },
+    "assets/aie-v309-overcast_08.webp": {
+      "bytes": 225686,
+      "sha256": "ebc28bbe81a107e4b5b69da94d19510cf7ce4980903dae5f1c6016accf0ed651"
+    },
+    "assets/aie-v309-sleet_01.webp": {
+      "bytes": 327400,
+      "sha256": "3f76388b52338f4c0203a8961e500927c9a4ee66575982f405dddcadf8a88810"
+    },
+    "assets/aie-v309-sleet_02.webp": {
+      "bytes": 338732,
+      "sha256": "b07acb35b97c13b6bfd117964a5826f3585e3493ceb3a21f2cce15d76533fe52"
+    },
+    "assets/aie-v309-storm_01.webp": {
+      "bytes": 505642,
+      "sha256": "43d05a5e1c447080ba9587d72de22d367baaab300e974aa89ba43e3afc129bc1"
+    },
+    "assets/aie-v309-storm_02.webp": {
+      "bytes": 509560,
+      "sha256": "b8fab3cc19529218fea8f9d07b05d145733190fb6f2a70ac5b6a1331014cd833"
+    },
+    "assets/aie-v309-storm_03.webp": {
+      "bytes": 488954,
+      "sha256": "2a845e8408cbabacee73b75c6c0bcd135b07f119d79af02b37e5291ca95d40b4"
+    },
+    "assets/aie-v309-storm_04.webp": {
+      "bytes": 545594,
+      "sha256": "812e86f05767d7a3a4e495ce8d4eaddd85e4b89d50125772e5f2482699591491"
+    },
+    "assets/aie-v309-stormy_01.webp": {
+      "bytes": 402658,
+      "sha256": "59d9c8d23ad0e0f9a8097ad6bdf2827c0e6ec8dd6449cd298080e3e4137ac973"
+    },
+    "assets/aie-v309-stormy_02.webp": {
+      "bytes": 407824,
+      "sha256": "ff6653abf35ccbf45dc9ac425887aa9f1694d451f429f4ef30956ac02725b2fa"
+    },
+    "assets/aie-v309-stormy_03.webp": {
+      "bytes": 489942,
+      "sha256": "b1e5c8468a8244053f2e2985beb7f69aa3f6b405d89d13962d5da5f7579908bc"
+    },
+    "assets/aie-v309-stormy_04.webp": {
+      "bytes": 475284,
+      "sha256": "9a98753bdb50a1634300f4d43454f3eccb7519e5c05dcd1aa1bff1e7186227e1"
+    },
+    "assets/aie-v309-wind_calm_01.webp": {
+      "bytes": 281068,
+      "sha256": "312ce9b24c9d808a540767e585925ec9d373a96119b78cd86cefa7701aa94336"
+    },
+    "assets/aie-v309-wind_calm_02.webp": {
+      "bytes": 296674,
+      "sha256": "9afb588b7486162b09b5f94168bdd3c826ed8e58880fab9b9fcaf9b9b715e375"
+    },
+    "assets/aie-v309-wind_calm_03.webp": {
+      "bytes": 446170,
+      "sha256": "2fec7ca5c99924f2d311fb45ff6af4ef54549c6fb48e4e49cd8c940337838455"
+    },
+    "assets/aie-v309-wind_calm_04.webp": {
+      "bytes": 414278,
+      "sha256": "4fb8eaf8e1763d823e365ada0e47ba1d20246aca299b78cf6c58a3e6d69db52c"
+    },
+    "assets/astronomy/blood-moon/blood-moon-01-partial-half.png": {
+      "bytes": 2047877,
+      "sha256": "f4115d634c77496bbde910fc0ca1096931c32627bb836ce9532732244271a1ba"
+    },
+    "assets/astronomy/blood-moon/blood-moon-01-partial-half.webp": {
+      "bytes": 210514,
+      "sha256": "50aaef48a2f3ddd3ea83dcf21f735a6fc42cea71983a643ae513ca206e1ecc53"
+    },
+    "assets/astronomy/blood-moon/blood-moon-02-partial-crescent.png": {
+      "bytes": 1713208,
+      "sha256": "9d9f34999163c79eb8040a7e91b4f75418d086f7a476a948f8cf42014074842b"
+    },
+    "assets/astronomy/blood-moon/blood-moon-02-partial-crescent.webp": {
+      "bytes": 151706,
+      "sha256": "c6d9f3626f193fd4bf29e2b55fb1dd92f46cbf5c458fc33266c501a0f76d0596"
+    },
+    "assets/astronomy/blood-moon/blood-moon-03-total-early.png": {
+      "bytes": 2284447,
+      "sha256": "3c70c9febbebeb22b959a533e5be60609c8a895ca8e99a9a904ec602eac8229f"
+    },
+    "assets/astronomy/blood-moon/blood-moon-03-total-early.webp": {
+      "bytes": 258162,
+      "sha256": "4d786f899ccc4b60c157cb67cfb1b4a8c3cb79cc9a58eb23c89e4b7f48493aca"
+    },
+    "assets/astronomy/blood-moon/blood-moon-04-total-bright.png": {
+      "bytes": 2309683,
+      "sha256": "1dbc042a0898c5288b47e835b8859e490a597ebb4ca855ee9331ece259a54be0"
+    },
+    "assets/astronomy/blood-moon/blood-moon-04-total-bright.webp": {
+      "bytes": 312572,
+      "sha256": "70771a874ac6b1cc93a88b56317103be3286350bca64aeabb406c2e194a01cc4"
+    },
+    "assets/astronomy/blood-moon/blood-moon-05-total-deep.png": {
+      "bytes": 1497110,
+      "sha256": "3f6f94c3ab800b8159ae32c66aaeed13994f5d9e8d89d25557ddff633c8c9699"
+    },
+    "assets/astronomy/blood-moon/blood-moon-05-total-deep.webp": {
+      "bytes": 88444,
+      "sha256": "0c2a2671b0c432e7aaad094eef83d1fbac123af49fc1802250c651cf0777e235"
+    },
+    "assets/astronomy/blood-moon/blood-moon-06-total-late.png": {
+      "bytes": 2377831,
+      "sha256": "89b3c5881a6b3cc1a9809a7236b31a26e3d72fa731765b22e4d4db9d2e4e370a"
+    },
+    "assets/astronomy/blood-moon/blood-moon-06-total-late.webp": {
+      "bytes": 269506,
+      "sha256": "201bc173278d4d104ca810de946536eb46297a9e909480caf3046c39dc1c7347"
+    },
+    "assets/astronomy/blood-moon/blood-moon-07-egress-crescent.png": {
+      "bytes": 1662851,
+      "sha256": "faa9f6d70ab7142681b334e6cbea4ef61744c77178c09c330111eda1cb7991a6"
+    },
+    "assets/astronomy/blood-moon/blood-moon-07-egress-crescent.webp": {
+      "bytes": 127258,
+      "sha256": "3fa2e8dcbc5dcaa13a8422a4faae9dec7bab6404057ae711f2687533e01790f9"
+    },
+    "assets/astronomy/blood-moon/blood-moon-08-egress-half.png": {
+      "bytes": 2028124,
+      "sha256": "cc5d3fda7d14ecbe6f4005562e8a09cf3407730b08b8d73e991358aafbfd1cc0"
+    },
+    "assets/astronomy/blood-moon/blood-moon-08-egress-half.webp": {
+      "bytes": 199442,
+      "sha256": "42e3cfede59be63db8dc52030abddd38c15385825b9415c9bb78cc0d6026f977"
+    },
+    "assets/astronomy/emblems/moon-emblem.webp": {
+      "bytes": 71920,
+      "sha256": "c97720404ac1c3402edcd4b393b0c7ed3c927b29a12b849e70295ba3d1cde1c8"
+    },
+    "assets/astronomy/emblems/sun-emblem.webp": {
+      "bytes": 98456,
+      "sha256": "6b6482db08a9164e92df06fa847d8108f6f103b1ba8e9e31b98df83e9e88d394"
+    },
+    "assets/ck-logo.webp": {
+      "bytes": 44912,
+      "sha256": "06494891eab4ee0a56971dd7f505da083a2c4b004d87a8c780afae3ae69c3e51"
+    },
+    "assets/close-premium.webp": {
+      "bytes": 162246,
+      "sha256": "d1f40b0a5fc6e2fdc35bf85fe031be49bb9048c3616e7e6197b84b5edcf30ad6"
+    },
+    "assets/gewitterradar-chevron-left-silver-hires.svg": {
+      "bytes": 4910,
+      "sha256": "2b66743479a6ca2f712341f0f0a945b4c94bca2fc27682884bb6a8955182728f"
+    },
+    "assets/gewitterradar-chevron-right-silver-hires.svg": {
+      "bytes": 4913,
+      "sha256": "0d6760f3a7f7e20d013d5bd13f11ce39df911580cc999f3e17155190f54c2b1e"
+    },
+    "assets/humidity.webp": {
+      "bytes": 57884,
+      "sha256": "e4e16bb92098ad81c28a122b60e7620c9492409509c01085446332125aa14700"
+    },
+    "assets/illuminance.webp": {
+      "bytes": 70058,
+      "sha256": "5efb05c5c027f2ee3ed49f0f94cb8655f91e7abd1dff191954d76e8f16d40345"
+    },
+    "assets/info.webp": {
+      "bytes": 42436,
+      "sha256": "22527a7260449ad83cb38e0b6b34035cb86e65d1bcd9fe259fd8c76c4020095a"
+    },
+    "assets/lunar-chevron.webp": {
+      "bytes": 172430,
+      "sha256": "29d2d0b054d2d579dbcbceb9e1ef1316207c3d6cc49480850228191f98109d3b"
+    },
+    "assets/menu-copy-scroll.webp": {
+      "bytes": 63802,
+      "sha256": "d269784528e9da0aa2fdfee8252300e709c7415a76a57291071085342cf192c4"
+    },
+    "assets/moon-0.png": {
+      "bytes": 906278,
+      "sha256": "1d7632f206ef3c84fb22aa2c818f9aed0e27a358df69968b3ec5e6be08911b51"
+    },
+    "assets/moon-0.webp": {
+      "bytes": 14540,
+      "sha256": "8799435a2aaccec41ecb4db5a5ef16c4b6edcd2c05be1aa8058649ca55224362"
+    },
+    "assets/moon-1.png": {
+      "bytes": 1253349,
+      "sha256": "08db803675b173c879475ba1bd304bb93477d2f8826b44d8312a2456521b1200"
+    },
+    "assets/moon-1.webp": {
+      "bytes": 20486,
+      "sha256": "426fe6183d14d131ba6bc358d834fdc80dd8a6bbb5d7061a21833cfef149bc17"
+    },
+    "assets/moon-2.png": {
+      "bytes": 1664925,
+      "sha256": "de0b4af24f099832136a8c7c4a910f78238c29fd00213a40f1918043d218191d"
+    },
+    "assets/moon-2.webp": {
+      "bytes": 27128,
+      "sha256": "7288f45d6d5230ef321607829b86b6a6d35db63b96c01e7a292bc30aa3d5f4c2"
+    },
+    "assets/moon-3.png": {
+      "bytes": 1980826,
+      "sha256": "46fa83aa0aef2e64391c3914f4135230c817eccf4fb161c6a1dbbde4ca925cad"
+    },
+    "assets/moon-3.webp": {
+      "bytes": 34258,
+      "sha256": "b4cb0c6915bd9b696efe1db35b821c4037b9dbab983ab4ab41c4fd644b14d5bd"
+    },
+    "assets/moon-4.png": {
+      "bytes": 2138593,
+      "sha256": "c209dd8c2b34dbab640efa0d40e06781e26a7199ade75fff8f7cd06059a20f20"
+    },
+    "assets/moon-4.webp": {
+      "bytes": 45232,
+      "sha256": "8970fe0b7ea26aa4d8c522044067ac320216b45fbc72509c4c2d3abf666942d2"
+    },
+    "assets/moon-5.png": {
+      "bytes": 1989893,
+      "sha256": "c938699fdf51c2ab1637bae9cca262f6d442909ef5a222ead56e50c7cf41db5a"
+    },
+    "assets/moon-5.webp": {
+      "bytes": 34688,
+      "sha256": "02e7d4ce90c5d1129339201722781e8682cbc1c1ffc2c8216bffced468585406"
+    },
+    "assets/moon-6.png": {
+      "bytes": 1674513,
+      "sha256": "826a2004fbdcc889cbfc84cbf7f02f1b0fbbc9a898302f3c901f7db50d63bddd"
+    },
+    "assets/moon-6.webp": {
+      "bytes": 27254,
+      "sha256": "46f7740353d010686f0c2a4f84c5f27413ff9120b92d73f6f00d5334c1360697"
+    },
+    "assets/moon-7.png": {
+      "bytes": 1261191,
+      "sha256": "0c18f009a9ae6b8cf6968b8557c72726690366ea1bdccd09aeacb8e556abffe4"
+    },
+    "assets/moon-7.webp": {
+      "bytes": 20380,
+      "sha256": "dde7083d726da512471342ae1026ab1e6263cd6e496eec07a0facda4205444de"
+    },
+    "assets/overview.webp": {
+      "bytes": 163188,
+      "sha256": "e090d022517998bb8dd49f46aa8f7d1bf08ddbfad080af9170290cc2a74967a2"
+    },
+    "assets/precipitation.webp": {
+      "bytes": 98320,
+      "sha256": "3ff07a987067ee27853db2e0d8bb02cd8d3b5d990df6d0270e635e88d8221307"
+    },
+    "assets/pressure.webp": {
+      "bytes": 76590,
+      "sha256": "5328bc8e5b8b246ea5614aead05dbe1a68240a744520cd03405d53663fb7dbc5"
+    },
+    "assets/project-hub-icons.webp": {
+      "bytes": 62474,
+      "sha256": "28c1f3e5d6d8ee1d335fff677361dc4b9cbad9abb19dc06e7d469d5066d63271"
+    },
+    "assets/project-hub-wsp.png": {
+      "bytes": 373981,
+      "sha256": "a0e9ebe11536b31232f5a116e1de2762e565ea94c65fa4e76ecee53d6214b48c"
+    },
+    "assets/quality/high/astronomy/blood-moon/blood-moon-01-partial-half.webp": {
+      "bytes": 974370,
+      "sha256": "ac8d3ce598bae269d6fddc4bc7b93bf00706f1263a7cab68cb2b112515b0e299"
+    },
+    "assets/quality/high/astronomy/blood-moon/blood-moon-02-partial-crescent.webp": {
+      "bytes": 814886,
+      "sha256": "2bdc04d83e6aae8884e2c7c8a798739cdc9f5f41c743cccd0db2baa057bb6b1b"
+    },
+    "assets/quality/high/astronomy/blood-moon/blood-moon-03-total-early.webp": {
+      "bytes": 1092066,
+      "sha256": "e5e3a3e33487f5e6ac5a5b4a768d1e99d6e98af6c3218344673f89b1c034453d"
+    },
+    "assets/quality/high/astronomy/blood-moon/blood-moon-04-total-bright.webp": {
+      "bytes": 1095922,
+      "sha256": "e2033db49dcfb6a491bd9acba2d217256ec30bb8829d4f23124fb566151934e3"
+    },
+    "assets/quality/high/astronomy/blood-moon/blood-moon-05-total-deep.webp": {
+      "bytes": 691300,
+      "sha256": "7dfcfce7d363713a6d2afbdb27bbf6ca1e6d4fc6b1ee98bc5725ee4ccfb445e1"
+    },
+    "assets/quality/high/astronomy/blood-moon/blood-moon-06-total-late.webp": {
+      "bytes": 1109662,
+      "sha256": "5d7959ef8f40155c16fd4755ea8d0f6aa99cb1d760b114b27117064df3ebb82e"
+    },
+    "assets/quality/high/astronomy/blood-moon/blood-moon-07-egress-crescent.webp": {
+      "bytes": 775758,
+      "sha256": "95375f9b593c93c374d70f07e9bd7b5e987b78f14a78445042c5a000d667c1bd"
+    },
+    "assets/quality/high/astronomy/blood-moon/blood-moon-08-egress-half.webp": {
+      "bytes": 969688,
+      "sha256": "bc39f5613d4297da9e80e6ec51156f19dcf3532481a1e36343daa79c623eb72f"
+    },
+    "assets/quality/high/moon-0.webp": {
+      "bytes": 392846,
+      "sha256": "febf070799177633ec333baec079895b0c65b25ca8258107981a8ec1ea2b9e02"
+    },
+    "assets/quality/high/moon-1.webp": {
+      "bytes": 516000,
+      "sha256": "970b92c0c7f8a9a2405ebf62b6e17b8b170b312328dd8c7e7662c5d2fe9ea67c"
+    },
+    "assets/quality/high/moon-2.webp": {
+      "bytes": 681406,
+      "sha256": "de06c9c211daaad7e4a26addf7b8134ba7cce610e23a23dde8157da2fc4641bd"
+    },
+    "assets/quality/high/moon-3.webp": {
+      "bytes": 827050,
+      "sha256": "5b732f7fd51c004934493e1eb9e5e29887d98f05ad313e46b9fbfddd4805ded8"
+    },
+    "assets/quality/high/moon-4.webp": {
+      "bytes": 1042458,
+      "sha256": "b6a2abab5e77f07cea2bb73734282657d8ab392458e88e67e4cb7de8df6cc3b4"
+    },
+    "assets/quality/high/moon-5.webp": {
+      "bytes": 828438,
+      "sha256": "06d0f13c89adf011eeebe55c19fafd14a104fdca6597708a11fdb1fd5338a439"
+    },
+    "assets/quality/high/moon-6.webp": {
+      "bytes": 684906,
+      "sha256": "17f614dea0f47568649fbb6e469f9a87a6ab0a289083fa9ea8f41a0e2b830e4e"
+    },
+    "assets/quality/high/moon-7.webp": {
+      "bytes": 518244,
+      "sha256": "ff4461e4d2595b858dedcf6539b7cb3ab318301a96f82bb797dbe5fd1525b464"
+    },
+    "assets/quality/high/system-chevron-left.webp": {
+      "bytes": 36178,
+      "sha256": "4179181e7d6bad2b71e5948be6816bbc8d5119c86a8282194a4663b6b557fce4"
+    },
+    "assets/quality/high/system-chevron-right.webp": {
+      "bytes": 35688,
+      "sha256": "316a8b0f3f3c1f0d9fa52069428ed916e26b1242112c3d35280215f79fb07a2c"
+    },
+    "assets/quality/high/wsp-brand-lockup.webp": {
+      "bytes": 585668,
+      "sha256": "cc66c8d47c5812313e140d732c8ebad03d3d38dfa9b4af378a42fb4fbe781e7e"
+    },
+    "assets/quality/normal/astronomy/blood-moon/blood-moon-01-partial-half.webp": {
+      "bytes": 256338,
+      "sha256": "d9e1fb64c4ec0103264b4b17350f1dacaea75ee0c683d2aa99f1184980c76124"
+    },
+    "assets/quality/normal/astronomy/blood-moon/blood-moon-02-partial-crescent.webp": {
+      "bytes": 211398,
+      "sha256": "605b16233da8efd01e47267750ab03cf205f2443df798a1cbb4d423d113c68ac"
+    },
+    "assets/quality/normal/astronomy/blood-moon/blood-moon-03-total-early.webp": {
+      "bytes": 281076,
+      "sha256": "68a666b658dc5e0832874760cdbfa2eae383934eddf81d175659afd20ea29246"
+    },
+    "assets/quality/normal/astronomy/blood-moon/blood-moon-04-total-bright.webp": {
+      "bytes": 275266,
+      "sha256": "e1ca5c23dd1e10eea37b953eca96ab1816872db63d1db0935749f31037b1849a"
+    },
+    "assets/quality/normal/astronomy/blood-moon/blood-moon-05-total-deep.webp": {
+      "bytes": 177010,
+      "sha256": "4e59e3dde24e835276dc6bfe2094c137925226d157027d08c09fc611cb36422f"
+    },
+    "assets/quality/normal/astronomy/blood-moon/blood-moon-06-total-late.webp": {
+      "bytes": 280504,
+      "sha256": "e5ad5aba72b337af3bea2efb864a5ef9cbf50a39c43eb69e0e079ee68c657abe"
+    },
+    "assets/quality/normal/astronomy/blood-moon/blood-moon-07-egress-crescent.webp": {
+      "bytes": 200694,
+      "sha256": "016a47baf032465e2c962fdf9d3a0e7ebedc67119c3292eccc31a8fdb1c8a0cb"
+    },
+    "assets/quality/normal/astronomy/blood-moon/blood-moon-08-egress-half.webp": {
+      "bytes": 247908,
+      "sha256": "9093ec4d52e586d1e968f41590f93dbad87426435b82ee75e920f98d26c1a079"
+    },
+    "assets/quality/normal/moon-0.webp": {
+      "bytes": 100518,
+      "sha256": "8a227409060030d40a08e0ed8b9e26640ea6478aac8f83982847ec4fa3e2128a"
+    },
+    "assets/quality/normal/moon-1.webp": {
+      "bytes": 133478,
+      "sha256": "5dcf71c73d647318cc4ca14e106587f4b497e02b2aa2861fcc41178ebf26dad3"
+    },
+    "assets/quality/normal/moon-2.webp": {
+      "bytes": 176962,
+      "sha256": "0cb3d9f06eea27c6de2153a1e1a9779fb159cc22a1141ea8196a811d7067b370"
+    },
+    "assets/quality/normal/moon-3.webp": {
+      "bytes": 212702,
+      "sha256": "c5832183231ba093babe6f21c5c0237d2cc313be3e0f58f6e87c060456b270dc"
+    },
+    "assets/quality/normal/moon-4.webp": {
+      "bytes": 262374,
+      "sha256": "50f36787da723285038a7a3817d8d714d1aa3dd524661fb549ee51aeae1c1bb6"
+    },
+    "assets/quality/normal/moon-5.webp": {
+      "bytes": 213534,
+      "sha256": "7a906f56fdb319a3cc252502a2f44de9a5e2adfcf14452982eceb870ec53be19"
+    },
+    "assets/quality/normal/moon-6.webp": {
+      "bytes": 175212,
+      "sha256": "d158fbcaa2720fee9ecfee6bb20656f60841c24780e4cd0647470c9aeadd7c31"
+    },
+    "assets/quality/normal/moon-7.webp": {
+      "bytes": 133632,
+      "sha256": "96d9aad77458290252462fd8b2a58ab842818eb44bb27db31079c5efd4646e59"
+    },
+    "assets/quality/normal/system-chevron-left.webp": {
+      "bytes": 11824,
+      "sha256": "3ac5635edf26d747b989ab5f50e9a81c3ae012ae0dc326ae0d29048b40e75d4e"
+    },
+    "assets/quality/normal/system-chevron-right.webp": {
+      "bytes": 11650,
+      "sha256": "f686c0dcb12c91c19a1c1e2e8c7c5ac230450426611046bbdd9059747990b556"
+    },
+    "assets/quality/normal/wsp-brand-lockup.webp": {
+      "bytes": 172060,
+      "sha256": "6d32cec393cce654b2fbac47297923fe5f7b5cb0c94d0e2fafe698a65851a8fe"
+    },
+    "assets/rain-emblem.webp": {
+      "bytes": 60176,
+      "sha256": "a8186272dfa85b9b9cb37aeb3a16667ca8e9197a05501a79757d7f02e7dbe70a"
+    },
+    "assets/sensor-eye-closed.png": {
+      "bytes": 280267,
+      "sha256": "cef4ac18ad2adbc249515f6b366b83b411c46816e6231df037b341122b6917aa"
+    },
+    "assets/sensor-eye-open.png": {
+      "bytes": 304720,
+      "sha256": "7b9d451df1354bedc8a6e196411c787c2f767cb912098b91722ec84a5c42a2b8"
+    },
+    "assets/settings-gear.webp": {
+      "bytes": 86686,
+      "sha256": "a65478ca84ecfa55786e61f6b1892a2824450918e04be3738109d529878d628f"
+    },
+    "assets/silvester-watch-balance.webp": {
+      "bytes": 18830,
+      "sha256": "2330dff7d8ae8f51aa2dfc3b78e7d140f7004dc051661f5fd01dc6f1fe011fdb"
+    },
+    "assets/silvester-watch-case.webp": {
+      "bytes": 357578,
+      "sha256": "95c1f4bba392650c39c44665328d2227b3232abbdb5bf38643cfc9f03535da97"
+    },
+    "assets/silvester-watch-hour.webp": {
+      "bytes": 23568,
+      "sha256": "273f968371811a5a6a038cb5526996608f88f757ff019c25c32f911a3c66ea14"
+    },
+    "assets/silvester-watch-lid.webp": {
+      "bytes": 212358,
+      "sha256": "4365e52061ff310f72a1c799ede02bfdef3eaa179aa27dd0a7ae86f8b8a32ab9"
+    },
+    "assets/silvester-watch-minute.webp": {
+      "bytes": 27696,
+      "sha256": "0b69448177f73972bd68e5bb259692e4dab2f1275f3978e652e399189ba253e2"
+    },
+    "assets/silvester-watch-second.webp": {
+      "bytes": 19530,
+      "sha256": "164da1a3da28b8755433a27fa698c5ebfec9ca6f3ff92866c89490ea76858b21"
+    },
+    "assets/steel-bezel.webp": {
+      "bytes": 75138,
+      "sha256": "7ff849b2b6c27e3014df1ca09485083ba4438456de594c9a28018a2fbe9518ce"
+    },
+    "assets/system-chevron-left.png": {
+      "bytes": 2233183,
+      "sha256": "589afa6cdd4193078c19926bc58f552ab04b0f1c0f0fac2e76cbe25c47b68e7b"
+    },
+    "assets/system-chevron-right.png": {
+      "bytes": 2176961,
+      "sha256": "fe94746cec56ef91c17ff77ff4af514ec804c4c6e0abf12d15c735ce3ad22582"
+    },
+    "assets/system-chevron-silver.webp": {
+      "bytes": 8588,
+      "sha256": "5d33f353ac0c3310d50e4b137a0e0eab297d765350522e5fdd93989feb0c9623"
+    },
+    "assets/temperature.webp": {
+      "bytes": 79194,
+      "sha256": "ef43ef7a76b89029c0d39564dcc5810ba88f299f9307f1bc97068116771042d6"
+    },
+    "assets/weather.webp": {
+      "bytes": 155972,
+      "sha256": "cb8403d4a1b3927e23e04cfb577d38889584846324d1c62bbf5e8cd0b4a6360c"
+    },
+    "assets/wind-emblem.webp": {
+      "bytes": 82758,
+      "sha256": "eb9a7cc637748a13fb41070f8db85f2161db5c95d8f51e65b86f66c1a52e466a"
+    },
+    "assets/wind.webp": {
+      "bytes": 234576,
+      "sha256": "1ab221299a32c1658922297cef622e5e9ba314b55d8ade597aa580b99c54df6b"
+    },
+    "assets/wsp-brand-lockup.png": {
+      "bytes": 1886929,
+      "sha256": "43cc7f0a6a4f0a60c8d196a87335861dd96e7e036900151257d5bef2effdcf47"
+    },
+    "assets/wsp-brand-lockup.webp": {
+      "bytes": 184050,
+      "sha256": "78ea6abb3f38f21717497f5585e2e00995fe8b283743758f2902fdccdaefdf8c"
+    },
+    "assets/wsp-header-emblem.webp": {
+      "bytes": 5444,
+      "sha256": "c84ed7f40c05eae2ec7ce20c90487f962581689e6054b587d250443672de287f"
+    },
+    "assets/wsp-pro-stamp.webp": {
+      "bytes": 36466,
+      "sha256": "4499dbabf92fad5a204e4648e026b62b848f9bea584e743084a9e89bb95c0fd0"
+    },
+    "astro-catalog.js": {
+      "bytes": 11881,
+      "sha256": "8d6533d95c00989c7d0f366b37e40a0faeb2a9459aace73afc6cfc07cb658270"
+    },
+    "astronomy.js": {
+      "bytes": 15062,
+      "sha256": "288fbf720144dd52bac9e1047f9b87e000fbe59c89ed9fc3e67df61616722b86"
+    },
+    "compass.js": {
+      "bytes": 29931,
+      "sha256": "a6386ca89bcecff82554c5a4cd130bd11a0a75d384bcc97861707271803c32b7"
+    },
+    "configuration-center.js": {
+      "bytes": 63192,
+      "sha256": "a81825192b4a4c043d88fd15f8bc6971ee1e84be3fded1031449bd988e001588"
+    },
+    "configuration-model.js": {
+      "bytes": 25616,
+      "sha256": "44bca564fdadfde16ebbdf3bb7e383488de57f0b0c8e3cd84cc5e0d91ef832cc"
+    },
+    "diagnostics.js": {
+      "bytes": 27942,
+      "sha256": "a7fa1ca6fdb09bafc9ecf941334730dc388d7e2f5c4edb4d5994b42bb45432c8"
+    },
+    "dwd-map.js": {
+      "bytes": 35317,
+      "sha256": "5c4223023213574b0109b03ee78fa4535db0f5b7e7e0160162e83e1d5c404003"
+    },
+    "dwd-messages.js": {
+      "bytes": 31038,
+      "sha256": "af80b3d7fc97752a8b389761a9fb2cb7bacb7943cb8599166625c5684ed553e5"
+    },
+    "dwd-overview.js": {
+      "bytes": 16854,
+      "sha256": "b9dd8f4648ebd92c80f94de6ab979068c76b4a4bb7b8820797e08842c5e72121"
+    },
+    "dwd-road.js": {
+      "bytes": 6737,
+      "sha256": "48d7eb9ddabe8b9350e9a0179024351c381e5b97f9dcd02ffdce1377e2212e1c"
+    },
+    "fachkarten.js": {
+      "bytes": 45210,
+      "sha256": "c8d931a7fca35f6d3136194f45a26e47b95e515497c145237f819ff4eb93e6a1"
+    },
+    "fireworks/calendar.js": {
+      "bytes": 2447,
+      "sha256": "9281cd45a0a378889aa8f2d1098ee3c35e89d5b76e6141efd7faafd8100653b4"
+    },
+    "fireworks/color.js": {
+      "bytes": 3025,
+      "sha256": "7501c8d9c986f91494af0cdc2f9d871d397285ac104f3e08858d4cbfce6f54cf"
+    },
+    "fireworks/director.js": {
+      "bytes": 12239,
+      "sha256": "35f3265d292e96e251d65b4e49cf6371ea5c92db7bfae34b312156afb5fc6ddf"
+    },
+    "fireworks/effects.js": {
+      "bytes": 26246,
+      "sha256": "43c80482a8498dea5d266cd6223eb847b42a3de4c9e18b13c3d9521d337c4ee9"
+    },
+    "fireworks/engine.js": {
+      "bytes": 7772,
+      "sha256": "419ad00297de6541e72da8820b83eb935e586f42e39f4adb61a36c2837d23eee"
+    },
+    "fireworks/live.js": {
+      "bytes": 6940,
+      "sha256": "a012615d10a76ca35c6c7e0fda733e49273a28ac233a86f10272c31eed3538b0"
+    },
+    "fireworks/physics.js": {
+      "bytes": 6741,
+      "sha256": "a2d8c90ade35efd58adce8734d814feb9bf5ef3ceaea771692ef20492aaee806"
+    },
+    "fireworks/render-2d.js": {
+      "bytes": 2926,
+      "sha256": "00988b0bc65855f0a52a86efaa23c00e88e142e4a8a06b6dea0c33df149595d1"
+    },
+    "fireworks/render-common.js": {
+      "bytes": 7492,
+      "sha256": "c84d902b8170e2228fe20048ebfc1ed200943bc83c027015f547c92adb36ae7d"
+    },
+    "fireworks/render-gl.js": {
+      "bytes": 10481,
+      "sha256": "7faf71b3a9acddcbd0726ccc0c174075c1efd9c32cf6a11e5113fc751c0238b7"
+    },
+    "fireworks/rng.js": {
+      "bytes": 1645,
+      "sha256": "87d25628db7193e5fe13bf0554b6372c0d9ee035aa33afbaf188c5a92e1bf325"
+    },
+    "fireworks/wind.js": {
+      "bytes": 2639,
+      "sha256": "9e3f09c5259d6228d69989ca4c1f4576e61bef02fbbcccd9239db173024a245a"
+    },
+    "glass-window.js": {
+      "bytes": 145646,
+      "sha256": "7728eeaab6d412d484392123137481c8dd7f19095de0519726eeb2ed839e5852"
+    },
+    "graphic-quality.js": {
+      "bytes": 3119,
+      "sha256": "b57cddbdde38b7f280ceaa3903d3d93f51603f32ec2ef655c08670d823cb1c06"
+    },
+    "hazards.js": {
+      "bytes": 13682,
+      "sha256": "9a39252ff02385419af305a5eef86fbe06150babf7fe4760b9c6275cb1a15eaf"
+    },
+    "history.js": {
+      "bytes": 7181,
+      "sha256": "8a4aff43087cded11de4d70ac27f6843219c19a83c90b61f4e90223be38cbb4a"
+    },
+    "icon-library.js": {
+      "bytes": 11273,
+      "sha256": "76f91ad968c893df08d3fb7217bb47eba257bc3432a377e8a0fd2a5e5e3d27ff"
+    },
+    "lunar-refinement.js": {
+      "bytes": 2648,
+      "sha256": "665db4d704acdaa47bf73aff4d1b723c157b462f109ab617a306c7a8b99c5a6e"
+    },
+    "menu-elegance.js": {
+      "bytes": 29741,
+      "sha256": "d930ce228009cb8814d4509c1c991ddd1c30b4f1057cb6a37ba527b86e9415fd"
+    },
+    "moon-material.js": {
+      "bytes": 4650,
+      "sha256": "46a9c3025cd6e41c3498a55a00e100a92f79dc14e8da1f9df4ccb7bf1df3fee8"
+    },
+    "precip-motion.js": {
+      "bytes": 2191,
+      "sha256": "f9a196768d01246908ce972bbe15704ffff1d593cf26a6e65275e80f611660d8"
+    },
+    "premium-buttons.js": {
+      "bytes": 6438,
+      "sha256": "45e850f8d92b2fa6dfc6db83d323a69745e0ee76ff428069423b29e3f184d6b8"
+    },
+    "premium-dropdown.js": {
+      "bytes": 11062,
+      "sha256": "d5318d9845db756f3dc25bc81bd5630895fedca1b321851136d0e3ca3685aee1"
+    },
+    "pro-diagnostics.js": {
+      "bytes": 187206,
+      "sha256": "0925632abf7db0a5e2e85b7820ca33357a9ec5ea71946f9a458162e9a53104f1"
+    },
+    "pro-mode.js": {
+      "bytes": 9033,
+      "sha256": "63924b8d3240f41d2d6bb94161de73e3015bd46ae27adbba9b83eb5d16472e70"
+    },
+    "radar-composite.js": {
+      "bytes": 7070,
+      "sha256": "ac6653dfed4618af8dcd88b28400fec03e55814f7201f3c8f0ce13f8e37ef545"
+    },
+    "radar-halo.js": {
+      "bytes": 5153,
+      "sha256": "1e96ca256fe379f6d4d56c410fdc52fd94320a702fa008fdbb8002017cae36bb"
+    },
+    "radar-opera.js": {
+      "bytes": 4179,
+      "sha256": "d27b94177b6be81b2e2adb9291381497a1420f68303ef693da75d3414faeeaab"
+    },
+    "rain-setup.js": {
+      "bytes": 2285,
+      "sha256": "113375bcbedaa9909942b95e67508218c3220c6fb03bc986c1391cdf5a6955af"
+    },
+    "sensor-ui.js": {
+      "bytes": 7106,
+      "sha256": "13c76a031beeba1a9fdf763d05804e60f1d5deceb5bf120e11aedeec0129b0a9"
+    },
+    "sensor-visibility.js": {
+      "bytes": 14088,
+      "sha256": "57e9471340148181893f25de3e78ad15c29724d4c7583a245b6c03eecbdb7dc5"
+    },
+    "silvester-watch-season.js": {
+      "bytes": 4866,
+      "sha256": "e4a4a6fc8703ba7c1a49a24615913c785e65f93b3dbb658f346581459278aa9e"
+    },
+    "silvester-watch.js": {
+      "bytes": 10451,
+      "sha256": "8d778c4518ecac1caab32e5321238cf1178c6deda47c2308244b182ee3c4da37"
+    },
+    "sky-evidence.js": {
+      "bytes": 948,
+      "sha256": "5ee08e3a12bc43be603aec62065c2444abfcf335d224129e3b7ebd25f31f1254"
+    },
+    "station-controls.js": {
+      "bytes": 36508,
+      "sha256": "5afb83993555f356fdb0b81c68191af0344debc63ca00c5519792395f12d1190"
+    },
+    "vendor/maplibre/LICENSE.txt": {
+      "bytes": 5984,
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    },
+    "vendor/maplibre/maplibre-gl-shared.mjs": {
+      "bytes": 489575,
+      "sha256": "34c2cb0330cec92e81c4fa7344e7008451442bbb9cca1da3465db4041a934073"
+    },
+    "vendor/maplibre/maplibre-gl-worker.mjs": {
+      "bytes": 18592,
+      "sha256": "b081c9b3d0691d9d85552b5624f2601f69f24ed37573959d279d322e98e4ee2f"
+    },
+    "vendor/maplibre/maplibre-gl.css": {
+      "bytes": 83195,
+      "sha256": "8e2dbbab312dc57656fbb76e9fa5308c75c9d7c7ba5808a7d55bcdb64cc813fa"
+    },
+    "vendor/maplibre/maplibre-gl.mjs": {
+      "bytes": 568135,
+      "sha256": "d84cb65fa75f07a972616cb4ee1902829ca053beae28f7be9b0889131c497afd"
+    },
+    "views.js": {
+      "bytes": 44868,
+      "sha256": "317760bf2eabb7ec986da37a9aa1ea36af4d696ec7b9beba5ef8b3e45b1a8ffe"
+    },
+    "warning-artwork.js": {
+      "bytes": 625,
+      "sha256": "6cf0ae4994707d7960e70df54f2bbe4409cc13472b4ca9a8c2254ad6566cc5a3"
+    },
+    "warning-assessment.js": {
+      "bytes": 1515,
+      "sha256": "9b4fa9a6790bcc953f2e95d49216315d2c6d93d2bbb3d110b2c0d83c246df3fa"
+    },
+    "warning-center.js": {
+      "bytes": 20805,
+      "sha256": "ae10644588a41a7ea5baf2b72725e10c7e5960ec55f7453ef1b2434b8b944874"
+    },
+    "weather-artwork.js": {
+      "bytes": 45914,
+      "sha256": "d534ec068a18005f017004cc6467a70d422b339e981a7c7570fcd1fe6a44ddcb"
+    },
+    "weather-artwork.json": {
+      "bytes": 53864,
+      "sha256": "e005f6070d5317f669b0febe9240ca108b18faa2d22df9b19cda616c65004646"
+    },
+    "weather-astro.js": {
+      "bytes": 54513,
+      "sha256": "92930919b22f9965aa29e74a6f848d14aa52ad0e1e258262266b58e35be1298c"
+    },
+    "weather-catalog.js": {
+      "bytes": 4361,
+      "sha256": "bbec7720ab8c52b18ca2ac5fdae6c04bdcb9e7e8895d6e5ba44a77cc8711b30e"
+    },
+    "weather-effects-classic.js": {
+      "bytes": 9412,
+      "sha256": "39694df79a669a6f36340ee376a6f8ed1fd1bce4ffb62ab9c649129632b69b53"
+    },
+    "weather-effects-extras.js": {
+      "bytes": 42685,
+      "sha256": "88f530d9ff9e39737dacd4e18cab686eec76aaf62c048f7250e1e98b2bd51d15"
+    },
+    "weather-effects-plus.js": {
+      "bytes": 16947,
+      "sha256": "596c5d782ef74544dd7dbb73322cc342ce7d32d22262c6c89a4c7d75b15e1970"
+    },
+    "weather-effects.js": {
+      "bytes": 75968,
+      "sha256": "761507403d605f8f972f40628a6ab5e12b8feaa03bcadb38a8beed591dc95e65"
+    },
+    "weather-station-premium.js": {
+      "bytes": 192611,
+      "sha256": "4076927e2a9f949d12d05990fe489fac633589c5a4143f894ba3078e2b91337d"
+    },
+    "weather-words.js": {
+      "bytes": 29544,
+      "sha256": "a55599c8eefa0cecde3eac622295acafc5d43dea278ca119db5fb5cc38e28c71"
+    },
+    "welcome.js": {
+      "bytes": 14148,
+      "sha256": "f6a734b51aa277d7a3812d9c76558914ed5d46001b7ba663355c671b63c1714d"
+    }
+  },
+  "simulation": "WeatherRouter detection simulated; no real provider data; no installation."
+}

@@ -14,3 +14,5 @@ V3.7.13 FINAL (published 2026-12-13): exact published runtime 26ad6b4185b1356a6b
 - V3.8.65 FINAL — exact release `7dc47edeb68227c785b660ea9b16217c623b0633`; simulated demonstration.
 
   Project page commit `5e78e033cde00cf250c94e6f412bf69b700b90a7`; verified Chromium at 360, 768 and 1440 px, no horizontal overflow or JS errors, both HACS/Marketplace repository copy targets and demo mounting. The original footer and prior archived demos are retained. The final release is available at https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/releases/tag/v3.8.65. QA continuity notes: [FINAL-QA-CONTINUITY-3.8](https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/blob/ops/reusable-final-pipeline/docs/FINAL-QA-CONTINUITY-3.8.md).
+
+- V3.8.66 FINAL — exact release `512cbfbf74960f2209dfdbe6c1518e0d569969f0`; simulated demonstration. Runtime manifest SHA-256 parity confirmed. All archived versions and original footer preserved.
