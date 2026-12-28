@@ -1,0 +1,226 @@
+name: WSP 3.8.66 exact FINAL publication
+on:
+  push:
+    branches: [ops/reusable-final-pipeline]
+    paths: ['.github/workflows/wsp-3866-publish.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: wsp-final-write
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CANDIDATE: 512cbfbf74960f2209dfdbe6c1518e0d569969f0
+      BASE: 2785506d2f124513a4ae7bb51838d7d3a4ed0a6d
+      PREPARE_RUN: '52402755148'
+      PREPARE_SHA: bb8db237159c97e6715b1c851c927ed62c537db4
+      POST_RUN: '52403188585'
+      POST_SHA: b5c5879a64997d18e7e03ed3115dd13e8406e3d9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 512cbfbf74960f2209dfdbe6c1518e0d569969f0
+          path: candidate
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Rebuild and verify assets, freeze tag, publish only verified draft
+        run: |
+          set -euo pipefail
+          base64 -d > package.py <<'EOF'
+          aW1wb3J0IGhhc2hsaWIsIGpzb24sIHppcGZpbGUsIHN1YnByb2Nlc3MsIHN5cwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKcm9v
+          dCxvdXQ9bWFwKFBhdGgsc3lzLmFyZ3ZbMTozXSk7b3V0Lm1rZGlyKHBhcmVudHM9VHJ1ZSxleGlzdF9vaz1UcnVlKQpwPXJvb3Qv
+          J2N1c3RvbV9jb21wb25lbnRzL3dlYXRoZXJfc3RhdGlvbl9wcmVtaXVtJwpmaWxlcz17Zi5yZWxhdGl2ZV90byhwKS5hc19wb3Np
+          eCgpOmYgZm9yIGYgaW4gcC5yZ2xvYignKicpIGlmIGYuaXNfZmlsZSgpfQphc3NlcnQgbGVuKGZpbGVzKT09Mzg5IGFuZCAnbWFu
+          aWZlc3QuanNvbicgaW4gZmlsZXMKaD1qc29uLmxvYWRzKChyb290LydoYWNzLmpzb24nKS5yZWFkX3RleHQoKSk7YXNzZXJ0IGhb
+          J3ppcF9yZWxlYXNlJ10gaXMgVHJ1ZSBhbmQgaFsnZmlsZW5hbWUnXT09J3dlYXRoZXJfc3RhdGlvbl9wcmVtaXVtLnppcCcKcm09
+          anNvbi5sb2FkcygocC8nd3d3L3J1bnRpbWUtbWFuaWZlc3QuanNvbicpLnJlYWRfdGV4dCgpKTthc3NlcnQgcm1bJ2Zyb250ZW5k
+          X3ZlcnNpb24nXT09JzMuOC42NicgYW5kIHJtWydyZWxlYXNlX2NoYW5uZWwnXT09J2ZpbmFsJwphY3R1YWw9e2ZbMTI6XSBmb3Ig
+          ZiBpbiBmaWxlcyBpZiBmLnN0YXJ0c3dpdGgoJ3d3dy9ydW50aW1lLycpfQphc3NlcnQgYWN0dWFsPT1zZXQocm1bJ2ZpbGVzJ10p
+          CmZvciBuYW1lLHYgaW4gcm1bJ2ZpbGVzJ10uaXRlbXMoKToKIGQ9ZmlsZXNbJ3d3dy9ydW50aW1lLycrbmFtZV0ucmVhZF9ieXRl
+          cygpO2Fzc2VydCBsZW4oZCk9PXZbJ2J5dGVzJ10gYW5kIGhhc2hsaWIuc2hhMjU2KGQpLmhleGRpZ2VzdCgpPT12WydzaGEyNTYn
+          XSxuYW1lCmZvciBmaWxlbmFtZSxwcmVmaXggaW4gWyhoWydmaWxlbmFtZSddLCcnKSwoJ1dlYXRoZXItU3RhdGlvbi1QcmVtaXVt
+          LTMuOC42Ni1JTlNUQUxMLnppcCcsJ2N1c3RvbV9jb21wb25lbnRzL3dlYXRoZXJfc3RhdGlvbl9wcmVtaXVtLycpXToKIHdpdGgg
+          emlwZmlsZS5aaXBGaWxlKG91dC9maWxlbmFtZSwndycsemlwZmlsZS5aSVBfU1RPUkVEKSBhcyB6OgogIGZvciBuYW1lLGYgaW4g
+          c29ydGVkKGZpbGVzLml0ZW1zKCkpOgogICBpbmZvPXppcGZpbGUuWmlwSW5mbyhwcmVmaXgrbmFtZSwoMTk4MCwxLDEsMCwwLDAp
+          KTtpbmZvLmNvbXByZXNzX3R5cGU9emlwZmlsZS5aSVBfU1RPUkVEO2luZm8uZXh0ZXJuYWxfYXR0cj0wbzEwMDY0NDw8MTYKICAg
+          ei53cml0ZXN0cihpbmZvLGYucmVhZF9ieXRlcygpKQogd2l0aCB6aXBmaWxlLlppcEZpbGUob3V0L2ZpbGVuYW1lKSBhcyB6Ogog
+          IGFzc2VydCB6LnRlc3R6aXAoKSBpcyBOb25lIGFuZCBzZXQoei5uYW1lbGlzdCgpKT09e3ByZWZpeCtuIGZvciBuIGluIGZpbGVz
+          fQogIGFzc2VydCBhbGwoei5yZWFkKHByZWZpeCtuKT09Zi5yZWFkX2J5dGVzKCkgZm9yIG4sZiBpbiBmaWxlcy5pdGVtcygpKQog
+          cHJpbnQoZmlsZW5hbWUsKG91dC9maWxlbmFtZSkuc3RhdCgpLnN0X3NpemUsaGFzaGxpYi5zaGEyNTYoKG91dC9maWxlbmFtZSku
+          cmVhZF9ieXRlcygpKS5oZXhkaWdlc3QoKSkK
+          EOF
+          base64 -d > publish.sh <<'EOF'
+          c2V0IC1ldW8gcGlwZWZhaWwKdGVzdCAiJChnaXQgLUMgY2FuZGlkYXRlIHJldi1wYXJzZSBIRUFEKSIgPSAiJENBTkRJREFURSIK
+          dGVzdCAiJChnaXQgLUMgY2FuZGlkYXRlIGxzLXJlbW90ZSBvcmlnaW4gcmVmcy9oZWFkcy9tYWluIHwgY3V0IC1mMSkiID0gIiRD
+          QU5ESURBVEUiCmZvciBydW4gaW4gIiRQUkVQQVJFX1JVTiIgIiRQT1NUX1JVTiI7IGRvCiB0ZXN0ICIkKGdoIGFwaSAicmVwb3Mv
+          JEdJVEhVQl9SRVBPU0lUT1JZL2FjdGlvbnMvcnVucy8kcnVuIiAtLWpxIC5jb25jbHVzaW9uKSIgPSBzdWNjZXNzCmRvbmUKdGVz
+          dCAiJChnaCBhcGkgInJlcG9zLyRHSVRIVUJfUkVQT1NJVE9SWS9hY3Rpb25zL3J1bnMvJFBSRVBBUkVfUlVOIiAtLWpxIC5oZWFk
+          X3NoYSkiID0gIiRQUkVQQVJFX1NIQSIKdGVzdCAiJChnaCBhcGkgInJlcG9zLyRHSVRIVUJfUkVQT1NJVE9SWS9hY3Rpb25zL3J1
+          bnMvJFBPU1RfUlVOIiAtLWpxIC5oZWFkX3NoYSkiID0gIiRQT1NUX1NIQSIKbWtkaXIgLXAgcGFja2FnZXMKcHl0aG9uIC1CIHBh
+          Y2thZ2UucHkgY2FuZGlkYXRlIHBhY2thZ2VzCigKY2QgcGFja2FnZXMKZWNobyAnMTlkNDkwNjIyMGZjYjhjNzRkNGZlZmVlYTU5
+          MjdkZDBiZDU0M2UwNTMyODcyZDNhZTNhMmQ3Y2U0ZGRjYjJmNSAgd2VhdGhlcl9zdGF0aW9uX3ByZW1pdW0uemlwJyB8IHNoYTI1
+          NnN1bSAtYwplY2hvICczNzRjOTVlYjAxZjkxNDI5YjNmNDJmMjdhZWI5ZGEzYjA2ZmNiNDA2ZTg0NmU1ZWQyNmQ5ZjI0ZTJhNDk0
+          NjI0ICBXZWF0aGVyLVN0YXRpb24tUHJlbWl1bS0zLjguNjYtSU5TVEFMTC56aXAnIHwgc2hhMjU2c3VtIC1jCikKZm9yIHBhaXIg
+          aW4gIlBSRV9NRVJHRS0yNzg1NTA2ZDJmMTI6JEJBU0UiICJHT0xERU5fTUFTVEVSLTUxMmNiZmJmNzQ5NjokQ0FORElEQVRFIjsg
+          ZG8KIG5hbWU9JHtwYWlyJToqfTsgY29tbWl0PSR7cGFpciMqOn0KIGdpdCAtQyBjYW5kaWRhdGUgdXBkYXRlLXJlZiAicmVmcy93
+          c3AtYXJjaGl2ZS8kbmFtZSIgIiRjb21taXQiCiBnaXQgLUMgY2FuZGlkYXRlIGFyY2hpdmUgLS1mb3JtYXQ9emlwIC1vICIkUFdE
+          L3BhY2thZ2VzLyRuYW1lLnppcCIgIiRjb21taXQiCiBnaXQgLUMgY2FuZGlkYXRlIGJ1bmRsZSBjcmVhdGUgIiRQV0QvcGFja2Fn
+          ZXMvJG5hbWUuYnVuZGxlIiAicmVmcy93c3AtYXJjaGl2ZS8kbmFtZSIKIGdpdCAtQyBjYW5kaWRhdGUgYnVuZGxlIHZlcmlmeSAi
+          JFBXRC9wYWNrYWdlcy8kbmFtZS5idW5kbGUiCiB0ZXN0ICIkKGdpdCAtQyBjYW5kaWRhdGUgYnVuZGxlIGxpc3QtaGVhZHMgIiRQ
+          V0QvcGFja2FnZXMvJG5hbWUuYnVuZGxlIiB8IGN1dCAtZCcgJyAtZjEpIiA9ICIkY29tbWl0IgogdGVzdCAiJCh1bnppcCAteiAi
+          cGFja2FnZXMvJG5hbWUuemlwIiB8IHRhaWwgLTEpIiA9ICIkY29tbWl0IgogdW56aXAgLXRxICJwYWNrYWdlcy8kbmFtZS56aXAi
+          CmRvbmUKY3AgY2FuZGlkYXRlL3JlbGVhc2Utc291cmNlLmpzb24gcGFja2FnZXMvCmNwIGFyY2hpdmUtYXR0ZXN0YXRpb24udHh0
+          IHBhY2thZ2VzL0lOREVQRU5ERU5ULUFSQ0hJVkVTLVNIQTI1Ni50eHQKKGNkIHBhY2thZ2VzOyBzaGEyNTZzdW0gKiA+IFNIQTI1
+          NlNVTVMpCmV4aXN0aW5nPSQoZ2l0IC1DIGNhbmRpZGF0ZSBscy1yZW1vdGUgb3JpZ2luIHJlZnMvdGFncy92My44LjY2IHwgY3V0
+          IC1mMSkKaWYgWyAteiAiJGV4aXN0aW5nIiBdOyB0aGVuIGdpdCAtQyBjYW5kaWRhdGUgdGFnIHYzLjguNjYgIiRDQU5ESURBVEUi
+          OyBnaXQgLUMgY2FuZGlkYXRlIHB1c2ggb3JpZ2luIHJlZnMvdGFncy92My44LjY2OyBlbHNlIHRlc3QgIiRleGlzdGluZyIgPSAi
+          JENBTkRJREFURSI7IGZpCnRlc3QgIiQoZ2l0IC1DIGNhbmRpZGF0ZSBscy1yZW1vdGUgb3JpZ2luIHJlZnMvdGFncy92My44LjY2
+          IHwgY3V0IC1mMSkiID0gIiRDQU5ESURBVEUiCm5hbWU9J1dlYXRoZXIgU3RhdGlvbiBQcmVtaXVtIFYzLjguNjYgRklOQUwnCmVu
+          ZHBvaW50PSJyZXBvcy8kR0lUSFVCX1JFUE9TSVRPUlkvcmVsZWFzZXMiCmRyYWZ0cz0kKGdoIGFwaSAiJGVuZHBvaW50IiAtLXBh
+          Z2luYXRlIC0tanEgIi5bXSB8IHNlbGVjdCgubmFtZSA9PSBcIiRuYW1lXCIpIHwgLmlkIikKaWYgWyAteiAiJGRyYWZ0cyIgXTsg
+          dGhlbgogaWQ9JChnaCBhcGkgLS1tZXRob2QgUE9TVCAiJGVuZHBvaW50IiAtZiB0YWdfbmFtZT12My44LjY2IC1mIHRhcmdldF9j
+          b21taXRpc2g9IiRDQU5ESURBVEUiIC1mIG5hbWU9IiRuYW1lIiAtRiBkcmFmdD10cnVlIC1GIHByZXJlbGVhc2U9ZmFsc2UgLWYg
+          Ym9keT0iJChjYXQgY2FuZGlkYXRlL1JFTEVBU0UtTk9URVMubWQpIiAtLWpxIC5pZCkKZWxzZQogdGVzdCAiJCh3YyAtbCA8PDwg
+          IiRkcmFmdHMiKSIgPSAxOyBpZD0iJGRyYWZ0cyIKZmkKdGVzdCAiJChnaCBhcGkgIiRlbmRwb2ludC8kaWQiIC0tanEgLmRyYWZ0
+          KSIgPSB0cnVlCnRlc3QgIiQoZ2ggYXBpICIkZW5kcG9pbnQvJGlkIiAtLWpxIC50YXJnZXRfY29tbWl0aXNoKSIgPSAiJENBTkRJ
+          REFURSIKdXBsb2FkPSQoZ2ggYXBpICIkZW5kcG9pbnQvJGlkIiAtLWpxICcudXBsb2FkX3VybCB8IHNwbGl0KCJ7IilbMF0nKQp0
+          ZXN0ICIkdXBsb2FkIiA9ICJodHRwczovL3VwbG9hZHMuZ2l0aHViLmNvbS9yZXBvcy8kR0lUSFVCX1JFUE9TSVRPUlkvcmVsZWFz
+          ZXMvJGlkL2Fzc2V0cyIKZm9yIGYgaW4gcGFja2FnZXMvKjsgZG8KIGFzc2V0PSQoYmFzZW5hbWUgIiRmIik7IGhhc2g9JChzaGEy
+          NTZzdW0gIiRmIiB8IGN1dCAtZCcgJyAtZjEpOyBzaXplPSQoc3RhdCAtYyVzICIkZiIpCiBtYXRjaD0kKGdoIGFwaSAiJGVuZHBv
+          aW50LyRpZCIgLS1qcSAiLmFzc2V0c1tdIHwgc2VsZWN0KC5uYW1lID09IFwiJGFzc2V0XCIpIHwgLmlkIikKIGlmIFsgLXogIiRt
+          YXRjaCIgXTsgdGhlbgogIGN1cmwgLS1mYWlsLXdpdGgtYm9keSAtLXNpbGVudCAtLXNob3ctZXJyb3IgLS1yZXRyeSAyIC1YIFBP
+          U1QgLUggIkF1dGhvcml6YXRpb246IEJlYXJlciAkR0hfVE9LRU4iIC1IIENvbnRlbnQtVHlwZTphcHBsaWNhdGlvbi9vY3RldC1z
+          dHJlYW0gLS1kYXRhLWJpbmFyeSBAIiRmIiAiJHVwbG9hZD9uYW1lPSRhc3NldCIgPiAvdG1wL2Fzc2V0LXJlc3BvbnNlLmpzb24K
+          IGZpCiB0ZXN0ICIkKGdoIGFwaSAiJGVuZHBvaW50LyRpZCIgLS1qcSAiLmFzc2V0c1tdIHwgc2VsZWN0KC5uYW1lID09IFwiJGFz
+          c2V0XCIpIHwgLmRpZ2VzdCIpIiA9ICJzaGEyNTY6JGhhc2giCiB0ZXN0ICIkKGdoIGFwaSAiJGVuZHBvaW50LyRpZCIgLS1qcSAi
+          LmFzc2V0c1tdIHwgc2VsZWN0KC5uYW1lID09IFwiJGFzc2V0XCIpIHwgLnNpemUiKSIgPSAiJHNpemUiCiBlY2hvICJWZXJpZmll
+          ZCBhc3NldCAkYXNzZXQgJGhhc2giCmRvbmUKIyBWZXJpZnkgYWN0dWFsIGFzc2V0IGJ5dGVzIHRocm91Z2ggdGhlIHJlbGVhc2Ug
+          YXNzZXQgZW5kcG9pbnQgYmVmb3JlIHB1YmxpY2F0aW9uLgphc3NldGlkPSQoZ2ggYXBpICIkZW5kcG9pbnQvJGlkIiAtLWpxICcu
+          YXNzZXRzW10gfCBzZWxlY3QoLm5hbWUgPT0gIndlYXRoZXJfc3RhdGlvbl9wcmVtaXVtLnppcCIpIHwgLmlkJykKY3VybCAtLWZh
+          aWwgLS1zaWxlbnQgLS1zaG93LWVycm9yIC0tbG9jYXRpb24gLS1yZXRyeSAyIC1IICJBdXRob3JpemF0aW9uOiBCZWFyZXIgJEdI
+          X1RPS0VOIiAtSCAnQWNjZXB0OiBhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0nICJodHRwczovL2FwaS5naXRodWIuY29tLyRlbmRw
+          b2ludC9hc3NldHMvJGFzc2V0aWQiIC1vIC90bXAvaGFjcy1hc3NldC56aXAKY21wIC90bXAvaGFjcy1hc3NldC56aXAgcGFja2Fn
+          ZXMvd2VhdGhlcl9zdGF0aW9uX3ByZW1pdW0uemlwCmdoIGFwaSAtLW1ldGhvZCBQQVRDSCAiJGVuZHBvaW50LyRpZCIgLUYgZHJh
+          ZnQ9ZmFsc2UgLWYgbWFrZV9sYXRlc3Q9dHJ1ZSAtZiB0YWdfbmFtZT12My44LjY2IC1mIHRhcmdldF9jb21taXRpc2g9IiRDQU5E
+          SURBVEUiIC0tanEgJ3tpZCx0YWdfbmFtZSxkcmFmdCxodG1sX3VybH0nCnRlc3QgIiQoZ2ggYXBpICIkZW5kcG9pbnQvbGF0ZXN0
+          IiAtLWpxIC50YWdfbmFtZSkiID0gdjMuOC42Ngp0ZXN0ICIkKGdoIGFwaSAiJGVuZHBvaW50LyRpZCIgLS1qcSAuZHJhZnQpIiA9
+          IGZhbHNlCnVybD0iaHR0cHM6Ly9naXRodWIuY29tLyRHSVRIVUJfUkVQT1NJVE9SWS9yZWxlYXNlcy9kb3dubG9hZC92My44LjY2
+          L3dlYXRoZXJfc3RhdGlvbl9wcmVtaXVtLnppcCIKY3VybCAtLWZhaWwgLS1zaWxlbnQgLS1zaG93LWVycm9yIC0tbG9jYXRpb24g
+          LS1yZXRyeSAzICIkdXJsIiAtbyAvdG1wL2hhY3MtcHVibGljLnppcApjbXAgL3RtcC9oYWNzLXB1YmxpYy56aXAgcGFja2FnZXMv
+          d2VhdGhlcl9zdGF0aW9uX3ByZW1pdW0uemlwCmVjaG8gIlBVQkxJQyBIQUNTIFpJUCB2ZXJpZmllZDogJHVybCIK
+          EOF
+          base64 -d > archive-attestation.txt <<'EOF'
+          MWNjOTE2MWZkMGUxYjIzMGIwMzAxMmNjOWVmOTIzZjQxM2Q1MTRlOTA0MzMzYjFlZGMxZmE3NTQyYjVkZjgwOCAgaW5kZXBlbmRl
+          bnQvR09MREVOX01BU1RFUi01MTJjYmZiZjc0OTYuYnVuZGxlCjU5OWJhZmVmZjMzNzlkZTk4OWU0MTk4NDk3OTM1NTIyY2ViNzFi
+          MzcyZTg2NDU1NDViNjViYzc5OWQ5NDdkZDIgIGluZGVwZW5kZW50L1BSRV9NRVJHRS0yNzg1NTA2ZDJmMTIuYnVuZGxlCjMyMzlk
+          ZTA1OTEwYmU4YjFlYTQ4ZDNkOTg0NGRkNGZlMDA1MmE5YzZjN2IzYzgwM2UwMzk2MzJmNmNiMmRjYzYgIGluZGVwZW5kZW50L0dP
+          TERFTl9NQVNURVItNTEyY2JmYmY3NDk2LnppcAowMWJmOTU4ZGY2MTFiMmRhM2MxYjZmOTQwY2U2YmYzNmE0ZjNjMjg1ODJlZWQ2
+          NGYxNmMzMTk1NjgwZGQ0NDBhICBpbmRlcGVuZGVudC9QUkVfTUVSR0UtMjc4NTUwNmQyZjEyLnppcAozNzRjOTVlYjAxZjkxNDI5
+          YjNmNDJmMjdhZWI5ZGEzYjA2ZmNiNDA2ZTg0NmU1ZWQyNmQ5ZjI0ZTJhNDk0NjI0ICBpbmRlcGVuZGVudC9XZWF0aGVyLVN0YXRp
+          b24tUHJlbWl1bS0zLjguNjYtSU5TVEFMTC56aXAKMTlkNDkwNjIyMGZjYjhjNzRkNGZlZmVlYTU5MjdkZDBiZDU0M2UwNTMyODcy
+          ZDNhZTNhMmQ3Y2U0ZGRjYjJmNSAgaW5kZXBlbmRlbnQvd2VhdGhlcl9zdGF0aW9uX3ByZW1pdW0uemlwCjAzZThjMzhiNTFmNDRi
+          MjA5N2UwNjVmNjkyNGY5YmNkMmQxYjdlNzE4YThmZGU2NjU5NDhmYmY2NmY1M2JlZWEgIGluZGVwZW5kZW50L0dPTERFTl9NQVNU
+          RVItNTEyY2JmYmY3NDk2LnppcC5wYXJ0MDAKYzllODFiNjI5MjdkMzk0ZmNmNjVhZTlhMzMwNjJmYzIyNmFiMDRlNmIxMTkzOWE4
+          Yzc5NTMyYmNhZWM1OWQxMCAgaW5kZXBlbmRlbnQvR09MREVOX01BU1RFUi01MTJjYmZiZjc0OTYuemlwLnBhcnQwMQo4NDhmY2Y1
+          MjA0NTc3YWNlYWJkMmYwYjExOWEyMzgxYmUyMzYwYjRiZmU0NDE5YTk2ZGJmNWY4Y2M2OTMyM2E1ICBpbmRlcGVuZGVudC9HT0xE
+          RU5fTUFTVEVSLTUxMmNiZmJmNzQ5Ni56aXAucGFydDAyCmQ0ZTNhZGExNjI4NGU5MWUxZmRiYjlhYzA3OTI3MjQyNGI5NmUyNzQz
+          YzExYTZiOTA1ZWZhZDRmNWUxN2I3ZGYgIGluZGVwZW5kZW50L1BSRV9NRVJHRS0yNzg1NTA2ZDJmMTIuemlwLnBhcnQwMAowOWJi
+          ODI2NDc4Zjc1MWIzYmUwMjVhZTdiOWIzMDNkZWMwOTBkYTIyZmEzOTE4NmQxMjViNDI2OWU0MjMxNTdiICBpbmRlcGVuZGVudC9Q
+          UkVfTUVSR0UtMjc4NTUwNmQyZjEyLnppcC5wYXJ0MDEKMDFjN2VjZWZmZDU0OTk0OGNkMmEzODBhNmMxNWU5ZWU3YzMzOTQ0OTNi
+          MzllZTQ5NzJhODk2M2ExNzgyMzM1MyAgaW5kZXBlbmRlbnQvUFJFX01FUkdFLTI3ODU1MDZkMmYxMi56aXAucGFydDAyCg==
+          EOF
+          bash publish.sh
+  project-page:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 512cbfbf74960f2209dfdbe6c1518e0d569969f0
+          fetch-depth: 0
+          path: candidate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Update project page and append exact demo; retain previous versions
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate ls-remote origin refs/heads/main | cut -f1)" = 512cbfbf74960f2209dfdbe6c1518e0d569969f0
+          base64 -d > site_update.py <<'EOF'
+          ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBqc29uLHNodXRpbCxoYXNobGliCmQ9UGF0aCgnY2FuZGlkYXRlL2RvY3Mn
+          KQpvbGQ9ZC8nZGVtb3MvdjMuOC42NSc7bmV3PWQvJ2RlbW9zL3YzLjguNjYnO2Fzc2VydCBub3QgbmV3LmV4aXN0cygpCnNodXRp
+          bC5jb3B5dHJlZShvbGQsbmV3KQpjPVBhdGgoJ2NhbmRpZGF0ZS9jdXN0b21fY29tcG9uZW50cy93ZWF0aGVyX3N0YXRpb25fcHJl
+          bWl1bS93d3cnKQpzaHV0aWwuY29weXRyZWUoYy8ncnVudGltZScsbmV3LGRpcnNfZXhpc3Rfb2s9VHJ1ZSkKcD1uZXcvJ2RlbW8u
+          aHRtbCc7cC53cml0ZV90ZXh0KHAucmVhZF90ZXh0KCkucmVwbGFjZSgnMy44LjY1JywnMy44LjY2JykpCnI9anNvbi5sb2Fkcygo
+          bmV3LydERU1PLVBST1ZFTkFOQ0UuanNvbicpLnJlYWRfdGV4dCgpKTtyLnVwZGF0ZSh2ZXJzaW9uPSczLjguNjYgRklOQUwnLHJl
+          bGVhc2Vfc2hhPSc1MTJjYmZiZjc0OTYwZjIyMDlkZmRiZTZjMTUxOGUwZDU2OTk2OWYwJyxydW50aW1lX2ZpbGVzPWpzb24ubG9h
+          ZHMoKGMvJ3J1bnRpbWUtbWFuaWZlc3QuanNvbicpLnJlYWRfdGV4dCgpKVsnZmlsZXMnXSkKKG5ldy8nREVNTy1QUk9WRU5BTkNF
+          Lmpzb24nKS53cml0ZV90ZXh0KGpzb24uZHVtcHMocixpbmRlbnQ9MixlbnN1cmVfYXNjaWk9RmFsc2UpKydcbicpCmZvciBuLGgg
+          aW4gclsncnVudGltZV9maWxlcyddLml0ZW1zKCk6CiBiPShuZXcvbikucmVhZF9ieXRlcygpO2Fzc2VydCBsZW4oYik9PWhbJ2J5
+          dGVzJ10gYW5kIGhhc2hsaWIuc2hhMjU2KGIpLmhleGRpZ2VzdCgpPT1oWydzaGEyNTYnXQpwPWQvJ2luZGV4Lmh0bWwnO3M9cC5y
+          ZWFkX3RleHQoKTtmb290ZXI9cy5zcGxpdCgnPGZvb3RlciAnLDEpWzFdO3M9cy5yZXBsYWNlKCczLjguNjUnLCczLjguNjYnKS5y
+          ZXBsYWNlKCc8b3B0aW9uIHZhbHVlPSIzLjguNjYiIHNlbGVjdGVkPlYzLjguNjYgRklOQUwgwrcgTGFzdCBWZXJzaW9uPC9vcHRp
+          b24+JywnPG9wdGlvbiB2YWx1ZT0iMy44LjY2IiBzZWxlY3RlZD5WMy44LjY2IEZJTkFMIMK3IExhc3QgVmVyc2lvbjwvb3B0aW9u
+          PjxvcHRpb24gdmFsdWU9IjMuOC42NSI+VjMuOC42NSBGSU5BTDwvb3B0aW9uPicpO3M9cy5yZXBsYWNlKCdXZWF0aGVyIFN0YXRp
+          b24gUFJPOiByZWdpb25hbGUgV2V0dGVybGFnZSwgRFdELS9PUEVSQS1SYWRhciB1bmQgYW10bGljaGUgV2V0dGVyd2FybnVuZ2Vu
+          IG1pdCBvcHRpb25hbGVtIFdlYXRoZXJSb3V0ZXIuJywnV2FydHVuZ3NyZWxlYXNlOiBIQUNTLS9NYXJrZXRwbGFjZS1JbnN0YWxs
+          YXRpb24gw7xiZXIgZWlnZW5lcyBaSVAuIERlciBGdW5rdGlvbnN1bWZhbmcgdm9uIDMuOCBibGVpYnQgdW52ZXLDpG5kZXJ0Licp
+          LnJlcGxhY2UoJ1dlYXRoZXIgU3RhdGlvbiBQUk86IHJlZ2lvbmFsIHdlYXRoZXIsIERXRC9PUEVSQSByYWRhciBhbmQgb2ZmaWNp
+          YWwgd2FybmluZ3Mgd2l0aCBvcHRpb25hbCBXZWF0aGVyUm91dGVyLicsJ01haW50ZW5hbmNlIHJlbGVhc2U6IGRlZGljYXRlZCBI
+          QUNTL01hcmtldHBsYWNlIGluc3RhbGxhdGlvbiBaSVAuIEFsbCAzLjggZmVhdHVyZXMgcmVtYWluIHVuY2hhbmdlZC4nKTthc3Nl
+          cnQgcy5zcGxpdCgnPGZvb3RlciAnLDEpWzFdPT1mb290ZXI7cC53cml0ZV90ZXh0KHMpCnA9ZC8nc2NyaXB0LmpzJztzPXAucmVh
+          ZF90ZXh0KCk7ZW50cnk9eyJkYXRlIjoiMjAyNi0xMi0yOCIsImhlYWRsaW5lIjpbIlp1dmVybMOkc3NpZ2VyIGluc3RhbGxpZXJl
+          biB1bmQgYWt0dWFsaXNpZXJlbi4iLCJNb3JlIHJlbGlhYmxlIGluc3RhbGxhdGlvbiBhbmQgdXBkYXRlcy4iXSwiZGUiOiJXYXJ0
+          dW5nc3JlbGVhc2U6IEhBQ1MtL01hcmtldHBsYWNlLUluc3RhbGxhdGlvbiDDvGJlciBlaWdlbmVzIFpJUC4gRGVyIEZ1bmt0aW9u
+          c3VtZmFuZyB2b24gMy44IGJsZWlidCB1bnZlcsOkbmRlcnQuIiwiZW4iOiJNYWludGVuYW5jZSByZWxlYXNlOiBkZWRpY2F0ZWQg
+          SEFDUy9NYXJrZXRwbGFjZSBpbnN0YWxsYXRpb24gWklQLiBBbGwgMy44IGZlYXR1cmVzIHJlbWFpbiB1bmNoYW5nZWQuIiwiZ3Jv
+          dXBzIjpbWyLil4giLCJJbnN0YWxsYXRpb24gJiBVcGRhdGVzIiwiSW5zdGFsbGF0aW9uICYgdXBkYXRlcyIsWyJFaWdlbmVzIFJl
+          bGVhc2UtWklQIGbDvHIgSEFDUy9NYXJrZXRwbGFjZS4gS2VpbiBEb3dubG9hZCBkZXIgaGlzdG9yaXNjaGVuIExpdmUtRGVtb3Mg
+          ZXJmb3JkZXJsaWNoLiIsIktlaW5lIMOEbmRlcnVuZ2VuIGFuIFdldHRlcmxvZ2lrLCBHcmFmaWtlbiB1bmQgUFJPLUFuc2ljaHRl
+          bi4iXSxbIkRlZGljYXRlZCByZWxlYXNlIFpJUCBmb3IgSEFDUy9NYXJrZXRwbGFjZSwgd2l0aG91dCBkb3dubG9hZGluZyBoaXN0
+          b3JpY2FsIGxpdmUgZGVtb3MuIiwiTm8gY2hhbmdlcyB0byB3ZWF0aGVyIGxvZ2ljLCBhcnR3b3JrIG9yIFBSTyB2aWV3cy4iXV1d
+          fQpzPXMucmVwbGFjZSgnICAiMy44LjY1IjogeycsJyAgIjMuOC42NiI6ICcranNvbi5kdW1wcyhlbnRyeSxpbmRlbnQ9MixlbnN1
+          cmVfYXNjaWk9RmFsc2UpKycsXG4gICIzLjguNjUiOiB7JywxKS5yZXBsYWNlKCd2ZXJzaW9uc1siMy44LjY1Il07JywndmVyc2lv
+          bnNbIjMuOC42NiJdOycpO3Aud3JpdGVfdGV4dChzKQpwPWQvJ0RFTU8tQVJDSElWRS5tZCc7cC53cml0ZV90ZXh0KHAucmVhZF90
+          ZXh0KCkrJ1xuLSBWMy44LjY2IEZJTkFMIOKAlCBleGFjdCByZWxlYXNlIGA1MTJjYmZiZjc0OTYwZjIyMDlkZmRiZTZjMTUxOGUw
+          ZDU2OTk2OWYwYDsgc2ltdWxhdGVkIGRlbW9uc3RyYXRpb24uIFJ1bnRpbWUgbWFuaWZlc3QgU0hBLTI1NiBwYXJpdHkgY29uZmly
+          bWVkLiBBbGwgYXJjaGl2ZWQgdmVyc2lvbnMgYW5kIG9yaWdpbmFsIGZvb3RlciBwcmVzZXJ2ZWQuXG4nKQo=
+          EOF
+          base64 -d > check_site.py <<'EOF'
+          ZnJvbSBwbGF5d3JpZ2h0LnN5bmNfYXBpIGltcG9ydCBzeW5jX3BsYXl3cmlnaHQKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmlt
+          cG9ydCBodHRwLnNlcnZlcix0aHJlYWRpbmcsb3Msc3lzCnJvb3Q9UGF0aChzeXMuYXJndlsxXSkucmVzb2x2ZSgpCm9zLmNoZGly
+          KHJvb3QpCnNlcnZlcj1odHRwLnNlcnZlci5UaHJlYWRpbmdIVFRQU2VydmVyKCgnMTI3LjAuMC4xJywwKSxodHRwLnNlcnZlci5T
+          aW1wbGVIVFRQUmVxdWVzdEhhbmRsZXIpCnRocmVhZGluZy5UaHJlYWQodGFyZ2V0PXNlcnZlci5zZXJ2ZV9mb3JldmVyLGRhZW1v
+          bj1UcnVlKS5zdGFydCgpCnVybD1mJ2h0dHA6Ly8xMjcuMC4wLjE6e3NlcnZlci5zZXJ2ZXJfcG9ydH0vJwp3aXRoIHN5bmNfcGxh
+          eXdyaWdodCgpIGFzIHB3OgogYj1wdy5jaHJvbWl1bS5sYXVuY2goYXJncz1bJy0tbm8tc2FuZGJveCddKQogZm9yIHdpZHRoLGhl
+          aWdodCBpbiBbKDM2MCw4MDApLCg3NjgsMTAyNCksKDE0NDAsOTAwKV06CiAgYz1iLm5ld19jb250ZXh0KHZpZXdwb3J0PXsnd2lk
+          dGgnOndpZHRoLCdoZWlnaHQnOmhlaWdodH0scGVybWlzc2lvbnM9WydjbGlwYm9hcmQtcmVhZCcsJ2NsaXBib2FyZC13cml0ZSdd
+          KQogIHA9Yy5uZXdfcGFnZSgpO2Vycm9ycz1bXTtwLm9uKCdwYWdlZXJyb3InLGxhbWJkYSBlOiBlcnJvcnMuYXBwZW5kKHN0cihl
+          KSkpCiAgcC5nb3RvKHVybCk7cC53YWl0X2Zvcl9sb2FkX3N0YXRlKCduZXR3b3JraWRsZScpO2Fzc2VydCBwLmxvY2F0b3IoJyNk
+          ZW1vLXZlcnNpb24nKS5pbnB1dF92YWx1ZSgpPT0nMy44LjY2JwogIGFzc2VydCBwLmV2YWx1YXRlKCdkb2N1bWVudC5kb2N1bWVu
+          dEVsZW1lbnQuc2Nyb2xsV2lkdGggPD0gaW5uZXJXaWR0aCcpLHdpZHRoCiAgYXNzZXJ0IHAubG9jYXRvcignI2hhY3MnKS5jb3Vu
+          dCgpPT0xCiAgcC5sb2NhdG9yKCdbZGF0YS1jb3B5XScpLmZpcnN0LmNsaWNrKCk7YXNzZXJ0IHAuZXZhbHVhdGUoJ25hdmlnYXRv
+          ci5jbGlwYm9hcmQucmVhZFRleHQoKScpPT0naHR0cHM6Ly9naXRodWIuY29tL1RoZURhaW1vcy9FY29XaXR0X1dTOTBfV2VhdGhl
+          clN0YXRpb24nCiAgcC5sb2NhdG9yKCcjZGVtby10b2dnbGUnKS5jbGljaygpCiAgZj1wLmZyYW1lX2xvY2F0b3IoJ2lmcmFtZScp
+          O2YubG9jYXRvcignd2VhdGhlci1zdGF0aW9uLXByZW1pdW0nKS53YWl0X2Zvcih0aW1lb3V0PTIwMDAwKQogIHAud2FpdF9mb3Jf
+          ZnVuY3Rpb24oImRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJ2lmcmFtZScpLmNvbnRlbnRXaW5kb3cuZGVtb0NhcmQ/LnNoYWRvd1Jv
+          b3Q/LmNoaWxkcmVuLmxlbmd0aCA+IDAiLHRpbWVvdXQ9MjAwMDApCiAgYXNzZXJ0IG5vdCBlcnJvcnMsZXJyb3JzCiAgcHJpbnQo
+          d2lkdGgsJ25vIGhvcml6b250YWwgb3ZlcmZsb3csIGNsaXBib2FyZCwgZGVtbyBtb3VudGVkLCBKUyBlcnJvcnMnLGxlbihlcnJv
+          cnMpKQogIGMuY2xvc2UoKQogYi5jbG9zZSgpCg==
+          EOF
+          python -B site_update.py
+          python -m pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+          python check_site.py candidate/docs
+          git -C candidate add docs
+          git -C candidate diff --cached --stat
+          git -C candidate -c user.name='WSP release automation' -c user.email='release@users.noreply.github.com' commit -m 'Project page: WSP 3.8.66 FINAL and preserved demo archive'
+          git -C candidate push origin HEAD:refs/heads/main
+          test "$(git -C candidate ls-remote origin refs/heads/main | cut -f1)" = "$(git -C candidate rev-parse HEAD)"
