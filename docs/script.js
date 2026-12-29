@@ -19,6 +19,30 @@
 
 (() => {
   const versions = Object.freeze({
+  "3.8.67": {
+  "date": "2026-12-29",
+  "headline": [
+    "Zuverlässiger installieren und aktualisieren.",
+    "More reliable installation and updates."
+  ],
+  "de": "Wartungsrelease: verlustfreie WebP-Hybridgrafiken, Installationspaket und entpackte Integration unter 99 MB.",
+  "en": "Maintenance release: lossless hybrid WebP graphics; download and extracted integration below 99 MB.",
+  "groups": [
+    [
+      "◈",
+      "Installation & Updates",
+      "Installation & updates",
+      [
+        "Installations-ZIP und entpackte Integration liegen jeweils unter 99 MB.",
+        "Originalgrafiken erhalten; verlustfreies WebP und angepasste Auflösung ausgewählter Master. Wetterlogik und PRO-Ansichten unverändert."
+      ],
+      [
+        "Both the installation ZIP and extracted integration are below 99 MB.",
+        "Original artwork preserved; lossless WebP and selected master resolution adjustments. Weather logic and PRO views unchanged."
+      ]
+    ]
+  ]
+},
   "3.8.66": {
   "date": "2026-12-28",
   "headline": [
@@ -821,7 +845,7 @@
   const selector=document.getElementById("demo-version"), button=document.getElementById("demo-toggle"), mount=document.getElementById("demo-mount"), direct=document.getElementById("demo-direct"), title=document.getElementById("demo-version-title"), description=document.getElementById("demo-version-description");
   if(!selector || !button || !mount || !direct || !title || !description)return;
   const labels={de:["Demo starten","Demo schließen"],en:["Start demo","Close demo"]};
-  function active(){return versions[selector.value] || versions["3.8.66"];}
+  function active(){return versions[selector.value] || versions["3.8.67"];}
   function setOpen(open){
     if(open){const frame=document.createElement("iframe");frame.className="demo-iframe";frame.title="Weather Station Premium V"+selector.value+" "+(active().channel||"FINAL")+" – Simulation";frame.src=active().url;frame.referrerPolicy="no-referrer";mount.replaceChildren(frame);mount.hidden=false;}
     else{mount.replaceChildren();mount.hidden=true;}
