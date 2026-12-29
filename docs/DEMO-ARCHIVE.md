@@ -20,3 +20,5 @@ V3.7.13 FINAL (published 2026-12-13): exact published runtime 26ad6b4185b1356a6b
   Published release: https://github.com/TheDaimos/EcoWitt_WS90_WeatherStation/releases/tag/v3.8.66. Project page verification (run 52403330012, job 162103149013): Chromium 360, 768 and 1440 px, no horizontal overflow or JavaScript errors, repository URL clipboard and demo mount confirmed. Previous versions and footer retained. This documentation commit requests the Pages rebuild after the repository-token site commit; the immutable release tag is unchanged.
 
 - V3.8.67 FINAL — exact release `3d652ee4e7f5ed6f9c04c7c2027e5ea0cbec6a1d`; simulated demonstration. Runtime manifest SHA-256 parity confirmed. All archived versions and original footer preserved.
+
+- V3.8.67 publication verified: exact stable tag, public Marketplace ZIP 95,025,488 bytes, all ten assets SHA-256 verified. Project page and demo passed Chromium at 360, 768 and 1440 px, clipboard and demo mounting. Preserve the previous demo selector and original footer.
