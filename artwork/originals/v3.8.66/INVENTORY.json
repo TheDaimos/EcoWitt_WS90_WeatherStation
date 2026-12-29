@@ -1,0 +1,368 @@
+{
+  "files": [
+    {
+      "delivery": "quality/extra/moon-0.webp",
+      "delivery_bytes": 411642,
+      "delivery_sha256": "6f37315fea865fecdb616ca435532ae9008b2dcb848f261d0f6182da6c444084",
+      "delivery_size": [
+        1050,
+        1050
+      ],
+      "encoding": "lossless-webp",
+      "original": "moon-0.png",
+      "original_bytes": 906278,
+      "original_sha256": "1d7632f206ef3c84fb22aa2c818f9aed0e27a358df69968b3ec5e6be08911b51",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "43f73c9117399033a6360b320ff388cbf5087524029087b58fe68f72795c5593"
+    },
+    {
+      "delivery": "quality/extra/moon-1.webp",
+      "delivery_bytes": 541740,
+      "delivery_sha256": "007c756c63e17efb7936f4a7779fcb36bccc336226aacb4e45edf59490e92138",
+      "delivery_size": [
+        1050,
+        1050
+      ],
+      "encoding": "lossless-webp",
+      "original": "moon-1.png",
+      "original_bytes": 1253349,
+      "original_sha256": "08db803675b173c879475ba1bd304bb93477d2f8826b44d8312a2456521b1200",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "dade1aa8fc38c2c5ebce838240b29017003f035879c50c1bc2557b9781415e42"
+    },
+    {
+      "delivery": "quality/extra/moon-2.webp",
+      "delivery_bytes": 713750,
+      "delivery_sha256": "216add29b337658af03941d9a138030f67bdfcff9d310e71eab77077df8e1889",
+      "delivery_size": [
+        1050,
+        1050
+      ],
+      "encoding": "lossless-webp",
+      "original": "moon-2.png",
+      "original_bytes": 1664925,
+      "original_sha256": "de0b4af24f099832136a8c7c4a910f78238c29fd00213a40f1918043d218191d",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "bf3fc4682f99d50b3c0bb1f86745082ddaae9cb4a02098ad9253fa3065e56ec5"
+    },
+    {
+      "delivery": "quality/extra/moon-3.webp",
+      "delivery_bytes": 867216,
+      "delivery_sha256": "a6801466a6d355594ee956c6f6ef1c6d6c4d70486e34e8671a6094044e3db8f9",
+      "delivery_size": [
+        1050,
+        1050
+      ],
+      "encoding": "lossless-webp",
+      "original": "moon-3.png",
+      "original_bytes": 1980826,
+      "original_sha256": "46fa83aa0aef2e64391c3914f4135230c817eccf4fb161c6a1dbbde4ca925cad",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "9fddd38e277184ec476db35dd498c8c9e20ab28f1b07fb97a41d42beb10f8ea9"
+    },
+    {
+      "delivery": "quality/extra/moon-4.webp",
+      "delivery_bytes": 1092468,
+      "delivery_sha256": "d3bb24a9cfa3ceb90acb03852c69ffa10e81b6d3f168eea3433e11c8131d149e",
+      "delivery_size": [
+        1050,
+        1050
+      ],
+      "encoding": "lossless-webp",
+      "original": "moon-4.png",
+      "original_bytes": 2138593,
+      "original_sha256": "c209dd8c2b34dbab640efa0d40e06781e26a7199ade75fff8f7cd06059a20f20",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "87395af363fa2bad44c9d0edaee78c0b3ffce1e883ab76537c31c7a60cb73526"
+    },
+    {
+      "delivery": "quality/extra/moon-5.webp",
+      "delivery_bytes": 869710,
+      "delivery_sha256": "b96ad0881be3fd32469ae03f0747c7b52cbf1d229a685618a02e776858b79394",
+      "delivery_size": [
+        1050,
+        1050
+      ],
+      "encoding": "lossless-webp",
+      "original": "moon-5.png",
+      "original_bytes": 1989893,
+      "original_sha256": "c938699fdf51c2ab1637bae9cca262f6d442909ef5a222ead56e50c7cf41db5a",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "6fb5385da93ec93e1aa7cd9f7dfaedd4d44670bc52d7863cd983203fb1d871cd"
+    },
+    {
+      "delivery": "quality/extra/moon-6.webp",
+      "delivery_bytes": 718416,
+      "delivery_sha256": "03ecdc6217a42d4430e785eb22544408d1b1f2fce84d08fb094585c0ca4de71a",
+      "delivery_size": [
+        1050,
+        1050
+      ],
+      "encoding": "lossless-webp",
+      "original": "moon-6.png",
+      "original_bytes": 1674513,
+      "original_sha256": "826a2004fbdcc889cbfc84cbf7f02f1b0fbbc9a898302f3c901f7db50d63bddd",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "b6f6e06cf4c8b4e1ba48055d515a03b1dc8fd78dd0e9f67d8f8c9a7ab42467fd"
+    },
+    {
+      "delivery": "quality/extra/moon-7.webp",
+      "delivery_bytes": 543820,
+      "delivery_sha256": "324632f0dde1d7286b061d05d1ced7f957eb9a166095327e8c39ceb47de9afcc",
+      "delivery_size": [
+        1050,
+        1050
+      ],
+      "encoding": "lossless-webp",
+      "original": "moon-7.png",
+      "original_bytes": 1261191,
+      "original_sha256": "0c18f009a9ae6b8cf6968b8557c72726690366ea1bdccd09aeacb8e556abffe4",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "08e29a5d36f38fb25c0833dafd5c286c96d2f8f026e167ddd65594e629950e9f"
+    },
+    {
+      "delivery": "quality/extra/wsp-brand-lockup.webp",
+      "delivery_bytes": 1434630,
+      "delivery_sha256": "36747763e2ad64b8a13bf454011ddc9d1952009dd65b3ae11cb0adce3da6cbdd",
+      "delivery_size": [
+        2134,
+        737
+      ],
+      "encoding": "lossless-webp",
+      "original": "wsp-brand-lockup.png",
+      "original_bytes": 1886929,
+      "original_sha256": "43cc7f0a6a4f0a60c8d196a87335861dd96e7e036900151257d5bef2effdcf47",
+      "original_size": [
+        2134,
+        737
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "b8f089c96ec935852505651de6aa48dbe9f719a9babcce479aa0664dc1123a04"
+    },
+    {
+      "delivery": "quality/extra/system-chevron-left.webp",
+      "delivery_bytes": 430868,
+      "delivery_sha256": "959e7db9553e7d6a873ccf9f3eff9e836eef64744269dc9ffd1d3d115e495209",
+      "delivery_size": [
+        940,
+        940
+      ],
+      "encoding": "lossless-webp",
+      "original": "system-chevron-left.png",
+      "original_bytes": 2233183,
+      "original_sha256": "589afa6cdd4193078c19926bc58f552ab04b0f1c0f0fac2e76cbe25c47b68e7b",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "fbbe2d68007187d4e6ec676478a4fa8e10619ff8ec7bb4bedd8e4ea2f7e617a7"
+    },
+    {
+      "delivery": "quality/extra/system-chevron-right.webp",
+      "delivery_bytes": 403548,
+      "delivery_sha256": "6fd42fbf09a9824960bb0cec722a183d3f8f6b304467f1858eaf071b1edb9aea",
+      "delivery_size": [
+        940,
+        940
+      ],
+      "encoding": "lossless-webp",
+      "original": "system-chevron-right.png",
+      "original_bytes": 2176961,
+      "original_sha256": "fe94746cec56ef91c17ff77ff4af514ec804c4c6e0abf12d15c735ce3ad22582",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": true,
+      "roundtrip_rgba_sha256": "260f20536219dd35ba36f15fbd8aeca2902c97cd0d2e819d965bafe2f1dc5abd"
+    },
+    {
+      "delivery": "quality/extra/astronomy/blood-moon/blood-moon-01-partial-half.webp",
+      "delivery_bytes": 1395046,
+      "delivery_sha256": "17f0f79fcf20856b5dd537c82d77bd7e03b3d4f785ee50f9ebc1cd3ee07cde23",
+      "delivery_size": [
+        1254,
+        1254
+      ],
+      "encoding": "lossless-webp",
+      "original": "astronomy/blood-moon/blood-moon-01-partial-half.png",
+      "original_bytes": 2047877,
+      "original_sha256": "f4115d634c77496bbde910fc0ca1096931c32627bb836ce9532732244271a1ba",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "2f17fe0b85a159744a4d1fcc74e77a7546a7d10e4baf755475aa36e53279ed6f"
+    },
+    {
+      "delivery": "quality/extra/astronomy/blood-moon/blood-moon-02-partial-crescent.webp",
+      "delivery_bytes": 1138976,
+      "delivery_sha256": "819906dbd852f388a842869f51ca9c415e413c49fc62ba2da65a9cf4ae906a39",
+      "delivery_size": [
+        1254,
+        1254
+      ],
+      "encoding": "lossless-webp",
+      "original": "astronomy/blood-moon/blood-moon-02-partial-crescent.png",
+      "original_bytes": 1713208,
+      "original_sha256": "9d9f34999163c79eb8040a7e91b4f75418d086f7a476a948f8cf42014074842b",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "731ff2f9b1c7c00542e6ca2656f960de12dbf68c3d0632b96d46118fa9f68349"
+    },
+    {
+      "delivery": "quality/extra/astronomy/blood-moon/blood-moon-03-total-early.webp",
+      "delivery_bytes": 1569574,
+      "delivery_sha256": "d7723373b708c6a92b8dd713bbc1240fb4af925598af7103044a8f3f963ac83f",
+      "delivery_size": [
+        1254,
+        1254
+      ],
+      "encoding": "lossless-webp",
+      "original": "astronomy/blood-moon/blood-moon-03-total-early.png",
+      "original_bytes": 2284447,
+      "original_sha256": "3c70c9febbebeb22b959a533e5be60609c8a895ca8e99a9a904ec602eac8229f",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "35d3900c1b0d435579f9330a8953cd0f85ee7c25c05d55dc6112e3443944335a"
+    },
+    {
+      "delivery": "quality/extra/astronomy/blood-moon/blood-moon-04-total-bright.webp",
+      "delivery_bytes": 1583794,
+      "delivery_sha256": "14ecfd0fc4ca7a76c03d83912c32f7583845cbecabe4b4860e3da428d8b5671c",
+      "delivery_size": [
+        1254,
+        1254
+      ],
+      "encoding": "lossless-webp",
+      "original": "astronomy/blood-moon/blood-moon-04-total-bright.png",
+      "original_bytes": 2309683,
+      "original_sha256": "1dbc042a0898c5288b47e835b8859e490a597ebb4ca855ee9331ece259a54be0",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "6cd3fb0daf4e4718c85b0eb1f3a4e6eefffdd7ec92847b5f220914878dc9e060"
+    },
+    {
+      "delivery": "quality/extra/astronomy/blood-moon/blood-moon-05-total-deep.webp",
+      "delivery_bytes": 951894,
+      "delivery_sha256": "de3c37f52d38aae7408a67e127375c307818f1ba820a859472947d474d93ba43",
+      "delivery_size": [
+        1254,
+        1254
+      ],
+      "encoding": "lossless-webp",
+      "original": "astronomy/blood-moon/blood-moon-05-total-deep.png",
+      "original_bytes": 1497110,
+      "original_sha256": "3f6f94c3ab800b8159ae32c66aaeed13994f5d9e8d89d25557ddff633c8c9699",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "c5e11e3bffe16d65cbad94df2ec51020b559cbc7aaf9209a302b529d4b015d80"
+    },
+    {
+      "delivery": "quality/extra/astronomy/blood-moon/blood-moon-06-total-late.webp",
+      "delivery_bytes": 1605522,
+      "delivery_sha256": "16d450c4155848a08575d19af22962582eb17f2c2561e93aa53f63d08b8109e3",
+      "delivery_size": [
+        1254,
+        1254
+      ],
+      "encoding": "lossless-webp",
+      "original": "astronomy/blood-moon/blood-moon-06-total-late.png",
+      "original_bytes": 2377831,
+      "original_sha256": "89b3c5881a6b3cc1a9809a7236b31a26e3d72fa731765b22e4d4db9d2e4e370a",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "4e696bd5407e87eb3571318eee425edfd6ce1c2f934d5a65dff26fbcf49c8e54"
+    },
+    {
+      "delivery": "quality/extra/astronomy/blood-moon/blood-moon-07-egress-crescent.webp",
+      "delivery_bytes": 1077742,
+      "delivery_sha256": "29f452aedff112a26c5ed15074d14ef3adf10dd89ee83eb9c2282a01da4d6c80",
+      "delivery_size": [
+        1254,
+        1254
+      ],
+      "encoding": "lossless-webp",
+      "original": "astronomy/blood-moon/blood-moon-07-egress-crescent.png",
+      "original_bytes": 1662851,
+      "original_sha256": "faa9f6d70ab7142681b334e6cbea4ef61744c77178c09c330111eda1cb7991a6",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "e472a22eb4f2534cac22bfe18bd3a7815fd0519a471e40204acda11bdde0b743"
+    },
+    {
+      "delivery": "quality/extra/astronomy/blood-moon/blood-moon-08-egress-half.webp",
+      "delivery_bytes": 1383470,
+      "delivery_sha256": "aee8bd43803ef483e80adb4296d3355e675652bfe5c6b521ea6de5650b4e5852",
+      "delivery_size": [
+        1254,
+        1254
+      ],
+      "encoding": "lossless-webp",
+      "original": "astronomy/blood-moon/blood-moon-08-egress-half.png",
+      "original_bytes": 2028124,
+      "original_sha256": "cc5d3fda7d14ecbe6f4005562e8a09cf3407730b08b8d73e991358aafbfd1cc0",
+      "original_size": [
+        1254,
+        1254
+      ],
+      "resampled": false,
+      "roundtrip_rgba_sha256": "7f0e860385148cf154efecb42fa41ad047dff9f20b6c516a32b338dcb9e417d9"
+    }
+  ],
+  "note": "Immutable original PNG bytes, outside install package. Extra tier deliverables are lossless WebP; explicit resolution changes are listed.",
+  "source_commit": "512cbfbf74960f2209dfdbe6c1518e0d569969f0",
+  "source_release": "v3.8.66"
+}

@@ -1,4 +1,4 @@
-import {graphicQualityMarkup,normalizeGraphicQuality} from './graphic-quality.js?v=3.8.62';
+import {graphicQualityMarkup,normalizeGraphicQuality} from './graphic-quality.js?v=3.8.67';
 import {routerSensorPreferenceMarkup,paintRouterSensorPreference,locationContext} from './pro-diagnostics.js?v=3.8.62';
 import {mapStyleSetting,mapStyleClick,renderMapStyleThumbs} from './dwd-map.js?v=3.8.62';
 import {aboutContent,aboutNavigation,licenseContent,aboutCSS,bindDashboardTips} from './about.js?v=3.7.13';
@@ -8,7 +8,7 @@ import {iconLibraryCSS,iconLibrary,bindIconLibrary,bindIconFallback,iconPreferen
 import {bindSensorGroups} from './sensor-ui.js?v=3.0.11';
 import {menuEleganceCSS,menuHome,menuBack,sensorOverview} from './menu-elegance.js?v=3.8.62';
 import {configurationContent,centralHelperWrite,centralHelperGroup,updateConfigurationLive,beginRoleEdit,automaticSensors} from './configuration-center.js?v=3.0.11';
-import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.8.62';
+import {skyEffectsContent,skyEffectsClick,astroHintsOn,setAstroHints} from './weather-astro.js?v=3.8.67';
 import {glassInstrumentsOn,setGlassInstruments} from './glass-window.js?v=3.8.62';
 import {stateWord,mottoWord,fitNames,shortFits,WORDS_CSS,funOn,setFun,EXTRA_STATES} from './weather-words.js?v=3.7.13';
 /* Weather Station Premium · V2.2.4 DEV. Server-authoritative AIE; independent visual renderer choice. */

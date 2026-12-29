@@ -29,3 +29,9 @@
 
 - HACS/Marketplace: install from dedicated integration-root ZIP; avoid full repository archive and per-file fallback.
 - Runtime and artwork unchanged apart from version/cache identity; based on 3.8.65 FINAL.
+
+## 3.8.67 FINAL
+
+- Marketplace: compressed and expanded integration strictly below 99,000,000 bytes.
+- Hybrid graphic delivery with lossless WebP; 10 selected images resampled, 9 native pixel-identical, original PNGs preserved outside install.
+- All normal/high tiers and fixed eye artwork unchanged. No weather or UI logic changes.

@@ -1,7 +1,5 @@
-# Weather Station Premium 3.8.66 FINAL – Marketplace-Wartungsrelease
-
-- HACS/Marketplace erhält ein eigenes ZIP mit der Integration direkt im Archivstamm. Das große Repository mit historischen Live-Demos muss nicht mehr heruntergeladen werden.
-- Das separat angebotene INSTALL-ZIP mit `custom_components/weather_station_premium/` bleibt für die manuelle Installation vorgesehen.
-- Basis ist die praktisch abgenommene V3.8.65 FINAL (7dc47edeb68227c785b660ea9b16217c623b0633). Keine Änderungen an Wetterlogik, Instrumenten, Grafiken, AIE, WeatherRouter-Vertrag oder Premium Map Engine. Nur Versions-/Cache-Kennzeichen und Paketierung.
-- Home Assistant: mindestens 2026.9.0. HACS: benutzerdefiniertes Repository, Kategorie Integration; keine Aufnahme in den Standardkatalog behauptet.
-- Englische Kurzfassung: Maintenance release, fixing the HACS/Marketplace download path by providing a dedicated integration-root release ZIP. No weather or UI behavior changes.
+# Weather Station Premium 3.8.67 FINAL – Marketplace-Größenkorrektur
+- Home Assistant Marketplace begrenzt Download und entpackte Archive auf 100 MiB. Unser zusätzliches verbindliches Limit beträgt 99.000.000 Bytes für beides.
+- Hybridgrafiken: 19 native PNGs verlustfrei als WebP kodiert. Bei 10 Bildern wird die Auslieferungsauflösung gezielt reduziert, die übrigen 9 sind in Originalauflösung pixelidentisch; alle 19 Original-PNGs bleiben im Repository. Normal/High und Mondfenster-Augen unverändert.
+- Basis ist 3.8.66 FINAL. Wetterlogik und Funktionsumfang bleiben erhalten. HACS/Marketplace nutzt das ZIP `weather_station_premium.zip`; manuelle Installation über das separate INSTALL-ZIP.
+- No new features. HACS custom repository, Home Assistant 2026.9.0 or later.

@@ -1,4 +1,4 @@
-# Weather Station Premium · 3.8.66 FINAL
+# Weather Station Premium · 3.8.67 FINAL
 
 **Originalentwicklung und ursprünglicher Urheber: Christian Köhler**
 
@@ -27,9 +27,9 @@ Mit der optionalen, separat installierten Integration [WeatherRouter](https://gi
 
 Amtliche Warnungen, Messwerte, modellierte Wetterlagen und Vorhersagen werden unterschieden. Fehlende Daten sind keine Entwarnung. Die Kartenansichten zeigen Quellen und Datenstatus. WeatherRouter verwaltet die externen Daten; Weather Station Premium benötigt keine zusätzliche externe Wetterdaten-Speicherung für diesen Zweck.
 
-## Wartungsrelease 3.8.66
+## Wartungsrelease 3.8.67
 
-Dieses Release korrigiert ausschließlich den HACS-/Marketplace-Installationsweg. Für die automatische Installation ist das eigenständige Release-Asset `weather_station_premium.zip` vorgesehen; das manuelle INSTALL-ZIP bleibt separat verfügbar. Wetterlogik und Grafiken entsprechen unverändert 3.8.65 FINAL.
+Dieses Release hält die Download- und Entpackgrenze von Home Assistant Marketplace ein. Originalgrafiken bleiben unter `artwork/originals/v3.8.66/` erhalten. Für die automatische Installation ist das eigenständige Release-Asset `weather_station_premium.zip` vorgesehen; das manuelle INSTALL-ZIP bleibt separat verfügbar. Die Wetterlogik bleibt unverändert. Ausgewählte Grafik-Auslieferungsauflösungen wurden reduziert; WebP wird verlustfrei kodiert.
 
 ## Installation über HACS
 
